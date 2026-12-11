@@ -1,1 +1,2065 @@
-[]
+[
+ {
+  "id": "brenner-bodo",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -0.5,
+     "fhh": 26.8,
+     "fo2": 69.1,
+     "hco3st": 23.8,
+     "hct": 24,
+     "nofi": 1,
+     "so2": 72.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 105,
+     "co": 3.2,
+     "glu": 80,
+     "hb": 8.3,
+     "k": 3.4,
+     "lac": 4.3,
+     "met": 0.9,
+     "na": 143.6,
+     "pco2": 37.9,
+     "ph": 7.42,
+     "po2": 39.5
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:15",
+    "o": {
+     "be": -5.2,
+     "fhh": 20.4,
+     "fo2": 75.5,
+     "hco3st": 20.1,
+     "hct": 29,
+     "nofi": 1,
+     "so2": 78.7
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 106,
+     "co": 3.2,
+     "glu": 92,
+     "hb": 9.7,
+     "k": 3.8,
+     "lac": 5.5,
+     "met": 0.9,
+     "na": 143,
+     "pco2": 42.1,
+     "ph": 7.32,
+     "po2": 51.4
+    }
+   },
+   {
+    "l": "BGA 3 · arteriell · 00:25",
+    "o": {
+     "be": -2.4,
+     "fhh": 0.3,
+     "fo2": 96.8,
+     "hco3st": 22.7,
+     "hct": 26,
+     "nofi": 1,
+     "so2": 99.7
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.1,
+     "cl": 106,
+     "co": 1.6,
+     "glu": 98,
+     "hb": 8.9,
+     "k": 2.9,
+     "lac": 4,
+     "met": 1.3,
+     "na": 141.2,
+     "pco2": 37.7,
+     "ph": 7.39,
+     "po2": 399.3
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Sepsis mit ARI · 80 J., männlich · schwer · 20–30 min · 3 BGA",
+  "mon": {
+   "dia": 43,
+   "hr": 94,
+   "pq": 2,
+   "pr": 94,
+   "rh": "sinus",
+   "rr": 28,
+   "spo2": 92,
+   "sys": 57,
+   "t": 35.2,
+   "tOn": 1
+  },
+  "name": "Brenner, Bodo",
+  "pat": [
+   "Brenner",
+   "Bodo"
+  ],
+  "script": {
+   "abcde": "A: brodelndes Atemgeräusch\nB: 6 l O₂-Bedarf, Tachypnoe ca. 30/min\nC: MAD 50, Extremitäten kühl, keine Radialispulse tastbar, normofrequenter Rhythmus, am ehesten Sinusrhythmus\nD: GCS 9 (A2, V3, M4), diffuse Schmerzhaftigkeit\nE: Bauch diffus schmerzhaft, kein Peritonismus, keine Darmgeräusche auskultierbar\nMonitor: Sinusrhythmus, HF 94, RR 57/43, SpO₂ 92 mit schlechter Perfusion, AF 28, Temperatur 35,2 °C",
+   "brief": "Ihr erwartet einen NAW aus einem Pflegeheim bei einem Patienten mit akuter Vigilanzminderung.\nErster Eindruck: älterer Mann in sehr schlechtem Allgemeinzustand, deutlich blass, trockene Schleimhäute, geröteter Unterarm rechts.\n\nÜbergabe NAW: „Wir bringen euch Herrn Brenner aus dem Pflegeheim. Bis vor kurzem stationär im RBK – diese wollten nicht aufnehmen. Dort habe er sich bei Wundinfektionen gegen ärztlichen Rat entlassen. Heute Morgen durch die Pflege vigilanzgemindert aufgefunden worden. A frei, B aktuell mit 6 Litern Sauerstoff über Brille eine Sättigung von 92 % bei schlechter Ableitung. Initial konnten wir nichts ableiten. Frequenz immer um 100, Blutdruck systolisch um 70. GCS bei 9 (A2, V3, M4), E hypotherm bei 35 °C. Dekubitus am Steiss. Sonst sei er wohl Rollstuhlmobil. Den bevollmächtigten Neffen konnten wir noch nicht erreichen. Es gibt wohl keine eindeutigen Aussagen zu Patientenwille oder Therapielimitierungen.“",
+   "course": "Nach 5 Minuten: A viel bräunliches Erbrechen und eitriges Sekret im Rachen, B steigender Sauerstoffbedarf.\nNach Katecholaminen und Blutdruck > 120: D wach, orientiert, wünscht alle Maßnahmen, möchte zurück ins Pflegeheim.\nNach DK-Anlage: E trüber, flockiger Urin.\nSonographie: keine pulmonalen Stauungszeichen, keine Hinweise auf höhergradige Pleuraerglüsse, Pumpfunktion orientierend mittelgradig herabgesetzt, kein Perikarderguss, Vena cava nicht einsehbar, keine freie Flüssigkeit intraabdominell, Nieren beidseits nicht gestaut, Abdomen massiv luftüberlagert.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot (HF 94, RR 57/43, SpO₂ 92, AF 28, Temperatur 35,2 °C), die Übergabe nennt HF um 100 und RR um 70. Die Zahlen der Verlaufsschritte sind Vorschläge von mir. Die 3 BGA stimmen mit deinem Screenshot überein. Materialien: EKG (Original), Pflegeüberleitbogen.",
+   "sampler": "S: Vigilanzminderung, Hypothermie, Hypotonie, Dekubitus am Steiß\nA: ASS, Xarelto\nM: Mono-Embolex, Metamizol, Levothyroxin, Pantozol\nP: siehe Pflegeüberleitbogen; zuletzt gegen ärztlichen Rat das Krankenhaus verlassen bei Infektion mehrerer Wunden\nL: unklar · E: heute Morgen\nR: Rollstuhlmobilität, bekannte Infektion"
+  },
+  "steps": [
+   {
+    "l": "Nach 5 min: Erbrechen, steigender O₂-Bedarf",
+    "mon": {
+     "dia": 40,
+     "hr": 105,
+     "pr": 105,
+     "rr": 32,
+     "spo2": 87,
+     "sys": 55
+    }
+   },
+   {
+    "l": "Nach Katecholaminen (RR > 120, wach)",
+    "mon": {
+     "dia": 70,
+     "hr": 100,
+     "pq": 0,
+     "pr": 100,
+     "rr": 24,
+     "spo2": 94,
+     "sys": 125
+    }
+   }
+  ]
+ },
+ {
+  "id": "durr-kai",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -8,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 16,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 20,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 5.2,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 48.3,
+     "ph": 7.29,
+     "po2": 65
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:00",
+    "o": {
+     "be": -5,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 20,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 52,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 2.1,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 39,
+     "ph": 7.33,
+     "po2": 65
+    }
+   },
+   {
+    "l": "BGA 3 · venös · 00:10",
+    "o": {
+     "be": -8,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 16,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 55,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 4.3,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 45.9,
+     "ph": 7.32,
+     "po2": 65
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Krampfanfall bei Hypoglykämie · 58 J., männlich · leicht · 15 min · 3 BGA",
+  "mon": {
+   "dia": 70,
+   "hr": 117,
+   "pr": 117,
+   "rh": "sinus",
+   "rr": 13,
+   "spo2": 88,
+   "sys": 108,
+   "t": 36.9,
+   "tOn": 1
+  },
+  "name": "Dürr, Kai",
+  "pat": [
+   "Dürr",
+   "Kai"
+  ],
+  "script": {
+   "abcde": "A: verlegte Atemwege durch Zunge (schnarchendes Atemgeräusch)\nB: SpO₂ 88 %, AF 13, schnarchendes Atemgeräusch, Zyanose\nC: RR 108/63 mmHg (Steuerung: 108/70), Puls 117/min, Rekap ca. 2 s\nD: AVPU, GCS 7 (Augen 1, Verbal 2 unverständlich, Motorik 4 ungezielte Schmerzabwehr); Blutzucker 34 mg/dL\nE: Einstichstellen am Abdomen von s.c. Injektion, blass, kaltschweißig; Temperatur 36,9 °C",
+   "brief": "Ankündigung von der Tankstelle gegenüber, Z. n. Krampfanfall.\nErster Eindruck: männlicher Patient, dem äußeren Erscheinungsbild nach aus dem Obdachlosenmilieu, Augen geschlossen.\n\nÜbergabe KTW: „Das ist Herr Dürr – außer der Versicherungskarte haben wir nichts relevantes bei ihm gefunden. Wir waren tanken, als er uns mit verwaschener, lallender Sprache um Hilfe gebeten hatte. Allerdings unklar, was er von uns genau wollte. Kurz darauf kam es zu einem generalisierten Krampfanfall über knapp 4 Minuten. Weil wir direkt gegenüber waren, haben wir ihn eingeladen und zu euch gebracht. Der Anfall hat dann nach dem Einladen aufgehört. Seither vom Bewusstsein so wie jetzt auch.“",
+   "course": "A: Reklination des Kopfes, Esmarch, Wendel- oder Guedeltubus → Besserung\nB: Besserung durch Beseitigung des A-Problems, zusätzlich O₂-Gabe\nC/D: Glukosegabe → rasches Aufklaren, etwas postiktal (GCS 14)",
+   "note": "Die Werte der Verlaufsschritte sind Vorschläge von mir, im Skript steht nur „Besserung“.",
+   "sampler": "S: Vigilanzminderung nach Krampfanfall\nA/M/P/L: zunächst unbekannt\nE: beobachteter Krampfanfall über 4 min\nNach Aufklaren: Allergien keine · Medikation Insulin, letzte Gabe vor 1 h · Diabetes · letzte Mahlzeit heute Morgen, wollte sich an der Tankstelle etwas zu essen kaufen"
+  },
+  "steps": [
+   {
+    "l": "A frei + O₂ (Besserung)",
+    "mon": {
+     "hr": 110,
+     "pr": 110,
+     "rr": 14,
+     "spo2": 96
+    }
+   },
+   {
+    "l": "Glukose gegeben (GCS 14)",
+    "mon": {
+     "dia": 72,
+     "hr": 95,
+     "pr": 95,
+     "spo2": 98,
+     "sys": 118
+    }
+   }
+  ]
+ },
+ {
+  "id": "fall-a-septischer-und-hypovolamer-schock",
+  "bga": [
+   {
+    "l": "BGA 1",
+    "o": {
+     "be": -3.2,
+     "fhh": 77.9,
+     "fo2": 19.9,
+     "hco3st": 19.8,
+     "hct": 44,
+     "nofi": 1,
+     "so2": 20.3
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 99,
+     "co": 0.6,
+     "glu": 189,
+     "hb": 14.9,
+     "k": 4.3,
+     "lac": 3.2,
+     "met": 1.6,
+     "na": 135.3,
+     "pco2": 35.5,
+     "ph": 7.31,
+     "po2": 15.9
+    }
+   },
+   {
+    "l": "BGA 2 (mit O2-Gabe)",
+    "o": {
+     "be": -2.9,
+     "fhh": 11.5,
+     "fo2": 88.5,
+     "hco3st": 20.3,
+     "hct": 44,
+     "nofi": 1,
+     "so2": 89.7
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.2,
+     "cl": 100,
+     "co": 1,
+     "glu": 165,
+     "hb": 14.9,
+     "k": 3.6,
+     "lac": 3.1,
+     "met": 1.3,
+     "na": 134.8,
+     "pco2": 33.2,
+     "ph": 7.32,
+     "po2": 101.2
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA",
+  "mon": {},
+  "name": "Fall A: Septischer und hypovolämer Schock"
+ },
+ {
+  "id": "fall-c-leitersturz-mit-sht-beckentrauma-",
+  "bga": [
+   {
+    "l": "BGA 1",
+    "o": {
+     "be": -4.1,
+     "fhh": 75.4,
+     "fo2": 23.7,
+     "hco3st": 21.5,
+     "hct": 34,
+     "nofi": 1,
+     "so2": 24.6
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.1,
+     "cl": 100,
+     "co": 0.8,
+     "glu": 71,
+     "hb": 11.3,
+     "k": 3.3,
+     "lac": 3.2,
+     "met": 1.3,
+     "na": 121,
+     "pco2": 48,
+     "ph": 7.33,
+     "po2": 20.2
+    }
+   },
+   {
+    "l": "BGA 2 (ohne korrekter Anlage der Beckenschlinge)",
+    "o": {
+     "be": -4.2,
+     "fhh": 77.5,
+     "fo2": 20.3,
+     "hco3st": 20.1,
+     "hct": 30,
+     "nofi": 1,
+     "so2": 20.8
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.1,
+     "cl": 101,
+     "co": 1,
+     "glu": 72,
+     "hb": 9.9,
+     "k": 3.8,
+     "lac": 3.4,
+     "met": 1.2,
+     "na": 122,
+     "pco2": 44,
+     "ph": 7.32,
+     "po2": 17.2
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Leitersturz: SHT, Becken, Hyponatriämie · 79 J., männlich · mittel · 20–30 min · 2 BGA",
+  "mon": {
+   "dia": 64,
+   "hr": 130,
+   "pr": 130,
+   "rh": "sinus",
+   "rr": 20,
+   "spo2": 96,
+   "sys": 99,
+   "t": 36.3,
+   "tOn": 1
+  },
+  "name": "Müller, Alwin",
+  "pat": [
+   "Müller",
+   "Alwin"
+  ],
+  "script": {
+   "abcde": "A: frei\nB: Lunge seitengleich belüftet, vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche\nC: tachykard, hypoton\nD: verwirrt, GCS 14, Pupillen rund, mittelweit, isokor und lichtreagibel\nE: Abdomen weich, regelrechte Darmgeräusche, kein Druckschmerz, keine Abwehrspannung; Schmerzen am Becken; keine Druckdolenz an der HWS\nMonitor: Sinustachykardie, HF 130, RR 99/64, SpO₂ 96, AF 20, Temperatur 36,3 °C",
+   "brief": "Ankündigung: Traumatischer Akutraum, UCO leider im OP gebunden. Leitersturz aus 2 Metern Höhe, initial bewusstlos, dann desorientiert, leicht agitiert. Becken- und LWS-Trauma.\nErster Eindruck: Herr auf dem Spineboard immobilisiert, hat noch etwas Blätter, Erde und Gras mitgebracht.\n\nÜbergabe NAW: „Wir bringen euch Herrn Müller nach Sturz von der Leiter aus 2 Metern Höhe bei Gartenarbeiten. A frei, B unauffällig, C tachykard um 130, Blutdruck um 100 systolisch. D initial bewusstlos, bei Eintreffen RTW desorientiert und leicht agitiert, so auch weiterhin bei GCS 14. Pupillen mittelweit, isokor und lichtreagibel. E Schmerzen am Becken, daher Anlage einer Beckenschlinge, sowie Schmerzen in der LWS. An Vorerkrankungen sind eine Osteoporose, eine Hypertonie und ein Vorhofflimmern bekannt. Daher nimmt er Xarelto und Amlodipin ein. Sonst keine Allergien. Angehörige sind auf dem Weg hierher.“",
+   "course": "Während der Untersuchung: Patient wiederholt die gleichen Sachen, ist desorientiert, erbricht plötzlich.\nMit unkorrekter Anlage der Beckenschlinge (auf Höhe des Abdomens mit Außenrotation der Beine) verschlechtern sich die Werte in drei Schritten (Schritte oben).\nSonographie (e-FAST): keine freie Flüssigkeit in Abdomen und kleinem Becken, keine Organläsion von Leber, Milz und Nieren, kein Perikarderguss, keine Pleuraergüsse, beidseits kein Pneumothorax, keine vermehrten B-Linien.",
+   "note": "Materialien: Beckenschlinge (wird falsch angelegt), Decke, cCT (Subduralhämatom), Röntgen und CT Becken (Open-Book-Fraktur). Ausgangswerte aus deinem iSimulate-Screenshot. BGA 2 gehört zum Verlauf ohne korrekte Anlage der Beckenschlinge.",
+   "sampler": "S: Schmerzen Becken und LWS\nA: keine · M: Xarelto, Amlodipin\nP: Osteoporose, arterielle Hypertonie, Vorhofflimmern\nL: vor 2 Stunden · E: Gleichgewicht verloren · R: siehe Verlauf"
+  },
+  "steps": [
+   {
+    "l": "Verlauf 2 (Schlinge falsch)",
+    "mon": {
+     "dia": 60,
+     "hr": 132,
+     "pr": 132,
+     "rr": 22,
+     "spo2": 96,
+     "sys": 91
+    }
+   },
+   {
+    "l": "Verlauf 3",
+    "mon": {
+     "dia": 54,
+     "hr": 129,
+     "pr": 129,
+     "rr": 21,
+     "spo2": 95,
+     "sys": 87
+    }
+   },
+   {
+    "l": "Verlauf 4",
+    "mon": {
+     "dia": 52,
+     "hr": 125,
+     "pr": 125,
+     "rr": 22,
+     "spo2": 95,
+     "sys": 79
+    }
+   }
+  ]
+ },
+ {
+  "id": "fall-ohne-namen",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -3.4,
+     "fhh": 22.5,
+     "fo2": 74.5,
+     "hco3st": 21.4,
+     "hct": 40,
+     "nofi": 1,
+     "so2": 76.8
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.3,
+     "cl": 104,
+     "co": 2.6,
+     "glu": 101,
+     "hb": 13.6,
+     "k": 3.4,
+     "lac": 2.4,
+     "met": 0.4,
+     "na": 139.7,
+     "pco2": 40.7,
+     "ph": 7.35,
+     "po2": 42.7
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:20",
+    "o": {
+     "be": -12.6,
+     "fhh": 11.5,
+     "fo2": 85.5,
+     "hco3st": 15.1,
+     "hct": 23,
+     "nofi": 1,
+     "so2": 88.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.1,
+     "cl": 105,
+     "co": 2.6,
+     "glu": 107,
+     "hb": 7.7,
+     "k": 3.6,
+     "lac": 1.1,
+     "met": 0.4,
+     "na": 134.3,
+     "pco2": 27.5,
+     "ph": 7.31,
+     "po2": 60.7
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA",
+  "mon": {},
+  "name": "Fall ohne Namen"
+ },
+ {
+  "id": "gschwind-rosi",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -8,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 16,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 20,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 5.2,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 48.3,
+     "ph": 7.29,
+     "po2": 65
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:00",
+    "o": {
+     "be": -5,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 20,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 52,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 2.1,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 39,
+     "ph": 7.33,
+     "po2": 65
+    }
+   },
+   {
+    "l": "BGA 3 · venös · 00:10",
+    "o": {
+     "be": -8,
+     "fhh": 22.9,
+     "fo2": 73,
+     "hco3st": 16,
+     "nofi": 1,
+     "so2": 76.1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.5,
+     "cl": 96,
+     "co": 3.2,
+     "glu": 55,
+     "hb": 12.4,
+     "k": 3.6,
+     "lac": 4.3,
+     "met": 0.9,
+     "na": 135,
+     "pco2": 45.9,
+     "ph": 7.32,
+     "po2": 65
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Hypoglykämie bei Alkoholintoxikation · 19 J., weiblich · leicht · 10–15 min · 3 BGA (wie Dürr, Kai)",
+  "mon": {
+   "dia": 57,
+   "hr": 100,
+   "pr": 100,
+   "rh": "sinus",
+   "rr": 10,
+   "spo2": 96,
+   "sys": 90,
+   "t": 35.8,
+   "tOn": 1
+  },
+  "name": "Gschwind, Rosi",
+  "pat": [
+   "Gschwind",
+   "Rosi"
+  ],
+  "script": {
+   "abcde": "A: im Liegen schnarchendes Atemgeräusch, in Seitenlage frei\nB: SpO₂ 96 %, AF 10, flache Atmung\nC: Rekap < 2 s, HF 100, RR 90/60 mmHg (Steuerung: 90/57)\nD: GCS 7 (Augen 1, Geräusche auf Schmerzreiz 2, ungezielte Abwehr auf Schmerz 4); Glukose 20 mg/dL\nE: Erbrochenes überall, riecht nach Alkohol, Temperatur 35,8 °C",
+   "brief": "Ihr erwartet einen KTW vom Hauptbahnhof mit Alkoholintoxikation.\nErster Eindruck: junge Patientin im Dirndl, Erbrochenes auf der Kleidung, in den Haaren und um den Mund herum. Die Patientin liegt auf dem Rücken und zeigt ein schnarchendes Atemgeräusch, die Augen sind geschlossen.\n\nÜbergabe KTW: „Wir bringen euch Frau Gschwind vom Hauptbahnhof. Heute ist echt die Hölle los. So wie es scheint alkoholintoxikiert, für euch zum Ausnüchtern. Vitalwerte waren unauffällig.“",
+   "course": "Glukosegabe: schnelles Aufklaren.\nKeine Glukosegabe: nach 10 Minuten Krampfanfall, nach weiteren 5 Minuten Reanimation (PEA).",
+   "note": "Gleicher Fall wie Dürr, Kai mit anderer Geschichte: die drei BGA sind exakt von dort übernommen. Ausgangswerte aus deinem iSimulate-Screenshot, die Zahlen der Verlaufsschritte sind Vorschläge von mir.",
+   "sampler": "Zunächst: S: Bewusstseinsstörung (GCS 7) · A/M/P: unbekannt · L: vermutlich viel Alkohol in letzter Zeit, aber unklar · E: war auf dem Wasen · R: sonst keine\nNach Aufklaren: S: Hypoglykämie · A: keine · M: Pille · P: keine · L: 1 Maß Bier, sonst nichts gegessen · E: war auf dem Wasen · R: keine Nahrungsaufnahme"
+  },
+  "steps": [
+   {
+    "l": "Glukose gegeben (schnelles Aufklaren)",
+    "mon": {
+     "dia": 65,
+     "hr": 90,
+     "pr": 90,
+     "rr": 14,
+     "spo2": 98,
+     "sys": 105
+    }
+   },
+   {
+    "l": "Ohne Glukose: Krampfanfall (nach 10 min)",
+    "mon": {
+     "hr": 130,
+     "pq": 1,
+     "pr": 130,
+     "ra": 1,
+     "spo2": 88
+    }
+   },
+   {
+    "l": "Reanimation (nach weiteren 5 min)",
+    "mon": {
+     "hr": 40,
+     "pl": 1,
+     "pq": 0,
+     "pr": 40,
+     "ra": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "haddad-leila",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -5.9,
+     "hco3st": 18.9,
+     "hct": 38,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 104,
+     "co": 43.3,
+     "glu": 112,
+     "hb": 13,
+     "k": 2.9,
+     "lac": 5.1,
+     "met": 0.3,
+     "na": 143.2,
+     "pco2": 42.1,
+     "ph": 7.3,
+     "po2": 14.6
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:10",
+    "o": {
+     "be": -3.8,
+     "hco3st": 20.8,
+     "hct": 39,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 104,
+     "co": 25.7,
+     "glu": 99,
+     "hb": 13.2,
+     "k": 3.4,
+     "lac": 3.2,
+     "met": 0.5,
+     "na": 142.2,
+     "pco2": 41.7,
+     "ph": 7.34,
+     "po2": 27.2
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA · Patient Haddad, Leila",
+  "mon": {},
+  "name": "Haddad, Leila",
+  "pat": [
+   "Haddad",
+   "Leila"
+  ]
+ },
+ {
+  "id": "heller-franz",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · respiratorische Azidose",
+    "o": {
+     "be": -2,
+     "fhh": 55,
+     "fo2": 43,
+     "hco3st": 22,
+     "hct": 43,
+     "nofi": 1,
+     "so2": 45
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 102,
+     "co": 1.2,
+     "glu": 170,
+     "hb": 14.5,
+     "k": 4.4,
+     "lac": 1.6,
+     "met": 0.8,
+     "na": 140,
+     "pco2": 82,
+     "ph": 7.16,
+     "po2": 30
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Opiatintoxikation · 54 J., männlich · mittel · 15–20 min · 1 BGA (respiratorische Azidose)",
+  "mon": {
+   "dia": 80,
+   "et": 50,
+   "hr": 94,
+   "pr": 94,
+   "rh": "sinus",
+   "rr": 9,
+   "spo2": 93,
+   "sys": 123,
+   "t": 36.1,
+   "tOn": 1
+  },
+  "name": "Heller, Franz",
+  "pat": [
+   "Heller",
+   "Franz"
+  ],
+  "script": {
+   "abcde": "A: frei\nB: AF 9, SpO₂ 93 %, Vesikuläratmen beidseits mit leichtem exspiratorischen Giemen\nC: Rekap < 2 s\nD: Augen öffnen 1, unverständliche Laute 2, ungezielte Abwehr auf Schmerz 4 (GCS 7); Pupillen träge, eng bis mittelweit, beidseits lichtreagibel\nE: Temperatur 36,1 °C, keine Verletzungen\nMonitor: Sinusrhythmus, HF 94, RR 123/80, SpO₂ 93, AF 9 (Glukose 170 mg/dL, GCS 7)",
+   "brief": "Patient kommt via Rettungsdienst vom Bahnhof. Leicht verwahrlostes Erscheinungsbild, Augen sind geschlossen. Vermutlich zwischen 50 und 60 Jahre alt.\n\nÜbergabe RTW: „Hallo zusammen, wir bringen euch den 54-jährigen Franz Heller bei Verdacht auf Alkoholintoxikation. Er wurde von Passanten neben leeren Bierflaschen am Bahnhof liegend angetroffen, die uns alarmiert hatten.\nA frei, B Sättigung um 94 %, Kreislauf unauffällig, Bewusstseinszustand wie dargestellt – reagiert nur auf Schmerzreiz mit unverständlichen Lauten und Abwehrbewegungen, also GCS 7. Blutzucker war 180, Temperatur bei 35,9 Grad.\nAußer Herstellung der stabilen Seitenlage keine weiteren Maßnahmen.\nZu Allergien, Dauermedikation und Vorgeschichte konnten wir nur den Salbutamol-Inhalator und Zigaretten finden.“",
+   "course": "SpO₂-Einbruch bis 69 %, HF 130, Blutdruck 120/89. Sättigt dann auch mit Sauerstoff nicht mehr adäquat auf (bis 86 %), Abnahme der AF, Pupillen jetzt eng.\nWenn NIV: immer weniger Spontanatmung.\nWenn Intubation: problemlose Beatmung.\nLösung: Opiatintoxikation → Naloxon.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot (Glukose 170, Temperatur 36,1 im Screenshot, 180 und 35,9 in der Übergabe). Die Zahlen der Verlaufsschritte sind Vorschläge von mir, NIV, Intubation und Naloxon sind Alternativen je nach Handeln. BGA: Im Dokument stehen keine Werte, ich habe eine unkompensierte respiratorische Azidose angenommen (pH 7,16, pCO₂ 82, BE −2, Standard-Bikarbonat 22, Glukose 170 wie am Monitor). EKG: Sinusrhythmus (STUPS).",
+   "sampler": "S: Vigilanzminderung\nA: unklar · M: Salbutamol-Spray · P: unbekannt\nL: Trinken vermutlich noch nicht lange her\nE: von Passanten neben Bierflaschen aufgefunden\nR: Verwahrlosung, Raucher"
+  },
+  "steps": [
+   {
+    "l": "SpO₂-Einbruch (langsam, ca. 45 s)",
+    "mon": {
+     "dia": 89,
+     "hr": 130,
+     "pr": 130,
+     "rr": 7,
+     "spo2": 69,
+     "sys": 120
+    },
+    "ramp": 45
+   },
+   {
+    "l": "Unter O₂ nur 86 %, AF fällt, Pupillen eng (ca. 20 s)",
+    "mon": {
+     "rr": 5,
+     "spo2": 86
+    },
+    "ramp": 20
+   },
+   {
+    "l": "NIV: weniger Spontanatmung, CO₂ steigt (ca. 60 s)",
+    "mon": {
+     "co2": 1,
+     "et": 85,
+     "hr": 120,
+     "pr": 120,
+     "rr": 3,
+     "spo2": 82
+    },
+    "ramp": 60
+   },
+   {
+    "l": "Intubation (problemlose Beatmung, ca. 30 s)",
+    "mon": {
+     "co2": 1,
+     "et": 45,
+     "hr": 105,
+     "pr": 105,
+     "rr": 12,
+     "spo2": 95
+    },
+    "ramp": 30
+   },
+   {
+    "l": "Naloxon (Lösung, ca. 30 s)",
+    "mon": {
+     "dia": 80,
+     "et": 40,
+     "hr": 90,
+     "pr": 90,
+     "rr": 14,
+     "spo2": 97,
+     "sys": 125
+    },
+    "ramp": 30
+   }
+  ]
+ },
+ {
+  "id": "hoch-johanna",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -10.5,
+     "fhh": 79.5,
+     "fo2": 18.2,
+     "hco3st": 15.3,
+     "hct": 18,
+     "nofi": 1,
+     "so2": 18.6
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 222,
+     "hb": 2.2,
+     "k": 3.5,
+     "lac": 11.6,
+     "met": 0.6,
+     "na": 128,
+     "pco2": 29.7,
+     "ph": 7.3,
+     "po2": 23.6
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Gastrointestinale Blutung · 52 J., weiblich · mittel · 15–20 min · 1 BGA",
+  "mon": {
+   "co2": 1,
+   "dia": 50,
+   "et": 27,
+   "hr": 111,
+   "ibp": 1,
+   "link": 1,
+   "pl": 0,
+   "pq": 2,
+   "pr": 111,
+   "ra": 0,
+   "rh": "sinus",
+   "rr": 30,
+   "spo2": 95,
+   "sys": 80,
+   "t": 35.8,
+   "tOn": 1
+  },
+  "name": "Hoch, Johanna",
+  "pat": [
+   "Hoch",
+   "Johanna"
+  ],
+  "script": {
+   "abcde": "A: frei\nB: Belastungsdyspnoe, flache SpO₂-Kurve, AF 30\nC: Rekap 4 s, keine äußere Blutung\nD: beginnend schläfrig (Augen öffnen auf Ansprache)\nE: blasses Hautkolorit, etwas Blut in der Unterwäsche, Kältegefühl · Temperatur 35,8 °C",
+   "brief": "Eine Pflegekraft nimmt die Patientin entgegen, es handelt sich um eine fußläufige Patientin.\n„Wissen Sie, ich bin Anwältin von Beruf und in letzter Zeit ist es wahnsinnig stressig. Seit gestern ist aber alles noch viel anstrengender.“\n„Ich bin einfach sehr schnell außer Puste.“",
+   "course": "Muss nach 10 Minuten auf die Toilette. Erneut massiv Durchfall, sehr dunkel. Danach kollaptisch.",
+   "sampler": "S: Diarrhoen seit 4 Tagen, seit 3 Tagen Schwächegefühl, seit 1 Tag Belastungsdyspnoe\nA: Novalgin · M: keine · P: lange nicht mehr beim Arzt\nL: gestern Abend zuletzt Suppe gegessen, Stuhlgang zuletzt sehr dunkle Diarrhoe vor 1 h\nE: kein Ereignis erinnerlich\nR: Alkoholkonsum 10 Bier/Tag, Raucherin, Ibuprofen seit mehreren Tagen"
+  },
+  "steps": [
+   {
+    "l": "Kollaps nach Toilette",
+    "mon": {
+     "dia": 48,
+     "hr": 119,
+     "pr": 119,
+     "spo2": 92,
+     "sys": 73
+    }
+   }
+  ]
+ },
+ {
+  "id": "hospital-katharina",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -2.8,
+     "fhh": 12.8,
+     "fo2": 64.1,
+     "hco3st": 16.5,
+     "hct": 40,
+     "nofi": 1,
+     "so2": 65.2
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.13,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 168,
+     "hb": 13.4,
+     "k": 4.18,
+     "lac": 4.8,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 28.3,
+     "ph": 7.45,
+     "po2": 34.1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:15",
+    "o": {
+     "be": -8,
+     "fhh": 1.7,
+     "fo2": 95.5,
+     "hco3st": 17.5,
+     "hct": 32,
+     "nofi": 1,
+     "so2": 98.2
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.05,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 156,
+     "hb": 10.8,
+     "k": 4.18,
+     "lac": 9.2,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 33.3,
+     "ph": 7.29,
+     "po2": 142.1
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA · Patient Hospital, Katharina",
+  "mon": {},
+  "name": "Hospital, Katharina",
+  "pat": [
+   "Hospital",
+   "Katharina"
+  ]
+ },
+ {
+  "id": "huber-benjamin",
+  "bga": [
+   {
+    "l": "BGA 1",
+    "o": {
+     "be": -4.9,
+     "fhh": 81.6,
+     "fo2": 17.7,
+     "hco3st": 18.3,
+     "hct": 30,
+     "nofi": 1,
+     "so2": 18.4
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 99,
+     "co": 0.6,
+     "glu": 98,
+     "hb": 9.8,
+     "k": 4.8,
+     "lac": 4.5,
+     "met": 1.1,
+     "na": 138,
+     "pco2": 29,
+     "ph": 7.26,
+     "po2": 10.4
+    }
+   },
+   {
+    "l": "BGA 2 (mit O2-Gabe; REA)",
+    "o": {
+     "be": -6.7,
+     "fhh": 0.3,
+     "fo2": 97.4,
+     "hco3st": 15.9,
+     "hct": 20,
+     "nofi": 1,
+     "so2": 99.7
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.1,
+     "cl": 101,
+     "co": 1,
+     "glu": 79,
+     "hb": 6.4,
+     "k": 5.9,
+     "lac": 6.4,
+     "met": 1.3,
+     "na": 131,
+     "pco2": 34,
+     "ph": 7.21,
+     "po2": 202
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "E-Scooter-Sturz mit Pneumothorax · 19 J., männlich · mittel · 20–25 min · 2 BGA",
+  "mon": {
+   "dia": 68,
+   "hr": 127,
+   "pq": 2,
+   "pr": 127,
+   "rh": "sinus",
+   "rr": 26,
+   "spo2": 93,
+   "sys": 105,
+   "t": 35.1,
+   "tOn": 1
+  },
+  "name": "Huber, Benjamin",
+  "pat": [
+   "Huber",
+   "Benjamin"
+  ],
+  "script": {
+   "abcde": "A: Patient schreit\nB: AF 26, SpO₂ 93 % schlecht ableitbar\nC: RR 105/68 mmHg, Puls 127/min, Rekap 5 s\nD: GCS 14, Blutzucker 114 mg/dL, Pupillen rund, mittelweit, isokor, lichtreagibel\nE: multiple Schürfwunden, Deformität linker Unterarm und Clavicula, durchnässt und kalt; Temperatur 35,1 °C\nMonitor: Sinustachykardie, SpO₂ mit schlechter Perfusion (flache Kurve)",
+   "brief": "Ankündigung eines traumatischen Akutraums. Eintreffen in 5 Minuten. UCO allerdings keine Kapazität, da mit vorherigem Schockraum noch im OP. Z. n. E-Scooter-Sturz, agitiert, Unterarm- und Schultertrauma.\nErster Eindruck: Notarztbesatzung, sichtlich genervt, zusätzlich in Begleitung der Polizei. Patient schreit, ist unkooperativ, die Kleidung ist nass.\n\nÜbergabe Notarzt: „Das ist Herr Huber, von der Polizei auf dem nassen Boden liegend aufgefunden. Wie ihr seht agitiert, unkooperativ und deutlich alkoholisiert. So kamen wir ins Spiel. Liegedauer ist völlig unklar. Zum Unfallmechanismus ist er als E-Scooter-Fahrer am Bordstein gestolpert – unklare Geschwindigkeit. Hat keinen Helm getragen. Der E-Scooter lag 3 Meter von ihm entfernt. Anamnestisch wohl kein Kopftrauma, aber Unterarm und Clavicula links sehen kaputt aus. DMS aber intakt. Keine Vorerkrankungen, keine Dauermedikation, Penicillin-Allergie. Vitalwerte und venöser Zugang waren wegen der Agitation nicht möglich.“",
+   "course": "Während der Untersuchung: Patient unkooperativ, aggressiv, schreit die ganze Zeit, klagt ständig über Schmerzen am linken Arm. Er lässt sich kaum untersuchen, toleriert die Monitorüberwachung nicht. → Sedierung.\nNach Sedierung vermindertes Atemgeräusch linksseitig mit zunehmendem B-Problem.\nEntlastung mittels Thoraxdrainage.\nEskalation (ohne rechtzeitige Entlastung): Reanimation.\nSonographie (e-FAST): keine freie Flüssigkeit in Abdomen und kleinem Becken, keine Zeichen einer Organläsion von Leber, Milz und Nieren, kein Perikarderguss, VCI-Durchmesser < 12 mm, keine Pleuraerglüsse, kleiner Pneumothorax Hemithorax links (Barcode-Sign), keine B-Linien.\nMöglicher Einspieler: Polizei fragt mehrfach wegen Blutentnahme.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot. Die Zahlen der Verlaufsschritte sind Vorschläge von mir. Die zwei BGA stammen aus dem früheren Fall B „E-Scooter Sturz unter C2“ (BGA 2 mit O₂-Gabe und REA), Fall B wurde durch diesen Fall ersetzt. Die Reanimation ist als PEA angenommen (meine Annahme). Materialien: Röntgen (Radiopaedia left-tension-pneumothorax, distal-radius-fracture-17 und Clavicula-Playlist).",
+   "sampler": "S: E-Scooter-Sturz, Extremitätentrauma, C2-Intoxikation\nA: Penicillin · M: keine · P: keine\nL: Tetanusimpfung unklar, 19 Uhr Döner\nE: war feiern, ca. 6 Bier + 4 Longdrinks, daher Sturz\nR: unkooperativ, C2-Intoxikation"
+  },
+  "steps": [
+   {
+    "l": "Sedierung (danach vermindertes AG links)",
+    "mon": {
+     "dia": 62,
+     "hr": 135,
+     "pr": 135,
+     "rr": 30,
+     "spo2": 88,
+     "sys": 98
+    }
+   },
+   {
+    "l": "Thoraxdrainage (Entlastung)",
+    "mon": {
+     "dia": 72,
+     "hr": 110,
+     "pr": 110,
+     "rr": 20,
+     "spo2": 96,
+     "sys": 115
+    }
+   },
+   {
+    "l": "Eskalation: Reanimation (PEA)",
+    "mon": {
+     "hr": 130,
+     "pl": 1,
+     "pr": 130,
+     "rh": "sinus"
+    }
+   }
+  ]
+ },
+ {
+  "id": "keller-martina",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -0.2,
+     "hco3st": 22.3,
+     "hct": 43,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 162,
+     "hb": 12.7,
+     "k": 3.6,
+     "lac": 1.7,
+     "met": 0.6,
+     "na": 135,
+     "pco2": 45.2,
+     "ph": 7.36,
+     "po2": 23.6
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "1 BGA · Patient Keller, Martina",
+  "mon": {},
+  "name": "Keller, Martina",
+  "pat": [
+   "Keller",
+   "Martina"
+  ]
+ },
+ {
+  "id": "kohler-holger",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": 13.6,
+     "fhh": 77.7,
+     "fo2": 19.3,
+     "hco3st": 12.6,
+     "hct": 32,
+     "nofi": 1,
+     "so2": 19.9
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1,
+     "cl": 92,
+     "co": 2.5,
+     "glu": 121,
+     "hb": 10.8,
+     "k": 4.1,
+     "lac": 22.6,
+     "met": 0.5,
+     "na": 144.1,
+     "pco2": 48.8,
+     "ph": 7.14,
+     "po2": 19.9
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:50",
+    "o": {
+     "be": 19.1,
+     "fhh": 7.4,
+     "fo2": 90.6,
+     "hco3st": 15.5,
+     "hct": 28,
+     "nofi": 1,
+     "so2": 92.4
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1,
+     "cl": 95,
+     "co": 1.5,
+     "glu": 108,
+     "hb": 9.5,
+     "k": 3.2,
+     "lac": 19.1,
+     "met": 0.5,
+     "na": 141.4,
+     "pco2": 31.6,
+     "ph": 7.28,
+     "po2": 79.2
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA · Patient Kohler, Holger",
+  "mon": {},
+  "name": "Kohler, Holger",
+  "pat": [
+   "Kohler",
+   "Holger"
+  ]
+ },
+ {
+  "id": "kohler-lasse",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -4.3,
+     "hco3st": 21,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.26,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 85,
+     "hb": 9.6,
+     "k": 4.78,
+     "lac": 6.7,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 24.3,
+     "ph": 7.26,
+     "po2": 24.1
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "1 BGA · Patient Köhler, Lasse",
+  "mon": {},
+  "name": "Köhler, Lasse",
+  "pat": [
+   "Köhler",
+   "Lasse"
+  ]
+ },
+ {
+  "id": "kruger-sabine",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -3.2,
+     "hco3st": 21,
+     "hct": 42,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.26,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 126,
+     "hb": 13.2,
+     "k": 4.78,
+     "lac": 6.7,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 24.3,
+     "ph": 7.26,
+     "po2": 24.1
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "1 BGA · Patient Krüger, Sabine",
+  "mon": {},
+  "name": "Krüger, Sabine",
+  "pat": [
+   "Krüger",
+   "Sabine"
+  ]
+ },
+ {
+  "id": "muller-joachim",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -24.7,
+     "hco3st": 7.2,
+     "hct": 42,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.26,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 330,
+     "hb": 14.4,
+     "k": 4.78,
+     "lac": 15.64,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 57.9,
+     "ph": 6.827,
+     "po2": 24.1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:10",
+    "o": {
+     "be": -24.7,
+     "fhh": 12.8,
+     "fo2": 84.4,
+     "hco3st": 7.2,
+     "hct": 42,
+     "nofi": 1,
+     "so2": 86.8
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.26,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 330,
+     "hb": 14.4,
+     "k": 4.78,
+     "lac": 15.64,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 57.9,
+     "ph": 6.827,
+     "po2": 85.9
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA · Patient Müller, Joachim",
+  "mon": {},
+  "name": "Müller, Joachim",
+  "pat": [
+   "Müller",
+   "Joachim"
+  ]
+ },
+ {
+  "id": "preu-johannes",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -3.2,
+     "hco3st": 22.3,
+     "hct": 43,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 162,
+     "hb": 12.7,
+     "k": 3.2,
+     "lac": 7.8,
+     "met": 0.6,
+     "na": 135,
+     "pco2": 65.3,
+     "ph": 7.29,
+     "po2": 23.6
+    }
+   },
+   {
+    "l": "BGA 2 · venös · 00:00",
+    "o": {
+     "be": -3.2,
+     "hco3st": 22.3,
+     "hct": 43,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 162,
+     "hb": 12.7,
+     "k": 3.2,
+     "lac": 2.8,
+     "met": 0.6,
+     "na": 135,
+     "pco2": 65.3,
+     "ph": 7.27,
+     "po2": 23.6
+    }
+   },
+   {
+    "l": "BGA 3 · arteriell · 00:10",
+    "o": {
+     "be": -3.2,
+     "fhh": 79.5,
+     "fo2": 18.2,
+     "hco3st": 22.3,
+     "hct": 43,
+     "nofi": 1,
+     "so2": 90.4
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 162,
+     "hb": 12.7,
+     "k": 3.2,
+     "lac": 2.8,
+     "met": 0.6,
+     "na": 135,
+     "pco2": 67.7,
+     "ph": 7.26,
+     "po2": 86.2
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "3 BGA · Patient Preuß, Johannes",
+  "mon": {},
+  "name": "Preuß, Johannes",
+  "pat": [
+   "Preuß",
+   "Johannes"
+  ]
+ },
+ {
+  "id": "rosso-francesa",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · unauffällig",
+    "o": {
+     "be": 0,
+     "fhh": 28,
+     "fo2": 69,
+     "hco3st": 24,
+     "hct": 41,
+     "nofi": 1,
+     "so2": 71
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 103,
+     "co": 1,
+     "glu": 106,
+     "hb": 13.5,
+     "k": 4,
+     "lac": 1.2,
+     "met": 0.8,
+     "na": 140,
+     "pco2": 46,
+     "ph": 7.36,
+     "po2": 40
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "ICB mit Ziel Intubation · 53 J., weiblich · mittel · 20–25 min · 1 BGA (unauffällig)",
+  "mon": {
+   "dia": 111,
+   "hr": 108,
+   "pq": 0,
+   "pr": 108,
+   "rh": "ves",
+   "rr": 12,
+   "spo2": 95,
+   "sys": 210,
+   "t": 36.3,
+   "tOn": 1
+  },
+  "name": "Rosso, Francesa",
+  "pat": [
+   "Rosso",
+   "Francesa"
+  ],
+  "script": {
+   "abcde": "A: frei\nC: harter, schneller Puls palpabel\nD: Augen öffnen sich bei Ansprache (GCS 14)\nMonitor: Sinusrhythmus mit VES, HF 108, RR 210/111, SpO₂ 95, AF 12, Temperatur 36,3 °C (Glukose 106 mg/dL, GCS 14)",
+   "brief": "Ankündigung: Stroke Alarm, weiblich, 53 Jahre, Sehstörungen, Kopfschmerzen, Schwindel. Bekannte Migräne. RTW besteht auf Stroke Alarm. Eintreffen in 5 Minuten.\nErster Eindruck: Patientin mit geschlossenen Augen und leicht schmerzverzerrtem Gesicht.\n\nÜbergabe RTW: „Wir bringen euch Fr. Rosso, 53 Jahre. Sie hat heute bei der Arbeit am Bildschirm plötzlich einsetzende Sehstörungen und Kopfschmerzen bekommen. Dies kennt sie von ihrer Migräne bereits, jedoch hat sie zusätzlich einen neuen, lageunabhängigen Schwindel. Während der Fahrt ist der Blutdruck deutlich angestiegen. Die letzte Messung eben in der Einfahrt war bei über 200 systolisch. Aber sie hat auch eine bekannte Hypertonie. Wir haben euch schon einen rosa Zugang gelegt und Jono läuft.“",
+   "course": "Patientin entwickelt rasch Wortfindungsstörungen sowie Übelkeit.\nIm Verlauf nehmen die Kopfschmerzen zu, RR steigt, HF sinkt langsam.\nPatientin trübt rasch ein und entwickelt ggf. Strecksynergismen.\nZiel: bei fehlenden Schutzreflexen Entscheidung zur Intubation vor CT.\nEinspieler: Neurologe möchte von Anfang an bereits untersuchen.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot. Das Skript beschreibt nur die Tendenz, alle Zahlen der Verlaufsschritte sind Vorschläge von mir. BGA: unauffällige venöse BGA, Werte von mir angenommen (Glukose 106 wie am Monitor). EKG: Sinusrhythmus mit VES (jede vierte Aktion eine VES). Materialien: CT-Schädel (Radiopaedia intracerebral-haemorrhage-11, https://radiopaedia.org/cases/intracerebral-haemorrhage-11?lang=us).",
+   "sampler": "S: Schwindel, Doppelbilder, Kopfschmerzen\nA: Novalgin, irgendein Antibiotikum\nM: Candesartan, Simvastatin, L-Thyroxin, Sertralin\nP: arterielle Hypertonie, Migräne, Hypothyreose, Depressionen\nL: Frühstück ca. 9 Uhr; letzte Migräne vor ca. 1 Monat\nE: bei der Arbeit am Monitor aufgetreten\nR: Nikotinabusus 15 py, beruflich viel Stress"
+  },
+  "steps": [
+   {
+    "l": "Wortfindungsstörung, Übelkeit",
+    "mon": {
+     "dia": 116,
+     "hr": 100,
+     "pr": 100,
+     "rr": 13,
+     "spo2": 95,
+     "sys": 220
+    }
+   },
+   {
+    "l": "Kopfschmerzen zunehmend (RR steigt, HF sinkt)",
+    "mon": {
+     "dia": 126,
+     "hr": 78,
+     "pr": 78,
+     "rr": 12,
+     "spo2": 94,
+     "sys": 238
+    }
+   },
+   {
+    "l": "Eintrübung, Strecksynergismen",
+    "mon": {
+     "dia": 135,
+     "hr": 55,
+     "pr": 55,
+     "rr": 8,
+     "spo2": 90,
+     "sys": 255
+    }
+   }
+  ]
+ },
+ {
+  "id": "schnabel-frank",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -1.2,
+     "hco3st": 22.2,
+     "hct": 40,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.13,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 234,
+     "hb": 13.4,
+     "k": 4.18,
+     "lac": 3.2,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 28,
+     "ph": 7.52,
+     "po2": 22
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:15",
+    "o": {
+     "be": -1.3,
+     "fhh": 8.7,
+     "fo2": 88.5,
+     "hco3st": 22.4,
+     "hct": 41,
+     "nofi": 1,
+     "so2": 91
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.05,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 156,
+     "hb": 13.3,
+     "k": 4.18,
+     "lac": 4.5,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 27.2,
+     "ph": 7.53,
+     "po2": 62.6
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Lungenödem mit Ziel: Intubation · 69 J., männlich · schwer · 20–30 min · 2 BGA",
+  "mon": {
+   "dia": 114,
+   "hr": 106,
+   "pq": 2,
+   "pr": 106,
+   "rh": "sinus",
+   "rr": 32,
+   "spo2": 88,
+   "sys": 222,
+   "t": 36.7,
+   "tOn": 1
+  },
+  "name": "Schnabel, Frank",
+  "pat": [
+   "Schnabel",
+   "Frank"
+  ],
+  "script": {
+   "abcde": "A: Patient spricht mit dem Team\nB: AF 32, grobblasiges Rasselgeräusch, kurzatmig\nC: Rekap 2–3 s\nD: Augen weit aufgerissen, ängstlich\nE: Beinoödeme\nMonitor: Sinusrhythmus, HF 106, RR 222/114, SpO₂ 88 mit flacher Kurve, AF 32, Temperatur 36,7 °C (Glukose 118 mg/dL, GCS 15)",
+   "brief": "Ihr erwartet einen Akutraum, männlicher Patient, Sättigung unter 15 Liter Sauerstoff bei 88, initial 74 %. Eintreffen in 5 Minuten.\nIhr seht einen männlichen adipösen Patienten, sitzend mit deutlich angestrengter Atmung unter Sauerstoffmaske. Die Augen sind weit aufgerissen und er wirkt sehr ängstlich.\n\nÜbergabe Notarzt: „Das ist Herr Schnabel, 69-jähriger Patient. Alarmierung durch die Ehefrau aufgrund stärkster Luftnot. Schon seit längerem kurzatmig – vor allem bei Belastung. Heute erstmals unter Ruhe keine Besserung. Verweigert Besuche bei Hausarzt, da beim letzten Besuch vor ca. 2 Jahren zu Gewichtsreduktion und Nikotinkarenz geraten wurde. Er sollte ergänzend Antihypertensiva nehmen, jedoch habe er diese abgesetzt, da die Packung leer gegangen sei. Bei unserem Eintreffen zeigt der Patient starke Unruhe und spricht aufgrund von Luftnot lediglich in kurzen abgehackten Sätzen. RTW hat ihn bei initialer Sättigung von 74 % mit 15 Litern Sauerstoff versorgt. Darunter jetzt auf 88 % angestiegen. Anlage eines i.v. Zugangs leider mehrfach frustran.“",
+   "course": "Positionierung (Herzbett): Erleichterung der Atmung.\nMedikamentengabe (Nitrat, Diuretikum, Morphin/Mida): kurzzeitige leichte Besserung.\nNIV: wird trotz Sedierung vom Patienten nicht toleriert, zusätzlich viel Schaum vor und im Mundraum.\nIntubation: deutliche Besserung.\nGgf. auf EKG STEMI.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot. Die Werte der Verlaufsschritte sind Vorschläge von mir, das Skript beschreibt nur die Tendenz. Die P-Wellen-Inversion aus dem Skript kann der Monitor nicht darstellen. Materialien: EKG, BGA 1, BGA 2, ggf. BGA 3, Röntgen-Thorax (Radiopaedia pulmonary-oedema-17).",
+   "sampler": "S: Sprechdyspnoe, Unruhe/Erstickungsangst, hypertensive Krise, blasses Hautkolorit\nA: keine\nM: eigentlich Antihypertensiva, aber selbstständig abgesetzt\nP: arterielle Hypertonie, leidet schon länger unter Kurzatmigkeit\nL: letzte Mahlzeit Pizza vor ca. 2 Std\nR: Adipositas, Nikotinabusus ca. 35 py"
+  },
+  "steps": [
+   {
+    "l": "Herzbett-Lagerung (Erleichterung)",
+    "mon": {
+     "rr": 28,
+     "spo2": 90
+    }
+   },
+   {
+    "l": "Nitrat, Diuretikum, Morphin/Mida (leichte Besserung)",
+    "mon": {
+     "dia": 100,
+     "hr": 100,
+     "pr": 100,
+     "rr": 26,
+     "spo2": 92,
+     "sys": 190
+    }
+   },
+   {
+    "l": "NIV nicht toleriert (Schaum)",
+    "mon": {
+     "hr": 112,
+     "pr": 112,
+     "rr": 34,
+     "spo2": 86
+    }
+   },
+   {
+    "l": "Intubation (deutliche Besserung)",
+    "mon": {
+     "dia": 85,
+     "hr": 95,
+     "pr": 95,
+     "rr": 14,
+     "spo2": 96,
+     "sys": 150
+    }
+   },
+   {
+    "l": "EKG: STEMI",
+    "mon": {
+     "rh": "stemi"
+    }
+   }
+  ]
+ },
+ {
+  "id": "wagner-gerhard",
+  "bga": [
+   {
+    "l": "",
+    "o": {
+     "be": -3.2,
+     "fhh": 77.9,
+     "fo2": 19.9,
+     "hco3st": 19.8,
+     "hct": 44,
+     "nofi": 1,
+     "so2": 20.3
+    },
+    "typ": "Venös",
+    "v": {
+     "bil": 0.5,
+     "ca": 1.2,
+     "cl": 99,
+     "co": 0.6,
+     "fio2": 21,
+     "glu": 189,
+     "hb": 14.9,
+     "k": 4.3,
+     "lac": 3.2,
+     "met": 1.6,
+     "na": 135.3,
+     "pco2": 35.5,
+     "ph": 7.31,
+     "po2": 15.9,
+     "t": 37
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "VT mit Reanimation · Prof. Wagner, 54 J., männlich · mittel · 20–30 min · 1 BGA",
+  "mname": "Prof. Wagner, G.",
+  "mon": {
+   "co2": 0,
+   "dia": 44,
+   "et": 38,
+   "hr": 229,
+   "ibp": 1,
+   "link": 1,
+   "pl": 0,
+   "pq": 3,
+   "pr": 229,
+   "ra": 1,
+   "rh": "vt2",
+   "rr": 32,
+   "spo2": 88,
+   "sys": 70,
+   "t": 36.8,
+   "tOn": 0
+  },
+  "name": "Wagner, Gerhard",
+  "pat": [
+   "Wagner",
+   "Gerhard"
+  ],
+  "script": {
+   "abcde": "B: Dyspnoe\nC: spürt den Herzschlag, Schwindel\nE: blass, schwitzend\nMonitor: VT 2 (monomorphe ventrikuläre Tachykardie), HF 229, RR 70/44, SpO₂ 89, AF 24, Temperatur 36,9 °C",
+   "brief": "Eine Pflegekraft nimmt den Patienten entgegen, es handelt sich um einen fußläufigen Patienten.\nErster Eindruck: männlicher Patient, etwas blass, schwitzend. Kommt in Begleitung von zwei Studierenden.",
+   "course": "VT immer instabiler werdend. Egal ob mit oder ohne Kardioversion wird der Patient reanimationspflichtig (pulslose VT). ROSC bei der 5. Analyse nach Amiodaron und Adrenalin.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot. Die Werte der Schritte „instabiler“ und „ROSC“ sind Vorschläge von mir. EKG 1 (HF 229) ist VT 2, EKG 2 (HF 117, QRS 147 ms) ist „Post VT“ und wird im ROSC-Schritt gesetzt.",
+   "sampler": "S: Schwindel, Schwitzen, Luftnot, schneller Herzschlag\nA: keine · M: Candesartan · P: arterielle Hypertonie\nL: vor 4 Stunden · E: während der Vorlesung vor 15 Minuten · R: Stress"
+  },
+  "steps": [
+   {
+    "l": "VT instabiler",
+    "mon": {
+     "dia": 38,
+     "hr": 229,
+     "pr": 229,
+     "spo2": 85,
+     "sys": 60
+    }
+   },
+   {
+    "l": "Pulslose VT (Reanimation)",
+    "mon": {
+     "pl": 1,
+     "rh": "vt2"
+    }
+   },
+   {
+    "l": "ROSC (5. Analyse)",
+    "mon": {
+     "cc": 0,
+     "dia": 65,
+     "hr": 117,
+     "pl": 0,
+     "pq": 0,
+     "pr": 117,
+     "rh": "pvt",
+     "rosc": 1,
+     "spo2": 94,
+     "sys": 105
+    }
+   }
+  ]
+ },
+ {
+  "id": "wagner-gesine",
+  "bga": [
+   {
+    "l": "BGA 1 (Werte wie Prof. Wagner)",
+    "o": {
+     "be": -3.2,
+     "fhh": 77.9,
+     "fo2": 19.9,
+     "hco3st": 19.8,
+     "hct": 44,
+     "nofi": 1,
+     "so2": 20.3
+    },
+    "typ": "Venös",
+    "v": {
+     "bil": 0.5,
+     "ca": 1.2,
+     "cl": 99,
+     "co": 0.6,
+     "fio2": 21,
+     "glu": 189,
+     "hb": 14.9,
+     "k": 4.3,
+     "lac": 3.2,
+     "met": 1.6,
+     "na": 135.3,
+     "pco2": 35.5,
+     "ph": 7.31,
+     "po2": 15.9,
+     "t": 37
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "AV-Block III° mit Reanimation · Prof. Gesine Wagner, 54 J., weiblich · mittel · 20–30 min · 1 BGA (wie Prof. Wagner)",
+  "mname": "Prof. Wagner, Ges.",
+  "mon": {
+   "dia": 53,
+   "hr": 35,
+   "pq": 2,
+   "pr": 35,
+   "rh": "avb3",
+   "rr": 21,
+   "spo2": 91,
+   "sys": 91,
+   "t": 36.6,
+   "tOn": 1
+  },
+  "name": "Wagner, Gesine",
+  "pat": [
+   "Wagner",
+   "Gesine"
+  ],
+  "script": {
+   "abcde": "C: Schwindel, präkollaptisch\nMonitor: AV-Block III°, HF 35, RR 91/53, SpO₂ 91 mit flacher Kurve, AF 21, Temperatur 36,6 °C",
+   "brief": "Eine Pflegekraft nimmt die Patientin entgegen, es handelt sich um eine fußläufige Patientin. Die Leitstelle hat angerufen, da sei jemand, der gleich reinkommen sollte.\nErster Eindruck: weibliche Patientin, etwas blass, schwitzend. Kommt in Begleitung von zwei Studierenden.",
+   "course": "AV-Block III° immer instabiler werdend. Egal wie, die Patientin wird reanimationspflichtig (pulslose elektrische Aktivität, PEA).\nROSC bei der 5. Analyse nach der 2. Gabe Adrenalin.",
+   "note": "Ausgangswerte aus deinem iSimulate-Screenshot (HF 35, RR 91/53, SpO₂ 91, AF 21, Temperatur 36,6 °C). Die Werte von „instabiler“ sind Vorschläge von mir, die ROSC-Werte (HF 97, RR 97/63, SpO₂ 88) stammen aus dem ROSC-Feld deines Screenshots. Die BGA-Werte sind die von Prof. Wagner, im Dokument steht keine eigene. Materialien: EKG 1 AV-Block III° (STUPS-Sammlung).",
+   "sampler": "S: synkopiert, jetzt Schwindel, präkollaptisch\nA: keine · M: Candesartan · P: arterielle Hypertonie\nL: vor 4 Stunden · E: während der Vorlesung vor 15 Minuten · R: Stress"
+  },
+  "steps": [
+   {
+    "l": "AV-Block instabiler",
+    "mon": {
+     "dia": 45,
+     "hr": 30,
+     "pr": 30,
+     "spo2": 87,
+     "sys": 75
+    }
+   },
+   {
+    "l": "PEA (pulslos)",
+    "mon": {
+     "pl": 1,
+     "rh": "avb3"
+    }
+   },
+   {
+    "l": "ROSC (5. Analyse, nach 2. Adrenalin)",
+    "mon": {
+     "cc": 0,
+     "dia": 63,
+     "hr": 97,
+     "pl": 0,
+     "pq": 0,
+     "pr": 97,
+     "rh": "sinus",
+     "rosc": 1,
+     "spo2": 88,
+     "sys": 97
+    }
+   }
+  ]
+ },
+ {
+  "id": "weber-laura",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -0.2,
+     "hco3st": 22.3,
+     "hct": 43,
+     "nofi": 1
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.16,
+     "cl": 109,
+     "co": 1.7,
+     "glu": 162,
+     "hb": 12.7,
+     "k": 3.6,
+     "lac": 1.3,
+     "met": 0.6,
+     "na": 135,
+     "pco2": 45.2,
+     "ph": 7.36,
+     "po2": 23.6
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "1 BGA · Patient Weber, Laura",
+  "mon": {},
+  "name": "Weber, Laura",
+  "pat": [
+   "Weber",
+   "Laura"
+  ]
+ },
+ {
+  "id": "weber-marc",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "o": {
+     "be": -9.8,
+     "fhh": 12.8,
+     "fo2": 64.1,
+     "hco3st": 16.5,
+     "hct": 40,
+     "nofi": 1,
+     "so2": 65.2
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.13,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 168,
+     "hb": 13.4,
+     "k": 4.18,
+     "lac": 6.1,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 38.3,
+     "ph": 7.26,
+     "po2": 34.1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:10",
+    "o": {
+     "be": -8,
+     "fhh": 1.7,
+     "fo2": 95.5,
+     "hco3st": 17.5,
+     "hct": 32,
+     "nofi": 1,
+     "so2": 98.2
+    },
+    "typ": "Arteriell",
+    "v": {
+     "ca": 1.05,
+     "cl": 102,
+     "co": 2.6,
+     "glu": 156,
+     "hb": 10.8,
+     "k": 4.18,
+     "lac": 5.2,
+     "met": 0.2,
+     "na": 140.6,
+     "pco2": 33.3,
+     "ph": 7.32,
+     "po2": 142.1
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "2 BGA · Patient Weber, Marc",
+  "mon": {},
+  "name": "Weber, Marc",
+  "pat": [
+   "Weber",
+   "Marc"
+  ]
+ },
+ {
+  "id": "winkler-stefan",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · unauffällig",
+    "o": {
+     "be": 0,
+     "fhh": 28,
+     "fo2": 69,
+     "hco3st": 24,
+     "hct": 43,
+     "nofi": 1,
+     "so2": 71
+    },
+    "typ": "Venös",
+    "v": {
+     "ca": 1.2,
+     "cl": 103,
+     "co": 1,
+     "glu": 96,
+     "hb": 14.5,
+     "k": 4,
+     "lac": 1.4,
+     "met": 0.8,
+     "na": 140,
+     "pco2": 46,
+     "ph": 7.36,
+     "po2": 40
+    }
+   }
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Anaphylaxie Grad 4 · 48 J., männlich · mittel · 15–20 min · BGA optional (unauffällig)",
+  "mon": {
+   "dia": 53,
+   "hr": 120,
+   "pq": 2,
+   "pr": 120,
+   "rh": "sinus",
+   "rr": 25,
+   "spo2": 98,
+   "sys": 91,
+   "t": 37,
+   "tOn": 1
+  },
+  "name": "Winkler, Stefan",
+  "pat": [
+   "Winkler",
+   "Stefan"
+  ],
+  "script": {
+   "abcde": "A: frei\nB: AF 25/min, vesikuläres Atemgeräusch beidseits\nC: Rekap 3 s, keine Blutung\nD: unauffällig\nE: lokale Rötung am Hals rechts, Urtikaria am Oberkörper\nMonitor: Sinustachykardie, HF 120, RR 91/53, SpO₂ 98 mit flacher Kurve, AF 25, Temperatur 37,0 °C (Glukose 96 mg/dL, GCS 15)",
+   "brief": "Eine Pflegekraft nimmt den Patienten entgegen, es handelt sich um einen fußläufigen Patienten. Der Patient wurde durch die Triage-Pflege nach hinten in die INA gebracht.\nErster Eindruck: Patient liegt auf der Liege. Leicht ad­ipöser Patient, kaltschweißig, blass, Rötung am Hals, stöhnt, windet sich und hält sich die Brust, wirkt ängstlich.\n\nÜbergabe Triage-Pflege: „Das ist Herr Winkler, er habe einen Stich am Hals verspürt. Seither klagt er über stärkste Brustschmerzen, hat Z. n. Herzinfarkt vor 2 Jahren. Bekannte Allergie auf Wespengift und Paracetamol. Ich habe ihn wegen der stärksten Brustschmerzen orange triagiert. Vitalwerte habe ich noch keine erhoben.“",
+   "course": "Besserung der Symptomatik auf Adrenalin i.m.: HF sinkt, RR steigt bis 110/60.\nNach 5 Minuten erneute Schmerzzunahme trotz Adrenalin und vollständiger antiallergener Medikation. Abfallende Herzfrequenz innerhalb von 30 s bis auf 25/min, danach PEA. Bewusstseinsverlust ab HF 45.\nSofort stabiler ROSC nach erneutem Adrenalin i.m. oder i.v.",
+   "note": "Ausgangswerte und RR 110/60 aus dem Skript und deinem iSimulate-Screenshot. Die übrigen Zahlen der Verlaufsschritte (außer HF 45 und 25) sind Vorschläge von mir. BGA: Im Dokument stehen keine Werte, die Simulierenden müssen nicht unbedingt eine BGA machen. Hinterlegt ist eine unauffällige venöse BGA mit angenommenen Werten, falls doch eine abgenommen wird.",
+   "sampler": "S: stärkste Brustschmerzen\nA: Wespe, Paracetamol\nM: Aspirin 100 mg, Amlodipin 5 mg\nP: Herzinfarkt vor 2 Jahren, arterielle Hypertonie, Diabetes Typ 2\nL: Mahlzeit vor 3 h, getrunken vor 1 h\nE: Stich am Hals verspürt\nR: Adipositas, Raucher, Diabetes, Hypertonie"
+  },
+  "steps": [
+   {
+    "l": "Adrenalin i.m. (Besserung)",
+    "mon": {
+     "dia": 60,
+     "hr": 100,
+     "pr": 100,
+     "rr": 20,
+     "spo2": 98,
+     "sys": 110
+    }
+   },
+   {
+    "l": "Schmerzzunahme (automatisch: HF 45, HF 25, PEA)",
+    "seq": [
+     {
+      "d": 0,
+      "l": "HF 45, Bewusstlosigkeit",
+      "mon": {
+       "dia": 40,
+       "hr": 45,
+       "pr": 45,
+       "spo2": 92,
+       "sys": 70
+      }
+     },
+     {
+      "d": 5,
+      "l": "HF 25",
+      "mon": {
+       "dia": 30,
+       "hr": 25,
+       "pr": 25,
+       "spo2": 85,
+       "sys": 50
+      }
+     },
+     {
+      "d": 10,
+      "l": "PEA, pulslos",
+      "mon": {
+       "hr": 25,
+       "pl": 1,
+       "pr": 25,
+       "rh": "sinus"
+      }
+     }
+    ]
+   },
+   {
+    "l": "ROSC nach Adrenalin",
+    "mon": {
+     "cc": 0,
+     "dia": 65,
+     "hr": 95,
+     "pl": 0,
+     "pr": 95,
+     "rosc": 1,
+     "spo2": 94,
+     "sys": 105
+    }
+   }
+  ]
+ }
+]
