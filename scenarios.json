@@ -2061,5 +2061,477 @@
     }
    }
   ]
+ },
+ {
+  "id": "konig-melchior",
+  "cat": "Meine Fälle",
+  "name": "König, Melchior",
+  "pat": [
+   "König",
+   "Melchior"
+  ],
+  "desc": "Hochrisiko-Lungenarterienembolie mit Reanimation (PEA) · 69 J., männlich · schwer · ca. 15 min · 3 BGA",
+  "mon": {
+   "hr": 132,
+   "pr": 132,
+   "rh": "sinus",
+   "sys": 80,
+   "dia": 45,
+   "rr": 32,
+   "spo2": 89,
+   "t": 36.3,
+   "tOn": 1,
+   "pq": 2
+  },
+  "bga": [
+   {
+    "l": "BGA 1 · arteriell · initial",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.3,
+     "pco2": 29,
+     "po2": 58,
+     "hb": 13.8,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 138,
+     "k": 4.3,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 156,
+     "lac": 6.4
+    },
+    "o": {
+     "be": -11,
+     "hco3st": 14,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · unter CPR",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.09,
+     "pco2": 45,
+     "po2": 65,
+     "hb": 13.5,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 138,
+     "k": 4.6,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 168,
+     "lac": 10.2
+    },
+    "o": {
+     "be": -16,
+     "hco3st": 13,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 3 · arteriell · nach ROSC",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.17,
+     "pco2": 39,
+     "po2": 85,
+     "hb": 13.4,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 139,
+     "k": 4.5,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 174,
+     "lac": 9.5
+    },
+    "o": {
+     "be": -13,
+     "hco3st": 14,
+     "nofi": 1
+    }
+   }
+  ],
+  "script": {
+   "abcde": "A: frei, kurze Sätze\nB: Tachypnoe, beidseits vesikulär\nC: kaltschweißig, schwache Pulse, Rekapillarisierung 4–5 s\nD: GCS 14 (E4 V4 M6), unruhig\nE: linkes Bein geschwollen, reizlose OP-Narbe\nMonitor: Sinustachykardie, HF 132, RR 80/45, SpO₂ 89 % (initial 15 l/min O₂ über Reservoirmaske), AF 32, Temperatur 36,3 °C",
+   "brief": "Rettungsdienstliche Anmeldung: „Hallo, hier der Rettungsdienst. Wir kommen mit einem 69-jährigen männlichen Patienten nach kurzzeitiger Synkope. Aktuell wieder ansprechbar, deutlich kreislaufinstabil und dyspnoisch. Systolischer Blutdruck um 80 mmHg, Herzfrequenz 130/min. IV-Zugang und Sauerstoffgabe etabliert. Ankunft in fünf Minuten. Wir benötigen einen Schockraum.“\n\nÜbergabe: Während einer längeren Reise plötzlich kollabiert, bei RD-Eintreffen ansprechbar, kaltschweißig und reduziert. Keine präklinische CPR. Auf Nachfrage: plötzliche Dyspnoe, atemabhängige Thoraxschmerzen, Schwindel; keine Allergien; Ramipril 5 mg, Ibuprofen bei Bedarf; Hypertonie, Knie-TEP links vor drei Wochen; letzte Mahlzeit vor vier Stunden; lange Reise aus dem Morgenland; Immobilisation, beendete Thromboseprophylaxe, seit zwei Tagen schmerzhaft geschwollenes linkes Bein.",
+   "course": "Ohne relevante Kreislaufstabilisierung: Peri-Arrest nach ca. 2 min, dann Bewusstlosigkeit und PEA. Unter hochwertiger CPR und Adrenalin etCO₂ 9–12, PEA persistiert.\nPOCUS: RV/LV > 1, reduzierter LV-Füllungszustand, V. poplitea links nicht vollständig komprimierbar, Lungengleiten beidseits, kein Erguss. RV-Dilatation und niedriges etCO₂ allein sind nicht beweisend.\nThrombolyse: zunächst weiter PEA, fortgesetzte CPR (verlängerte CPR 60–90 min erwägen). ROSC erst nach angekündigtem Zeitsprung nach der Ursachenbehandlung (etCO₂ 34, tastbarer Puls).\nKeine Ursachenbehandlung: persistierende PEA, ECPR-Entscheidung. Alternativ Übergabe an das ECMO-Team als erfolgreicher Abschluss.",
+   "note": "Christmas Megacode, Fall 1 „Driving Home for Christmas“ (Nordpol-Figur: König Melchior). Rhythmus: PEA. Diagnose bleibt den Teilnehmenden zunächst verborgen. Alle Befunde sind konstruiert; Lyse-Dosierung und ECPR-Kriterien vorab lokal prüfen.\n12-Kanal-EKG auf Anforderung: Sinustachykardie, inkompletter RSB, S1Q3T3, T-Negativierungen V1–V4, keine ST-Hebungen.\nErwartete Maßnahmen: ABCDE und Schockerkennung; Reanimationsvorbereitung, Standard-ALS bei PEA; 4 H und HITS, POCUS ohne verlängerte CPR-Pause; Hochrisiko-LAE erkennen, Nutzen-Risiko-Abwägung der Lyse bei kürzlicher OP; ECPR frühzeitig prüfen, spätestens nach 10 min CPR; fortgesetzte CPR nach Lyse, Postreanimationsversorgung.\nSTOP5: Wie wurde die Ursache erkannt? Wann wurde die Lyseentscheidung getroffen? Wann wurde ECPR erwogen? Was lief gut, was verbessern wir?\nUmsetzung im Simulator: Beatmungsfrequenz 10/min unter CPR bzw. 14/min nach ROSC, Pleth-Qualität und die BGA-Zusatzwerte (Ca, Cl, COHb, MetHb) sind Annahmen von mir. Die BGA-Spalten gehören zu Aufnahme, CPR und ROSC.",
+   "sampler": "S: plötzliche Dyspnoe, atemabhängige Thoraxschmerzen, Schwindel, Synkope\nA: keine\nM: Ramipril 5 mg, Ibuprofen bei Bedarf\nP: arterielle Hypertonie, Knie-TEP links vor drei Wochen\nL: vor vier Stunden\nE: plötzlich kollabiert auf langer Reise aus dem Morgenland\nR: Immobilisation, beendete Thromboseprophylaxe, seit zwei Tagen schmerzhaft geschwollenes linkes Bein"
+  },
+  "steps": [
+   {
+    "l": "Peri-Arrest (nach ca. 2 min)",
+    "mon": {
+     "hr": 148,
+     "pr": 148,
+     "sys": 55,
+     "dia": 30,
+     "rr": 38,
+     "spo2": 83
+    },
+    "ramp": 30
+   },
+   {
+    "l": "Kreislaufstillstand: PEA (CPR-Beginn)",
+    "mon": {
+     "pl": 1,
+     "rh": "sinus",
+     "hr": 55,
+     "rr": 0,
+     "co2": 1,
+     "et": 10
+    }
+   },
+   {
+    "l": "CPR-Verlauf (nach ca. 4 min)",
+    "mon": {
+     "hr": 48,
+     "rr": 10,
+     "et": 9
+    }
+   },
+   {
+    "l": "ROSC nach Ursachenbehandlung (Zeitsprung)",
+    "mon": {
+     "cc": 0,
+     "pl": 0,
+     "rosc": 1,
+     "pq": 1,
+     "rh": "sinus",
+     "hr": 118,
+     "pr": 118,
+     "sys": 85,
+     "dia": 50,
+     "rr": 14,
+     "spo2": 94,
+     "et": 34
+    }
+   }
+  ]
+ },
+ {
+  "id": "claus-santa",
+  "cat": "Meine Fälle",
+  "name": "Claus, Santa",
+  "pat": [
+   "Claus",
+   "Santa"
+  ],
+  "desc": "Hypoxie durch Fremdkörperaspiration · 65 J., männlich, BMI 40,8 · schwer · ca. 15 min · 3 BGA",
+  "mon": {
+   "hr": 128,
+   "pr": 128,
+   "rh": "sinus",
+   "sys": 170,
+   "dia": 95,
+   "rr": 34,
+   "spo2": 78,
+   "t": 36.7,
+   "tOn": 1,
+   "pq": 1
+  },
+  "bga": [
+   {
+    "l": "BGA 1 · arteriell · initial (optional)",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.21,
+     "pco2": 65,
+     "po2": 42,
+     "hb": 15.1,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 140,
+     "k": 4.4,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 182,
+     "lac": 3.8
+    },
+    "o": {
+     "be": -3,
+     "hco3st": 25,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · unter CPR",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 6.96,
+     "pco2": 92,
+     "po2": 24,
+     "hb": 15.0,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 140,
+     "k": 4.9,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 196,
+     "lac": 9.2
+    },
+    "o": {
+     "be": -11,
+     "hco3st": 20,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 3 · arteriell · nach ROSC",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.12,
+     "pco2": 55,
+     "po2": 88,
+     "hb": 14.8,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 139,
+     "k": 4.7,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 202,
+     "lac": 8.4
+    },
+    "o": {
+     "be": -12,
+     "hco3st": 17,
+     "nofi": 1
+    }
+   }
+  ],
+  "script": {
+   "abcde": "A: Stridor, ineffektiver Husten, keine verständliche Sprache\nB: Einziehungen, Zyanose, kaum Luftbewegung\nC: tachykard, kaltschweißig, hypertensiv\nD: GCS 13 (E4 V3 M6), panisch, zunehmend somnolent\nE: Adipositas, kurzer kräftiger Hals, dichter Vollbart; antizipiert schwierige Maskenbeatmung\nMonitor: Sinustachykardie, HF 128, RR 170/95, SpO₂ 78 % trotz Sauerstoff, AF 34, Temperatur 36,7 °C",
+   "brief": "Rettungsdienstliche Anmeldung: „Hallo, hier der Rettungsdienst. Wir kommen mit einem 65-jährigen männlichen Patienten mit akuter respiratorischer Insuffizienz. Noch ansprechbar, zunehmend erschöpft. Sättigung trotz Sauerstoffgabe etwa 80 Prozent. In zwei Minuten bei euch, wir benötigen unmittelbar einen Schockraum.“\n\nÜbergabe: Bei Weihnachtsfeier plötzlich schwere Atemnot, Ursache zunächst unklar. Anfangs einzelne Worte, jetzt kaum noch. Keine präklinische CPR. Auf Nachfrage beim Begleiter: initial Husten beim Verzehr eines großen Stücks Lebkuchen; keine Allergien; Ramipril, Metformin; Adipositas, OSAS mit CPAP, Diabetes Typ 2; letzte Mahlzeit unmittelbar vor Symptombeginn.",
+   "course": "Ohne Oxygenierung: Peri-Arrest nach ca. 1 min (Bradykardie), dann PEA, ggf. Asystolie (nur bei ausbleibender Oxygenierung). Adrenalin allein führt nicht zum ROSC. Bei frühzeitiger erfolgreicher Intervention darf die Verschlechterung ausbleiben.\nAdaptive Atemwegssteuerung: Maskenbeatmung → Bartleckage, keine ausreichende Thoraxexkursion. Zwei-Personen-Technik / SGA → bei persistierender Obstruktion keine suffiziente Ventilation. Absaugung → Speichel, Obstruktion bleibt. Videolaryngoskopie → Fremdkörper am Kehlkopfeingang. Magill-Zange → Erfolg abhängig von vorab gewählter Stufe. Erfolgreiche Atemwegseröffnung → Thoraxexkursion und etCO₂-Signal.\nStufe 1: Fremdkörper sichtbar und entfernbar, suffiziente Ventilation und ROSC. Stufe 2: Nach Entfernung weiterhin schwierige Maskenbeatmung / Intubation; optimierte Lagerung und Hilfsmittel führen zum Erfolg. Stufe 3: nicht entfernbarer Fremdkörper oberhalb der eFONA-Zugangsstelle, CICO, eFONA am geeigneten Trainer. Keine künstliche Eskalation bei erfolgreicher Oxygenierung.\nNach Atemwegseröffnung etCO₂ zunächst 20–25, nach ROSC 48 mmHg, tastbarer Puls.",
+   "note": "Christmas Megacode, Fall 2 „Silent Night – Breathless Night“ (Nordpol-Figur: Santa Claus). Rhythmus: PEA, ggf. Asystolie. Diagnose bleibt den Teilnehmenden zunächst verborgen. Alle Befunde sind konstruiert. Materialien: Mütze, Bart, rote Jacke, optional Kissen, Fremdkörper, Videolaryngoskop, Magill-Zange, ITN-Karten, geeigneter eFONA-Trainer. Initiale BGA optional; Atemwegsintervention nicht verzögern.\nErwartete Maßnahmen: schwere Fremdkörperverlegung erkennen, sofortige ursachenspezifische Maßnahmen; schwierigen Atemweg antizipieren, Hilfe anfordern; rechtzeitige CPR bei Bewusstlosigkeit und fehlender normaler Atmung; Laryngoskopie, Fremdkörperentfernung, ITN-Checkliste und Rückfallebenen; Maskenbeatmung optimieren, wiederholte erfolglose Versuche vermeiden; CICO erkennen und eFONA bei Indikation (optional); kapnografische Kontrolle, ECPR-Prüfung bei persistierendem Arrest, Post-ROSC-Versorgung.\nSTOP5: Was verhinderte die Oxygenierung? Wann wurde eskaliert? Wie wurden die Atemwegspläne kommuniziert?\nUmsetzung im Simulator: Der Schritt „Atemweg frei vor Arrest“ ist ein Vorschlag von mir (Werte angenommen), ebenso Beatmungsfrequenz 10/min unter CPR bzw. 12/min nach ROSC, Pleth-Qualität und die BGA-Zusatzwerte (Ca, Cl, COHb, MetHb). etCO₂ „kein Signal“ ist mit angeschlossenem CO₂-Sensor und Wert 0 umgesetzt.",
+   "sampler": "S: akute schwere Atemnot, Stridor\nA: keine\nM: Ramipril, Metformin\nP: Adipositas, OSAS mit CPAP, Diabetes Typ 2\nL: unmittelbar vor Symptombeginn (Lebkuchen)\nE: Husten beim Verzehr eines großen Stücks Lebkuchen auf der Weihnachtsfeier\nR: Adipositas (BMI 40,8), OSAS"
+  },
+  "steps": [
+   {
+    "l": "Peri-Arrest ohne Oxygenierung (nach ca. 1 min)",
+    "mon": {
+     "hr": 48,
+     "pr": 48,
+     "sys": 65,
+     "dia": 35,
+     "rr": 6,
+     "spo2": 58
+    },
+    "ramp": 30
+   },
+   {
+    "l": "Bewusstlos: PEA (CPR-Beginn)",
+    "mon": {
+     "pl": 1,
+     "rh": "sinus",
+     "hr": 35,
+     "rr": 0,
+     "co2": 1,
+     "et": 0
+    }
+   },
+   {
+    "l": "Asystolie (nur bei weiter ausbleibender Oxygenierung)",
+    "mon": {
+     "pl": 1,
+     "rh": "asys",
+     "hr": 0,
+     "pr": 0
+    }
+   },
+   {
+    "l": "Atemweg eröffnet: Beatmung (etCO₂ 20–25)",
+    "mon": {
+     "pl": 1,
+     "rh": "sinus",
+     "hr": 35,
+     "rr": 10,
+     "et": 22
+    }
+   },
+   {
+    "l": "ROSC nach Atemwegseröffnung",
+    "mon": {
+     "cc": 0,
+     "pl": 0,
+     "rosc": 1,
+     "pq": 1,
+     "rh": "sinus",
+     "hr": 112,
+     "pr": 112,
+     "sys": 105,
+     "dia": 65,
+     "rr": 12,
+     "spo2": 94,
+     "et": 48
+    }
+   },
+   {
+    "l": "Alternative: Atemweg früh frei, kein Arrest (Besserung)",
+    "mon": {
+     "cc": 0,
+     "pl": 0,
+     "rosc": 0,
+     "pq": 0,
+     "rh": "sinus",
+     "hr": 100,
+     "pr": 100,
+     "sys": 135,
+     "dia": 80,
+     "rr": 16,
+     "spo2": 94
+    }
+   }
+  ]
+ },
+ {
+  "id": "ruprecht-knecht",
+  "cat": "Meine Fälle",
+  "name": "Ruprecht, Knecht",
+  "pat": [
+   "Ruprecht",
+   "Knecht"
+  ],
+  "desc": "Schwere akzidentelle Hypothermie · 58 J., männlich, Kerntemperatur 27,4 °C · schwer · ca. 15 min · 2 BGA",
+  "mon": {
+   "hr": 32,
+   "pr": 32,
+   "rh": "hypoth",
+   "sys": 65,
+   "dia": 40,
+   "rr": 8,
+   "spo2": 89,
+   "t": 27.4,
+   "tOn": 1,
+   "pq": 2
+  },
+  "bga": [
+   {
+    "l": "BGA 1 · arteriell · initial (nicht temperaturkorrigiert)",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.19,
+     "pco2": 52,
+     "po2": 65,
+     "hb": 15.2,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 139,
+     "k": 4.8,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 112,
+     "lac": 5.8,
+     "t": 27.4
+    },
+    "o": {
+     "be": -8,
+     "hco3st": 19,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · unter CPR (nicht temperaturkorrigiert)",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.08,
+     "pco2": 48,
+     "po2": 95,
+     "hb": 15.0,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 139,
+     "k": 5.1,
+     "cl": 103.0,
+     "ca": 1.22,
+     "glu": 118,
+     "lac": 8.2,
+     "t": 27.3
+    },
+    "o": {
+     "be": -15,
+     "hco3st": 14,
+     "nofi": 1
+    }
+   }
+  ],
+  "script": {
+   "abcde": "A: frei, reduzierte Schutzreflexe\nB: flache Bradypnoe, beidseits Atemgeräusche\nC: schwache zentrale Pulse, kalte Haut\nD: GCS 8 (E2 V2 M4), träge Pupillen\nE: kalter Körperstamm, feuchte Kleidung, kein Zittern, keine offensichtlichen Verletzungen; Kerntemperatur bei geeigneter Messung 27,4 °C\nMonitor: Sinusbradykardie mit J-Welle, HF 32, RR 65/40, SpO₂ 89 % (schlechte Signalqualität), AF 8, Temperatur 27,4 °C",
+   "brief": "Rettungsdienstliche Anmeldung: „Hallo, hier der Rettungsdienst. Wir kommen mit einem etwa 60-jährigen männlichen Patienten mit unklarer Bewusstseinsstörung. Im Freien aufgefunden, reagiert nur auf Schmerzreiz, ausgeprägt bradykard und hypoton. Herzfrequenz etwa 30/min, systolischer Blutdruck um 65 mmHg. In fünf Minuten bei euch, wir benötigen einen Schockraum.“\n\nÜbergabe: Von Spaziergänger im Wald aufgefunden, keine sichere Eigenanamnese, kein eindeutiger Traumahinweis. Präklinische Temperaturmessung nicht zuverlässig möglich, in Decken eingepackt und vorsichtig transportiert. Auf Nachfrage über Angehörige: keine bekannten Allergien, Dauermedikation oder relevanten Vorerkrankungen; letzte Mahlzeit vor sechs Stunden; bei Geschenkverteilung verirrt, etwa vier Stunden bei −8 °C, feuchte Kleidung.",
+   "course": "Wärmeerhalt und externe Erwärmung ohne unmittelbare Stabilisierung. Peri-Arrest nach ca. 2 min, Übergang in PEA (etCO₂ 12–14). Feines VF beim nächsten Rhythmuscheck nach der Adrenalinentscheidung, unabhängig von der Adrenalingabe. Drei erfolglose Schocks, persistierendes VF. Frühzeitige ECMO-Alarmierung, Übergabe unter CPR.\nTemperaturadaptierter ALS: Unter 30 °C bei unmittelbar geplanter ECPR Adrenalin zurückhalten; bei nicht unmittelbar verfügbarer ECPR einmalig 1 mg i.v. gemäß ERC 2025 erwägen. Nach drei erfolglosen Schocks weitere Defibrillationen bis zur Erwärmung über 30 °C zurückstellen. Bei 30–35 °C Adrenalinintervalle 6–10 min, ab 35 °C Standard-ALS. Medikamentenstrategie vorab anhand der Originalleitlinie und lokalen SOP prüfen.\nOptionaler späterer ROSC nach angekündigtem Zeitsprung (Wiedererwärmung): HF 72/min, RR 105/65 mmHg, SpO₂ 96 %, invasiv beatmet, etCO₂ 35 mmHg, GCS 3T sediert, Temperatur 33,2 °C, Sinusrhythmus. Extrakorporale Perfusion allein ist kein ROSC.",
+   "note": "Christmas Megacode, Fall 3 „Baby, It’s Cold Outside“ (Nordpol-Figur: Knecht Ruprecht). Rhythmus: PEA → feines VF. Diagnose bleibt den Teilnehmenden zunächst verborgen. Alle Befunde sind konstruiert. Materialien: Kapuze, Jutesack, Rute, Kerntemperatursonde, Wärmedecken, Infusionswärmer; ECMO-Alarmierungsweg.\n12-Kanal-EKG auf Anforderung: Sinusbradykardie, verlängerte PQ-/QT-Zeit, verbreiterter QRS, Osborn-Wellen. POCUS: global stark eingeschränkte Kontraktilität, kein Erguss, kein Hinweis auf Spannungspneumothorax oder ausgeprägte RV-Belastung.\nHOPE-Score: 58 Jahre, männlich, keine Asphyxie, 27,4 °C, Kalium 4,8 mmol/l; CPR-Dauer bis ECLS-Etablierung entsprechend Verlauf. Rechner: https://www.hypothermiascore.org/\nErwartete Maßnahmen: Hypothermie erkennen, verlässliche Kerntemperatur messen; Wärmeverlust verhindern, vorsichtige Bewegung, aktive Erwärmung; ECMO-Team bereits bei drohendem Arrest prüfen und alarmieren; hochwertige CPR, temperaturadaptierte Adrenalinentscheidung; feines VF erkennen, sichere Defibrillation, nach drei erfolglosen Schocks zurückstellen; Temperatur erneut prüfen, HOPE-Parameter erheben; ECMO-Anlage vorbereiten und strukturiert übergeben.\nSTOP5: Warum war Standard-ALS nicht ausreichend? Wann wurde ECMO alarmiert? Wurden die Temperaturgrenzen im Team kommuniziert?\nUmsetzung im Simulator: Der Monitor kennt nur „Kammerflimmern“ in einer Amplitude, „feines VF“ wird daher als VF dargestellt. Der bradykarde PEA-Rhythmus verwendet das Hypothermie-EKG (Osborn-J-Welle). Beatmungsfrequenz 10/min bzw. 14/min, Pleth-Qualität und die BGA-Zusatzwerte (Ca, Cl, COHb, MetHb) sind Annahmen von mir. Die BGA-Werte sind nicht temperaturkorrigiert, die Patiententemperatur steht auf dem Ausdruck.",
+   "sampler": "S: unklare Bewusstseinsstörung\nA: keine bekannt\nM: keine bekannt\nP: keine relevanten Vorerkrankungen bekannt\nL: vor sechs Stunden\nE: bei Geschenkverteilung im Wald verirrt, ca. 4 Stunden bei −8 °C, feuchte Kleidung\nR: keine sichere Eigenanamnese, kein eindeutiger Traumahinweis"
+  },
+  "steps": [
+   {
+    "l": "Peri-Arrest (nach ca. 2 min)",
+    "mon": {
+     "hr": 22,
+     "pr": 22,
+     "sys": 45,
+     "dia": 25,
+     "rr": 4,
+     "pq": 3,
+     "t": 27.3
+    },
+    "ramp": 30
+   },
+   {
+    "l": "PEA (CPR-Beginn)",
+    "mon": {
+     "pl": 1,
+     "rh": "hypoth",
+     "hr": 20,
+     "rr": 0,
+     "co2": 1,
+     "et": 12
+    }
+   },
+   {
+    "l": "CPR-Verlauf",
+    "mon": {
+     "rr": 10,
+     "et": 14
+    }
+   },
+   {
+    "l": "Feines VF (beim nächsten Rhythmuscheck)",
+    "mon": {
+     "pl": 1,
+     "rh": "vf",
+     "hr": 0,
+     "pr": 0
+    }
+   },
+   {
+    "l": "Persistierendes VF nach 3. Schock",
+    "mon": {
+     "t": 27.5
+    }
+   },
+   {
+    "l": "Optionaler ROSC nach Wiedererwärmung (Zeitsprung)",
+    "mon": {
+     "cc": 0,
+     "pl": 0,
+     "rosc": 1,
+     "pq": 0,
+     "rh": "sinus",
+     "hr": 72,
+     "pr": 72,
+     "sys": 105,
+     "dia": 65,
+     "rr": 14,
+     "spo2": 96,
+     "et": 35,
+     "t": 33.2
+    }
+   }
+  ]
  }
 ]
