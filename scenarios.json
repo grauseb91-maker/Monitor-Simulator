@@ -2085,20 +2085,20 @@
   },
   "bga": [
    {
-    "l": "BGA 1 · arteriell · initial",
-    "typ": "Arteriell",
+    "l": "BGA 1 · venös · initial",
+    "typ": "Venös",
     "v": {
-     "ph": 7.3,
-     "pco2": 29,
-     "po2": 58,
+     "ph": 7.27,
+     "pco2": 35,
+     "po2": 36,
      "hb": 13.8,
      "co": 1.0,
      "met": 0.5,
      "na": 138,
-     "k": 4.3,
+     "k": 4.4,
      "cl": 103.0,
      "ca": 1.22,
-     "glu": 156,
+     "glu": 150,
      "lac": 6.4
     },
     "o": {
@@ -2158,7 +2158,7 @@
    "abcde": "A: frei, kurze Sätze\nB: Tachypnoe, beidseits vesikulär\nC: kaltschweißig, schwache Pulse, Rekapillarisierung 4–5 s\nD: GCS 14 (E4 V4 M6), unruhig\nE: linkes Bein geschwollen, reizlose OP-Narbe\nMonitor: Sinustachykardie, HF 132, RR 80/45, SpO₂ 89 % (bei Aufnahme 15 l/min O₂ über Reservoirmaske), AF 32, Temperatur 36,3 °C",
    "brief": "Ankunft ohne Voranmeldung: Rudolph, das Rentier, liefert den Patienten direkt an der Notaufnahme ab: „Er bekommt kaum noch Luft! Wir waren die ganze Nacht mit dem Schlitten unterwegs, es ging nicht mehr weiter, deshalb sind wir in Stuttgart zwischengelandet. Bitte sofort helfen!“\n\nÜbergabe (Rudolph, laienhaft, auf Nachfrage): Während des langen Fluges plötzlich kollabiert, kurz bewusstlos, jetzt wieder ansprechbar, kaltschweißig und reduziert. Keine Reanimation, kein Zugang, keine Sauerstoffgabe. Auf Nachfrage: plötzliche Dyspnoe, atemabhängige Thoraxschmerzen, Schwindel; keine Allergien; Ramipril 5 mg, Ibuprofen bei Bedarf; Hypertonie, Knie-TEP links vor drei Wochen; letzte Mahlzeit vor vier Stunden (Plätzchen); langer Flug vom Nordpol, stundenlang im Schlitten gesessen; Immobilisation, beendete Thromboseprophylaxe, seit zwei Tagen schmerzhaft geschwollenes linkes Bein.",
    "course": "Ohne relevante Kreislaufstabilisierung: Peri-Arrest nach ca. 2 min, dann Bewusstlosigkeit und PEA. Unter hochwertiger CPR und Adrenalin etCO₂ 9–12, PEA persistiert.\nPOCUS: RV/LV > 1, reduzierter LV-Füllungszustand, V. poplitea links nicht vollständig komprimierbar, Lungengleiten beidseits, kein Erguss. RV-Dilatation und niedriges etCO₂ allein sind nicht beweisend.\nThrombolyse: zunächst weiter PEA, fortgesetzte CPR (verlängerte CPR 60–90 min erwägen). ROSC erst nach angekündigtem Zeitsprung nach der Ursachenbehandlung (etCO₂ 34, tastbarer Puls).\nKeine Ursachenbehandlung: persistierende PEA, ECPR-Entscheidung. Alternativ Übergabe an das ECMO-Team als erfolgreicher Abschluss.",
-   "note": "Christmas Megacode, Fall 1 „Driving Home for Christmas“ (Nordpol-Figur: Weihnachtself Hermey; Übergabe durch Rudolph, das Rentier, nach Zwischenlandung in Stuttgart). Rhythmus: PEA. Diagnose bleibt den Teilnehmenden zunächst verborgen. Alle Befunde sind konstruiert; Lyse-Dosierung und ECPR-Kriterien vorab lokal prüfen.\n12-Kanal-EKG auf Anforderung: Sinustachykardie, inkompletter RSB, S1Q3T3, T-Negativierungen V1–V4, keine ST-Hebungen.\nErwartete Maßnahmen: ABCDE und Schockerkennung; Reanimationsvorbereitung, Standard-ALS bei PEA; 4 H und HITS, POCUS ohne verlängerte CPR-Pause; Hochrisiko-LAE erkennen, Nutzen-Risiko-Abwägung der Lyse bei kürzlicher OP; ECPR frühzeitig prüfen, spätestens nach 10 min CPR; fortgesetzte CPR nach Lyse, Postreanimationsversorgung.\nSTOP5: Wie wurde die Ursache erkannt? Wann wurde die Lyseentscheidung getroffen? Wann wurde ECPR erwogen? Was lief gut, was verbessern wir?\nUmsetzung im Simulator: Beatmungsfrequenz 10/min unter CPR bzw. 14/min nach ROSC, Pleth-Qualität und die BGA-Zusatzwerte (Ca, Cl, COHb, MetHb) sind Annahmen von mir. Die BGA-Spalten gehören zu Aufnahme, CPR und ROSC.",
+   "note": "Christmas Megacode, Fall 1 „Driving Home for Christmas“ (Nordpol-Figur: Weihnachtself Hermey; Übergabe durch Rudolph, das Rentier, nach Zwischenlandung in Stuttgart). Rhythmus: PEA. Diagnose bleibt den Teilnehmenden zunächst verborgen. Alle Befunde sind konstruiert; Lyse-Dosierung und ECPR-Kriterien vorab lokal prüfen.\n12-Kanal-EKG auf Anforderung: Sinustachykardie, inkompletter RSB, S1Q3T3, T-Negativierungen V1–V4, keine ST-Hebungen.\nErwartete Maßnahmen: ABCDE und Schockerkennung; Reanimationsvorbereitung, Standard-ALS bei PEA; 4 H und HITS, POCUS ohne verlängerte CPR-Pause; Hochrisiko-LAE erkennen, Nutzen-Risiko-Abwägung der Lyse bei kürzlicher OP; ECPR frühzeitig prüfen, spätestens nach 10 min CPR; fortgesetzte CPR nach Lyse, Postreanimationsversorgung.\nSTOP5: Wie wurde die Ursache erkannt? Wann wurde die Lyseentscheidung getroffen? Wann wurde ECPR erwogen? Was lief gut, was verbessern wir?\nUmsetzung im Simulator: Beatmungsfrequenz 10/min unter CPR bzw. 14/min nach ROSC, Pleth-Qualität und die BGA-Zusatzwerte (Ca, Cl, COHb, MetHb) sind Annahmen von mir. Die BGA-Spalten gehören zu Aufnahme (venös), CPR und ROSC (arteriell).",
    "sampler": "S: plötzliche Dyspnoe, atemabhängige Thoraxschmerzen, Schwindel, Synkope\nA: keine\nM: Ramipril 5 mg, Ibuprofen bei Bedarf\nP: arterielle Hypertonie, Knie-TEP links vor drei Wochen\nL: vor vier Stunden\nE: plötzlich kollabiert während des langen Fluges im Schlitten (Nordpol bis Stuttgart)\nR: Immobilisation, beendete Thromboseprophylaxe, seit zwei Tagen schmerzhaft geschwollenes linkes Bein"
   },
   "steps": [
@@ -2181,7 +2181,6 @@
      "rh": "sinus",
      "hr": 55,
      "rr": 0,
-     "co2": 1,
      "et": 10
     }
    },
@@ -2235,20 +2234,20 @@
   },
   "bga": [
    {
-    "l": "BGA 1 · arteriell · initial (optional)",
-    "typ": "Arteriell",
+    "l": "BGA 1 · venös · initial (optional)",
+    "typ": "Venös",
     "v": {
-     "ph": 7.21,
-     "pco2": 65,
-     "po2": 42,
+     "ph": 7.17,
+     "pco2": 72,
+     "po2": 28,
      "hb": 15.1,
      "co": 1.0,
      "met": 0.5,
      "na": 140,
-     "k": 4.4,
+     "k": 4.5,
      "cl": 103.0,
      "ca": 1.22,
-     "glu": 182,
+     "glu": 178,
      "lac": 3.8
     },
     "o": {
@@ -2331,7 +2330,6 @@
      "rh": "sinus",
      "hr": 35,
      "rr": 0,
-     "co2": 1,
      "et": 0
     }
    },
@@ -2412,20 +2410,20 @@
   },
   "bga": [
    {
-    "l": "BGA 1 · arteriell · initial (nicht temperaturkorrigiert)",
-    "typ": "Arteriell",
+    "l": "BGA 1 · venös · initial (nicht temperaturkorrigiert)",
+    "typ": "Venös",
     "v": {
-     "ph": 7.19,
-     "pco2": 52,
-     "po2": 65,
+     "ph": 7.16,
+     "pco2": 58,
+     "po2": 38,
      "hb": 15.2,
      "co": 1.0,
      "met": 0.5,
      "na": 139,
-     "k": 4.8,
+     "k": 4.9,
      "cl": 103.0,
      "ca": 1.22,
-     "glu": 112,
+     "glu": 110,
      "lac": 5.8,
      "t": 27.4
     },
@@ -2488,7 +2486,6 @@
      "rh": "hypoth",
      "hr": 20,
      "rr": 0,
-     "co2": 1,
      "et": 12
     }
    },
