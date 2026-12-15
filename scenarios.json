@@ -704,12 +704,37 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "2 BGA · Patient Haddad, Leila",
-  "mon": {},
+  "desc": "Synkope/Krampfanfall bei CO-Intoxikation (defekte Gastherme) · 18 J., weiblich · mittel · 20 min · 2 BGA",
+  "mon": {
+   "hr": 112,
+   "pr": 112,
+   "rh": "sinus",
+   "sys": 139,
+   "dia": 86,
+   "rr": 16,
+   "spo2": 92,
+   "t": 36.9,
+   "tOn": 1
+  },
   "name": "Haddad, Leila",
   "pat": [
    "Haddad",
    "Leila"
+  ],
+  "script": {
+   "abcde": "A: frei\nB: keine Dyspnoe\nC: rosiges Hautkolorit\nD: GCS 15, weiß nicht, was passiert ist, Zungenbiss links, Kopfschmerzen\nE: Temperatur 36,9 °C\nMonitor: Sinusrhythmus, HF 112, RR 139/86, SpO₂ 92 %, Temperatur 36,9 °C",
+   "brief": "Anmeldung: „Patientin: Frau Leila Haddad, Synkope, differenzialdiagnostisch Krampfanfall, Eintreffen in 5 Minuten.“\n\nÜbergabe: Haddad, Leila, 18 Jahre, weiblich. Plötzlicher Schwindel in der Dusche, vom Vater auf dem Boden der Dusche liegend aufgefunden. Atemweg frei, keine Dyspnoe, rosiges Hautkolorit, GCS 15, weiß nicht, was passiert ist, Zungenbiss links, Kopfschmerzen, Müdigkeit. Keine Allergien, keine Medikamente, keine Vorerkrankungen; letzte Mahlzeit nicht angegeben.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Kohlenmonoxidintoxikation. Die Pulsoxymetrie überschätzt die Sauerstoffsättigung, daher ist die SpO₂ trügerisch; die Co-Oxymetrie in der BGA zeigt das erhöhte COHb.\nVerlauf: Im Verlauf kommt der Vater als Angehöriger dazu und berichtet über eine Reparatur an der Gastherme vor wenigen Tagen. Spätestens dann sollen die Teilnehmenden an eine CO-Intoxikation denken (Co-Oxymetrie/BGA, Sauerstofftherapie, Eigenschutz und Gefahrenlage, weitere Betroffene im Haushalt).\nSimulator-Schritt: „Vater kommt dazu (Gastherme-Reparatur)“.",
+   "note": "Szenario „Krampfanfall bei CO“, Dauer 20 min, Schwierigkeit mittel. Materialien laut Vorlage: EKG 1, BGA 1. iSimulate-Vorgabe: EKG Sinusrhythmus.\nUmsetzung im Simulator: Startwerte aus dem Monitorbild der Vorlage (HF 112, RR 139/86, SpO₂ 92 %, Temperatur 36,9 °C; das Bild zeigt etCO₂ 0, Kapnographie ist nicht angeschlossen). Die Atemfrequenz 16/min ist eine Annahme von mir. Im Datensatz liegen zwei BGAs (BGA 1 mit COHb 43,3 %, BGA 2 mit COHb 25,7 %), die Vorlage nennt nur BGA 1.",
+   "sampler": "S: Kopfschmerz, Müdigkeit\nA: keine\nM: keine\nP: keine\nL: –\nE: plötzlich Schwindel in der Dusche, vom Vater am Boden der Dusche liegend aufgefunden\nR: –"
+  },
+  "steps": [
+   {
+    "l": "Vater kommt dazu (Gastherme-Reparatur)",
+    "mon": {
+     "spo2": 92
+    }
+   }
   ]
  },
  {
