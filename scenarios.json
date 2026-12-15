@@ -963,12 +963,80 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "2 BGA · Patient Hospital, Katharina",
-  "mon": {},
+  "desc": "Lungenarterienembolie nach ROSC (initial PEA), instabiler Kreislauf · 48 J., weiblich · schwer · 20–30 min · 2 BGA",
+  "mon": {
+   "hr": 125,
+   "pr": 125,
+   "rh": "sinus",
+   "sys": 80,
+   "dia": 50,
+   "rr": 10,
+   "spo2": 91,
+   "pq": 2,
+   "t": 35.8,
+   "tOn": 1,
+   "et": 24
+  },
   "name": "Hospital, Katharina",
   "pat": [
    "Hospital",
    "Katharina"
+  ],
+  "script": {
+   "abcde": "A: iGel einliegend\nB: beatmet mit Beatmungsbeutel, Thorax beidseits belüftet, kein klinischer Hinweis auf Pneumothorax\nC: Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig\nD: GCS 3, Vigilanz bleibt unverändert\nE: Temperatur 35,8 °C\nMonitor: Sinusrhythmus, HF 125, RR 80/50, SpO₂ 91 % (Minderperfusion), Beatmungsfrequenz 10/min, Temperatur 35,8 °C",
+   "brief": "Anmeldung: „Pat. w, 48 Jahre, Eintreffen in 5 Minuten, Kreislaufstillstand, jetzt ROSC, initialer Rhythmus PEA.“\n\nÜbergabe: Patientin blass und kaltschweißig, Kollaps beim Gehen, Kreislaufstillstand mit initialem Rhythmus PEA, jetzt ROSC. iGel einliegend, Beatmung mit Beatmungsbeutel, GCS 3. Keine Allergien, keine Medikamente, keine Vorerkrankungen; letzte Mahlzeit Frühstück; zurückliegend lange Reise mit langem Sitzen. Der Notarzt gibt beim Einfahren in den Schockraum nochmals einen Bolus Adrenalin und hält die Spritze bei der Übergabe in der Hand.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): fulminante Lungenarterienembolie.\nBefunde: Thorax beidseits belüftet, kein Hinweis auf Pneumothorax; Vigilanz bleibt bei GCS 3. Ultraschall: Zeichen der Rechtsherzbelastung. CT-Beispielbild (Fall): https://radiopaedia.org/cases/massive-bilateral-pulmonary-embolism-1\nVerlauf: Der Blutdruck fällt regelmäßig, solange keine weiteren Katecholamine gegeben werden. Nach 2–3 Zyklen besteht erneut Reanimationspflicht (PEA). Bei refraktärem Kreislaufstillstand sind eCPR/ECLS und mechanische Thrombektomie zu erwägen.\nSimulator-Schritte: „Blutdruck fällt“, „Erneuter Kreislaufstillstand: PEA“, „CPR-Verlauf“, optional „ROSC nach Ursachenbehandlung“.",
+   "note": "Szenario „LAE“ (atraumatisch), Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1 venös, BGA 2 arteriell, Ultraschall (Zeichen der Rechtsherzbelastung). iSimulate-Vorgabe: EKG Sinusrhythmus, SpO₂ Minderperfusion.\nLernziele: mit einer 5-Second-Round die Übergabefähigkeit einer kritisch kranken Patientin beurteilen und bei Instabilität die Versorgung priorisieren; einen instabilen ROSC erkennen, reversible Ursachen strukturiert evaluieren und eine erneute Reanimationspflicht antizipieren; bei refraktärem Kreislaufstillstand frühzeitig weiterführende Therapieoptionen einschließlich eCPR/ECLS und mechanischer Thrombektomie berücksichtigen und Ressourcen aktivieren; durch klare Rollen, Closed-Loop-Kommunikation, gemeinsame Lageupdates und beharrliches Äußern von Bedenken sichere interprofessionelle Teamarbeit gewährleisten.\nUmsetzung im Simulator: Startwerte aus dem Monitorbild der Vorlage (HF 125, RR 80/50, SpO₂ 91 %, Temperatur 35,8 °C, etCO₂ 24, AF 10). Die Werte der Schritte (Blutdruckabfall, PEA, CPR, optionaler ROSC) und die Pleth-Qualität sind Annahmen von mir.",
+   "sampler": "S: blass, kaltschweißig\nA: keine\nM: keine\nP: keine\nL: Frühstück\nE: Kollaps beim Gehen\nR: zurückliegende lange Reise mit langem Sitzen"
+  },
+  "steps": [
+   {
+    "l": "Blutdruck fällt (ohne weitere Katecholamine)",
+    "mon": {
+     "hr": 135,
+     "pr": 135,
+     "sys": 62,
+     "dia": 35,
+     "spo2": 86,
+     "pq": 3,
+     "et": 18
+    },
+    "ramp": 60
+   },
+   {
+    "l": "Erneuter Kreislaufstillstand: PEA (CPR-Beginn)",
+    "mon": {
+     "pl": 1,
+     "rh": "sinus",
+     "hr": 100,
+     "rr": 0,
+     "et": 10
+    }
+   },
+   {
+    "l": "CPR-Verlauf",
+    "mon": {
+     "rr": 10,
+     "et": 12
+    }
+   },
+   {
+    "l": "Optionaler ROSC nach Ursachenbehandlung (Zeitsprung)",
+    "mon": {
+     "cc": 0,
+     "pl": 0,
+     "rosc": 1,
+     "pq": 1,
+     "rh": "sinus",
+     "hr": 110,
+     "pr": 110,
+     "sys": 95,
+     "dia": 60,
+     "rr": 10,
+     "spo2": 93,
+     "et": 30
+    }
+   }
   ]
  },
  {
