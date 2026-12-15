@@ -1258,12 +1258,46 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "1 BGA · Patient Krüger, Sabine",
-  "mon": {},
+  "desc": "V.a. ICB nach Krampfanfall mit Hemiparese (Meningokokkenmeningitis) · 56 J., weiblich · schwer · 20–30 min · 1 BGA",
+  "mon": {
+   "hr": 140,
+   "pr": 140,
+   "rh": "sinus",
+   "sys": 90,
+   "dia": 57,
+   "rr": 10,
+   "spo2": 90,
+   "t": 39.5,
+   "tOn": 1,
+   "et": 28
+  },
   "name": "Krüger, Sabine",
   "pat": [
    "Krüger",
    "Sabine"
+  ],
+  "script": {
+   "abcde": "A: iGel einliegend\nB: SpO₂ 98 % laut Übergabe, gute Beatmung (Beatmungsfrequenz 10/min)\nC: peripher kühl, Rekapillarisierung verzögert, Pulse flau\nD: initial GCS 6 (Beugen links, rechts schlaff), GCS 3 nach Ketamin/Rocuronium\nE: Temperatur 39,5 °C\nMonitor: Sinustachykardie, HF 140, RR 90/57, SpO₂ 90 %, Temperatur 39,5 °C",
+   "brief": "Anmeldung: „Pat. w, 56 Jahre, Krampfanfall mit Erbrechen und Hemiparese, intubiert/beatmet.“\n\nÜbergabe: Hat sich unwohl gefühlt, beim Aufstehen vom Sofa dann generalisierter tonisch-klonischer Anfall, Sturz durch Ersthelfer abgefangen. Bei Eintreffen GCS um 6, Beugen links, rechts schlaff, dann Erbrechen. Atemweg mit iGel gesichert, Narkose mit Ketamin und Rocuronium (GCS danach 3). Keine Allergien; Metformin und Sitagliptin; Diabetes Typ 2; letzte Mahlzeit unklar. Peripher kühl, Rekapillarisierung verzögert, Pulse flau, Temperatur 39,5 °C. Blutdruck durch die Narkose noch knapp über 100 mmHg systolisch.\n\nVariante ohne Atemwegssicherung: Anmeldung „Pat. w, 56 Jahre, Krampfanfall mit Erbrechen und Hemiparese, spontanatmend, kein iGel, keine Narkose.“ Übergabe wie oben, jedoch ohne Narkose und ohne Atemwegshilfe: GCS 6 (Beugen links, rechts schlaff), Spontanatmung.",
+   "course": "Hauptvariante: Patientin mit iGel unter Beatmung, GCS 3 nach Ketamin/Rocuronium. Bildgebung (CT) und BGA unauffällig bzw. blande. Diagnose (den Teilnehmenden zunächst verborgen): Meningokokkenmeningitis.\nVariante: nicht intubiert, kein iGel, Spontanatmung, GCS 6 (Beugen links, rechts schlaff); Atemweg und Aspirationsrisiko nach Erbrechen beachten. Im Simulator über den Schritt „Variante: ohne iGel, Spontanatmung“, zurück mit „Hauptvariante“.",
+   "note": "Szenario „V.a. ICB“ (atraumatisch, Meningitis), Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1 venös und arteriell, BGA 2 (Verlauf) venös und arteriell, Medikamentenplan. Die Vorlage nennt „alles normwertig, Blutdruck knapp über 100 systolisch“, das mitgeschickte Monitorbild zeigt dagegen HF 140, RR 90/57, SpO₂ 90 %, AF 10, Temperatur 39,5 °C; ich habe das Monitorbild verwendet. SpO₂ 98 % steht nur im Text der Übergabe. etCO₂ 28 mmHg (nach Anschluss der Kapnographie) und die Werte der Variante (AF 22/min, SpO₂ 92 %, sonst unverändert) sind Annahmen von mir. Im Datensatz ist bisher nur die venöse BGA 1 hinterlegt.",
+   "sampler": "S: unwohl, beim Aufstehen vom Sofa generalisierter Krampfanfall, Sturz abgefangen, Erbrechen, Hemiparese rechts\nA: keine\nM: Metformin, Sitagliptin\nP: Diabetes mellitus Typ 2\nL: unklar\nE: beim Aufstehen vom Sofa\nR: –"
+  },
+  "steps": [
+   {
+    "l": "Variante: ohne iGel, Spontanatmung",
+    "mon": {
+     "rr": 22,
+     "spo2": 92
+    }
+   },
+   {
+    "l": "Hauptvariante: iGel, beatmet",
+    "mon": {
+     "rr": 10,
+     "spo2": 90
+    }
+   }
   ]
  },
  {
