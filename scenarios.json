@@ -3131,5 +3131,68 @@
    "sampler": "S: plötzlich einsetzende Luftnot, exspiratorisches Giemen, Tachypnoe\nA: keine\nM: siehe Medikamentenplan\nP: COPD, KHK, Hypertonie, Hypercholesterinämie, Diabetes Typ 2\nL: gestern Abendessen, Stuhlgang gestern Morgen, Miktion am Morgen unauffällig\nE: auf dem Sofa sitzend, in letzter Zeit vermehrt Husten\nR: Raucher\nS: nicht relevant\n\nOPQRST:\nO: plötzlich auf dem Sofa sitzend\nP: Belastung verschlimmert\nQ: Gefühl, nicht ausatmen zu können\nR: kein Schmerz, jedoch Engegefühl in der Brust\nS: starke Beschwerden\nT: fortschreitend schlechter werdend"
   },
   "steps": []
+ },
+ {
+  "id": "oskar-ined",
+  "name": "inED, OSKAR",
+  "pat": [
+   "inED",
+   "OSKAR"
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Room of Horror: intubierter, beatmeter Patient nach Krampfanfall, kein Intensivbett, Noradrenalin, Volumenbedarf, Hypothermie 35 °C · statische Monitorwerte · 1 BGA",
+  "mon": {
+   "hr": 100,
+   "pr": 100,
+   "rh": "sinus",
+   "link": 1,
+   "sys": 90,
+   "dia": 50,
+   "ibp": 1,
+   "co2": 1,
+   "et": 28,
+   "rr": 14,
+   "spo2": 100,
+   "t": 35,
+   "tOn": 1
+  },
+  "bga": [
+   {
+    "l": "BGA 1 · arteriell",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.4,
+     "pco2": 30,
+     "po2": 260,
+     "hb": 14,
+     "co": 1,
+     "met": 0.5,
+     "na": 140,
+     "k": 4,
+     "cl": 103,
+     "ca": 1.22,
+     "glu": 90,
+     "lac": 2.1,
+     "bil": 0.5,
+     "t": 37
+    },
+    "o": {
+     "be": -6.4,
+     "hco3st": 19.7,
+     "hct": 42.8,
+     "so2": 99.8,
+     "fo2": 98.3,
+     "fhh": 0.2,
+     "nofi": 1
+    }
+   }
+  ],
+  "script": {
+   "abcde": "Room of Horror, statische Monitorwerte (keine Verlaufsschritte).\nSpO₂ 100 %, Kapnographie entsprechend der BGA, arterielle Blutdruckmessung läuft, Blutdruck 90 mmHg unter Noradrenalin, Volumenbedarf, Temperatur 35 °C.\nPatient liegt ohne Kopfhochlagerung und ist nicht zugedeckt.",
+   "brief": "Patient Z. n. Krampfanfall, im Akutraum intubiert und beatmet. Derzeit kein Intensivbett verfügbar, daher weiterhin in der Notaufnahme.",
+   "course": "Room of Horror: Die Teilnehmenden sollen die Fehler und Versorgungslücken im Raum erkennen (laut Vorgabe: keine Kopfhochlagerung, Patient nicht zugedeckt bei 35 °C, Volumenbedarf unter Noradrenalin).\nBGA 1 (arteriell): pH 7,40, pCO₂ 30 mmHg, pO₂ 260 mmHg, BE −6,4, Laktat 2,1 mmol/l.",
+   "note": "Szenario auf deine Angabe und die BGA aus dem PDF (Nachname inED, Vorname OSKAR). Statische Monitorwerte, keine Schritte.\nVon dir vorgegeben: SpO₂ 100 %, Blutdruck 90 mmHg unter Noradrenalin (arterielle Messung), Temperatur 35 °C, Kapnographie entsprechend BGA.\nVon mir angenommen: Blutdruck 90 als systolisch (diastolisch 50), Sinusrhythmus mit HF 100, Atemfrequenz 14/min, etCO₂ 28 mmHg (pCO₂ 30 in der BGA, etCO₂ meist etwas niedriger). Die BGA-Temperatur 37 °C im Ausdruck passt nicht zu den 35 °C am Monitor; ich habe beides so übernommen."
+  },
+  "steps": []
  }
 ]
