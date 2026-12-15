@@ -2038,12 +2038,68 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "2 BGA · Patient Weber, Marc",
-  "mon": {},
+  "desc": "Hämorrhagischer Schock nach stumpfem Trauma (PKW gegen U-Bahn) · 32 J., männlich · schwer · 20–30 min · 2 BGA",
+  "mon": {
+   "hr": 130,
+   "pr": 130,
+   "rh": "sinus",
+   "sys": 80,
+   "dia": 50,
+   "rr": 25,
+   "spo2": 97,
+   "pq": 2,
+   "t": 35.8,
+   "tOn": 1,
+   "et": 28
+  },
   "name": "Weber, Marc",
   "pat": [
    "Weber",
    "Marc"
+  ],
+  "script": {
+   "abcde": "x: keine massive äußere Blutung; auffällige Unterschenkelfraktur ohne relevante aktive Blutung\nA: frei\nB: Tachypnoe, Thorax beidseits belüftet, kein klinischer Hinweis auf Pneumothorax\nC: Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig\nD: GCS 11 (Augen öffnen auf Ansprache, verbal „Wortsalat“, motorisch gezielte Reaktion), im Verlauf fallend, Pupillen isokor\nE: Abdomen gespannt und druckschmerzhaft, offene Unterschenkelfraktur; Temperatur 35,8 °C\nMonitor: Sinusrhythmus, HF 130, RR 80/50, SpO₂ 97 % (Minderperfusion), AF 25, Temperatur 35,8 °C",
+   "brief": "Anmeldung: „30 Jahre, vor 30 Minuten; PKW gegen U-Bahn in der Innenstadt; SHT, GCS 11, Verletzung der unteren Extremität; ABC stabil; Eintreffen in 5 Minuten.“\n\nÜbergabe: Marc Weber, 32 Jahre, männlich. Keine massive äußere Blutung, auffällige Unterschenkelfraktur ohne relevante aktive Blutung. Atemweg frei, Tachypnoe, Rekapillarisierung 3 s, blass, kaltschweißig, GCS 11 mit im Verlauf fallender Tendenz, Pupillen isokor, Abdomen gespannt und druckschmerzhaft, offene Unterschenkelfraktur. Allergien, Medikamente und Vorerkrankungen unklar, letzte Mahlzeit unklar. Abbiegeunfall, kein internistisches Ereignis.",
+   "course": "Befunde auf Nachfrage: Thorax beidseits belüftet, kein klinischer Hinweis auf Pneumothorax. eFAST: freie Flüssigkeit perisplenisch und im kleinen Becken, kein Perikarderguss, kein Pneumothorax. Keine relevante äußere Blutungsquelle.\nFunde in der Tasche: Eliquis-Ausweis (Antikoagulation) und Allergiepass mit Metamizol (Novalgin, Novaminsulfon).\nVerlauf: GCS verschlechtert sich, Atemweg gefährdet; zunehmende Instabilität bei der CT-Entscheidung. Bei fehlendem venösem Zugang alternativer Gefäßzugang (z. B. intraossär) und Notfallblut vorbereiten.\nSimulator-Schritte: „Zunehmende Instabilität“, „GCS fällt, Atemweg gefährdet“, optional „Stabilisierung nach Atemwegssicherung und Notfalltransfusion“.",
+   "note": "Szenario „Hämorrhagischer Schock nach stumpfem Trauma“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: BGA 1 venös, BGA 2 arteriell, Notfallblut, Ultraschall (freie Flüssigkeit), offene Unterschenkelfraktur; Requisiten: Fotos der Unfallstelle, Eliquis-Ausweis, Allergiepass. iSimulate-Vorgabe: HF Sinusrhythmus, SpO₂ Minderperfusion.\nLernziele: einen kritisch verletzten Patienten strukturiert nach xABCDE beurteilen und zeitkritische Probleme priorisieren; bei fehlendem venösem Zugang frühzeitig einen alternativen Gefäßzugang etablieren und Maßnahmen parallel organisieren; relevanten Transfusionsbedarf anhand klinischer Befunde und Scores (EBTNS/ABC) früh erkennen und die Notfalltransfusion einschließlich Blutproduktlogistik initiieren; bei Instabilität und positivem eFAST die Versorgungsstrategie (CT vs. unmittelbare definitive Blutungskontrolle) begründet festlegen und bei Zustandsänderungen reevaluieren; durch klare Rollenverteilung, Closed-Loop-Kommunikation und aktives Einbringen relevanter Informationen ein gemeinsames Lagebild herstellen und Fixierungsfehler vermeiden.\nUmsetzung im Simulator: Startwerte aus dem Monitorbild der Vorlage (HF 130, RR 80/50, SpO₂ 97 %, AF 25, Temperatur 35,8 °C, GCS 11; das Bild zeigt etCO₂ 0, ich habe etCO₂ 28 für den Anschluss der Kapnographie angenommen). Die Werte der Schritte und die Pleth-Qualität sind Annahmen von mir. Das Alter ist in der Vorlage uneinheitlich (Anmeldung 30, Übergabe 32 Jahre). In der BGA der Vorlage stehen beim arteriellen Ausdruck Oxymetriewerte, die vom venösen übernommen wirken; im Simulator sind sie zum arteriellen pO₂ passend berechnet.",
+   "sampler": "S: blass, kaltschweißig, Abdomen gespannt\nA: unklar (Allergiepass: Metamizol)\nM: unklar (Eliquis-Ausweis)\nP: unklar\nL: unklar\nE: Abbiegeunfall, PKW gegen U-Bahn, kein internistisches Ereignis\nR: –"
+  },
+  "steps": [
+   {
+    "l": "Zunehmende Instabilität (CT-Entscheidung)",
+    "mon": {
+     "hr": 145,
+     "pr": 145,
+     "sys": 65,
+     "dia": 40,
+     "rr": 30,
+     "spo2": 93,
+     "pq": 3,
+     "et": 24
+    },
+    "ramp": 60
+   },
+   {
+    "l": "GCS fällt, Atemweg gefährdet",
+    "mon": {
+     "rr": 10,
+     "spo2": 88,
+     "et": 38
+    }
+   },
+   {
+    "l": "Optional: Stabilisierung nach Atemwegssicherung und Notfalltransfusion",
+    "mon": {
+     "hr": 110,
+     "pr": 110,
+     "sys": 100,
+     "dia": 60,
+     "rr": 12,
+     "spo2": 98,
+     "pq": 1,
+     "et": 32
+    }
+   }
   ]
  },
  {
