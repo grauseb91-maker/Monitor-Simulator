@@ -2834,7 +2834,7 @@
   "mon": {
    "hr": 48,
    "pr": 48,
-   "rh": "hyk3",
+   "rh": "hk1",
    "sys": 80,
    "dia": 50,
    "rr": 20,
@@ -2899,8 +2899,8 @@
   "script": {
    "abcde": "c: –\nA: frei\nB: Atemfrequenz 20/min\nC: Rekapillarisierung 3 s\nD: Augen öffnen auf Ansprache (GCS 14), somnolent\nE: Prellmarke Stirn, Temperatur 36,9 °C, Glukose 120 mg/dl\nMonitor: Bradykardie, HF 48, RR 80/50, SpO₂ 91 %, AF 20, Temperatur 36,9 °C",
    "brief": "Briefing: Ihr steht im Akutraum und erwartet einen KTW mit einem „schlechten“ Patienten, der immer wieder synkopiert. Im Telefonat war der Anrufer sehr aufgeregt. Im ersten Eindruck seht ihr einen Patienten ohne Monitoring mit blassem Hautkolorit.\n\nÜbergabe des KTW: „Wir bringen euch Herrn Preuß, 75 Jahre alt, aus dem Pflegeheim im Tiergartenweg. RTW und NEF waren nicht verfügbar. Wir wurden gerufen, da er am Tisch sitzend beim Essen mit dem Kopf auf dem Tisch liegend aufgefunden wurde. Bei uns dann zunächst wach und ansprechbar, aber im Verlauf zwei weitere Synkopen im Sitzen. Er hat einen ICD, der nicht ausgelöst hat. Sonst im KOK und Diak bekannt – das Diak hat abgelehnt, deshalb jetzt schnellstmöglich zu euch.“",
-   "course": "Diagnose (den Teilnehmenden zunächst verborgen): schwere Hyperkaliämie mit Bradykardie (EKG-Vorgabe „Electrolytes and Drugs“, Hyperkaliämie 9,2).\nVerlauf: Atropin: Frequenzsteigerung maximal 30 Sekunden. Adrenalin: Frequenzsteigerung für 2 Minuten. Calciumgluconat: Frequenzsteigerung auf 53. Insulin-Glukose: leichte Frequenzsteigerung. Salbutamol inhalativ: leichte Frequenzsteigerung. Nach der Therapie BGA 2 und EKG 2. Ohne Therapie kommt es nach maximal 10 Minuten zur PEA.\nUltraschall: hochgradig eingeschränkte LV-Funktion, kein Perikarderguss, pralle V. cava, gestaute Lebervenen, echoreiches Leberparenchym, Aszites, beide Nieren verkleinert, kein Harnaufstau.\nSimulator-Schritte: je ein Schritt pro Maßnahme (Atropin, Adrenalin, Calciumgluconat, Insulin-Glukose, Salbutamol) mit dem Abklingen der kurzen Effekte, sowie „Ohne Therapie: PEA“.",
-   "note": "Szenario „Synkope“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, EKG 2, BGA 1, BGA 2, Pflegeüberleitbogen; CRM-Leitsätze (InPASS). iSimulate-Vorgabe: HF 48, RR 80/50, SpO₂ 91 %, AF 20, Temperatur 36,9 °C, Glukose 120 mg/dl, GCS 14; EKG „Electrolytes and Drugs“ mit Hyperkaliämie 9,2.\nUmsetzung im Simulator: Startwerte aus der Vorlage; EKG-Rhythmus „Hyperkaliämie 3 (präterminales Sinuswellen-Muster)“ mit HF 48, nach Calcium „Hyperkaliämie 2“. Das Kalium der BGA (7,3 venös, 6,9 arteriell) weicht von der EKG-Vorgabe 9,2 ab; ich habe beides so übernommen. Die Frequenzwerte der Schritte außer 53 nach Calciumgluconat (Atropin 62, Adrenalin 70, Insulin-Glukose 56, Salbutamol 58, PEA 40) sowie die Atemfrequenz sind Annahmen von mir. Die Vorlage zeigt etCO₂ 0 (Kapnographie nicht angeschlossen). Die BGA-Werte für COHb (1,0) und MetHb (0,5) fehlen auf dem Ausdruck und sind Annahmen.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): schwere Hyperkaliämie mit Bradykardie (EKG-Vorgabe „Electrolytes and Drugs“, Hyperkaliämie 9,2; Monitor-EKG: ventrikulärer Ersatzrhythmus).\nVerlauf: Atropin: Frequenzsteigerung maximal 30 Sekunden. Adrenalin: Frequenzsteigerung für 2 Minuten. Calciumgluconat: Frequenzsteigerung auf 53. Insulin-Glukose: leichte Frequenzsteigerung. Salbutamol inhalativ: leichte Frequenzsteigerung. Nach der Therapie BGA 2 und EKG 2. Ohne Therapie kommt es nach maximal 10 Minuten zur PEA.\nUltraschall: hochgradig eingeschränkte LV-Funktion, kein Perikarderguss, pralle V. cava, gestaute Lebervenen, echoreiches Leberparenchym, Aszites, beide Nieren verkleinert, kein Harnaufstau.\nSimulator-Schritte: je ein Schritt pro Maßnahme (Atropin, Adrenalin, Calciumgluconat, Insulin-Glukose, Salbutamol) mit dem Abklingen der kurzen Effekte, sowie „Ohne Therapie: PEA“.",
+   "note": "Szenario „Synkope“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, EKG 2, BGA 1, BGA 2, Pflegeüberleitbogen; CRM-Leitsätze (InPASS). iSimulate-Vorgabe: HF 48, RR 80/50, SpO₂ 91 %, AF 20, Temperatur 36,9 °C, Glukose 120 mg/dl, GCS 14; EKG „Electrolytes and Drugs“ mit Hyperkaliämie 9,2.\nUmsetzung im Simulator: Startwerte aus der Vorlage; EKG-Rhythmen laut Original des Falls: „Ventrikulärer Ersatzrhythmus 1“ (HF 48) als Start (EKG 1) und „Ventrikulärer Ersatzrhythmus 2“ (HF 53) nach Calciumgluconat (EKG 2). Das Kalium der BGA (7,3 venös, 6,9 arteriell) weicht von der EKG-Vorgabe 9,2 ab; ich habe beides so übernommen. Die Frequenzwerte der Schritte außer 53 nach Calciumgluconat (Atropin 62, Adrenalin 70, Insulin-Glukose 56, Salbutamol 58, PEA 40) sowie die Atemfrequenz sind Annahmen von mir. Die Vorlage zeigt etCO₂ 0 (Kapnographie nicht angeschlossen). Die BGA-Werte für COHb (1,0) und MetHb (0,5) fehlen auf dem Ausdruck und sind Annahmen.",
    "sampler": "S: blass, somnolent, rezidivierende Synkopen\nA: keine\nM: Novalgin 4×40°/d\nP: myelodysplastisches Syndrom, Urothel-Karzinom der Blase, pulmonaler Rundherd, ICD\nL: war beim Essen, ca. ¼ gegessen\nE: am Tisch sitzend mit dem Kopf auf dem Tisch aufgefunden\nR: Tumorerkrankung, Alter"
   },
   "steps": [
@@ -2935,7 +2935,7 @@
    {
     "l": "Calciumgluconat: Frequenz steigt auf 53",
     "mon": {
-     "rh": "hyk2",
+     "rh": "hk2",
      "hr": 53,
      "pr": 53
     }
@@ -2958,7 +2958,7 @@
     "l": "Ohne Therapie nach max. 10 min: PEA",
     "mon": {
      "pl": 1,
-     "rh": "hyk3",
+     "rh": "hk1",
      "hr": 40
     }
    }
