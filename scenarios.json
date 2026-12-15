@@ -2006,43 +2006,6 @@
   ]
  },
  {
-  "id": "weber-laura",
-  "bga": [
-   {
-    "l": "BGA 1 · venös · 00:00",
-    "o": {
-     "be": -0.2,
-     "hco3st": 22.3,
-     "hct": 43,
-     "nofi": 1
-    },
-    "typ": "Venös",
-    "v": {
-     "ca": 1.16,
-     "cl": 109,
-     "co": 1.7,
-     "glu": 162,
-     "hb": 12.7,
-     "k": 3.6,
-     "lac": 1.3,
-     "met": 0.6,
-     "na": 135,
-     "pco2": 45.2,
-     "ph": 7.36,
-     "po2": 23.6
-    }
-   }
-  ],
-  "cat": "Meine Fälle",
-  "desc": "1 BGA · Patient Weber, Laura",
-  "mon": {},
-  "name": "Weber, Laura",
-  "pat": [
-   "Weber",
-   "Laura"
-  ]
- },
- {
   "id": "weber-marc",
   "bga": [
    {
