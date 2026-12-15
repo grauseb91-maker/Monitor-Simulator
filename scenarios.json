@@ -2919,5 +2919,45 @@
     }
    }
   ]
+ },
+ {
+  "id": "keller-martina",
+  "name": "Keller, Martina",
+  "pat": [
+   "Keller",
+   "Martina"
+  ],
+  "cat": "Meine Fälle",
+  "desc": "Thoraxschmerz, V.a. akutes Koronarsyndrom, hypertensive Entgleisung · 58 J., weiblich",
+  "bga": [],
+  "mon": {
+   "hr": 70,
+   "pr": 70,
+   "rh": "sinus",
+   "sys": 162,
+   "dia": 113,
+   "rr": 15,
+   "spo2": 98
+  },
+  "script": {
+   "abcde": "x/A/B: keine Probleme\nC: hypertensiv entgleist bis 230/130 mmHg, durch Beruhigung auf 180 mmHg gesenkt; Beschwerden mittlerweile rückläufig\nD: unauffällig; BE-FAST unauffällig\nE: unauffällig\nI/P/P/A/F: jeweils unauffällig (Kürzel laut Vorlage)\nMonitor: HF 70, SpO₂ 98 %, AF 15/min, NIBP 162/113 (MAP 129) mmHg, Blutdruckalarm > 160 mmHg",
+   "brief": "Anmeldung RTW: „Thoraxschmerzen. Verdacht auf akutes Koronarsyndrom. Kreislauf stabil. Eintreffen in 5 Minuten.“\n\nÜbergabe: Frau Martina Keller, 58 Jahre. Drückender Brustschmerz seit heute Morgen. Keine xAB-Probleme, C hypertensiv entgleist bis 230/130 mmHg; durch Beruhigung konnte der Blutdruck auf 180 mmHg gesenkt werden. Beschwerden mittlerweile rückläufig. D und E unauffällig. Keine Allergien, keine Dauermedikation, bekannte Hypertonie diätetisch eingestellt.",
+   "course": "Verlauf: Nach 30 Minuten Zunahme des Brustschmerzes. Monitor dann: HF 66, SpO₂ 94 %, AF 16/min, NIBP 226/117 (MAP 153) mmHg, Blutdruckalarm > 160 mmHg.\nBefunde: BE-FAST unauffällig; körperliche Untersuchung (I, P, P, A, F) unauffällig.\nDie Vorlage nennt keine Diagnose, keine Lernziele und keine weiteren Befunde (EKG, Labor, Sono).\nSimulator-Schritt: „Nach 30 Min: Zunahme des Brustschmerzes“.",
+   "note": "Szenario „Thoraxschmerz, V.a. ACS“ aus der Vorlage mit Bild und zwei Monitorscreenshots. Die Vorlage enthält kein Materialfeld und keine BGA, der Datensatz hat deshalb keine BGA. Der frühere Datensatz „Keller, Martina“ mit einer unauffälligen Platzhalter-BGA wurde gelöscht und durch diesen Fall ersetzt.\nUmsetzung im Simulator: Startwerte aus dem ersten Monitorscreenshot, der Schritt nach 30 Minuten aus dem zweiten. Den Rhythmus habe ich als „Sinusrhythmus“ gesetzt (Annahme aus den kleinen EKG-Streifen der Screenshots, bitte prüfen). Temperatur und etCO₂ nennt die Vorlage nicht. Die Übergabe nennt eine Senkung auf 180 mmHg, der Startwert im Screenshot ist 162/113.\nDie Zeile „S: Schließt Pat. aus“ am Ende des SAMPLER in der Vorlage habe ich als Schwangerschaft gelesen.",
+   "sampler": "S: drückender Brustschmerz\nA: keine\nM: keine\nP: arterielle Hypertonie, diätetisch eingestellt\nL: Mahlzeit gestern Abend, heute Morgen getrunken\nE: heute Morgen\nR: Mutter Herzinfarkt mit 48 Jahren, Nikotinabusus, arterielle Hypertonie\nS: Schwangerschaft wird von der Patientin ausgeschlossen\n\nOPQRST:\nO: heute Morgen\nP: keine Linderung oder Verschlechterung\nQ: drückend\nR: Brustschmerz, anfangs auch zwischen den Schulterblättern\nS: aktuell NRS 5\nT: im Verlauf Besserung der Beschwerden"
+  },
+  "steps": [
+   {
+    "l": "Nach 30 Min: Zunahme des Brustschmerzes",
+    "mon": {
+     "hr": 66,
+     "pr": 66,
+     "sys": 226,
+     "dia": 117,
+     "rr": 16,
+     "spo2": 94
+    }
+   }
+  ]
  }
 ]
