@@ -1645,12 +1645,12 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "3 BGA · Patient Preuß, Johannes",
+  "desc": "3 BGA · Patient Lindner, Gerd",
   "mon": {},
-  "name": "Preuß, Johannes",
+  "name": "Lindner, Gerd",
   "pat": [
-   "Preuß",
-   "Johannes"
+   "Lindner",
+   "Gerd"
   ]
  },
  {
@@ -2818,6 +2818,148 @@
      "spo2": 96,
      "et": 35,
      "t": 33.2
+    }
+   }
+  ]
+ },
+ {
+  "id": "preuss-johannes-synkope",
+  "cat": "Meine Fälle",
+  "name": "Preuß, Johannes",
+  "pat": [
+   "Preuß",
+   "Johannes"
+  ],
+  "desc": "Synkope bei schwerer Hyperkaliämie (Bradykardie, ICD-Träger) · 75 J., männlich · schwer · 20–30 min · 2 BGA",
+  "mon": {
+   "hr": 48,
+   "pr": 48,
+   "rh": "hyk3",
+   "sys": 80,
+   "dia": 50,
+   "rr": 20,
+   "spo2": 91,
+   "t": 36.9,
+   "tOn": 1
+  },
+  "bga": [
+   {
+    "l": "BGA 1 · venös · 00:00",
+    "typ": "Venös",
+    "v": {
+     "ph": 7.4,
+     "pco2": 30.8,
+     "po2": 66.6,
+     "hb": 6.5,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 120.1,
+     "k": 7.3,
+     "ca": 1.0,
+     "cl": 90,
+     "glu": 120,
+     "lac": 6.0,
+     "t": 37
+    },
+    "o": {
+     "be": -5.9,
+     "hco3st": 19.9,
+     "hct": 19.0,
+     "so2": 91.5,
+     "nofi": 1
+    }
+   },
+   {
+    "l": "BGA 2 · arteriell · 00:10 (nach Therapie)",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.42,
+     "pco2": 29.9,
+     "po2": 66.6,
+     "hb": 6.1,
+     "co": 1.0,
+     "met": 0.5,
+     "na": 117.2,
+     "k": 6.9,
+     "ca": 0.9,
+     "cl": 89,
+     "glu": 116,
+     "lac": 5.1,
+     "t": 37
+    },
+    "o": {
+     "be": -5.8,
+     "hco3st": 20.1,
+     "hct": 18.0,
+     "so2": 99.7,
+     "nofi": 1
+    }
+   }
+  ],
+  "script": {
+   "abcde": "c: –\nA: frei\nB: Atemfrequenz 20/min\nC: Rekapillarisierung 3 s\nD: Augen öffnen auf Ansprache (GCS 14), somnolent\nE: Prellmarke Stirn, Temperatur 36,9 °C, Glukose 120 mg/dl\nMonitor: Bradykardie, HF 48, RR 80/50, SpO₂ 91 %, AF 20, Temperatur 36,9 °C",
+   "brief": "Briefing: Ihr steht im Akutraum und erwartet einen KTW mit einem „schlechten“ Patienten, der immer wieder synkopiert. Im Telefonat war der Anrufer sehr aufgeregt. Im ersten Eindruck seht ihr einen Patienten ohne Monitoring mit blassem Hautkolorit.\n\nÜbergabe des KTW: „Wir bringen euch Herrn Preuß, 75 Jahre alt, aus dem Pflegeheim im Tiergartenweg. RTW und NEF waren nicht verfügbar. Wir wurden gerufen, da er am Tisch sitzend beim Essen mit dem Kopf auf dem Tisch liegend aufgefunden wurde. Bei uns dann zunächst wach und ansprechbar, aber im Verlauf zwei weitere Synkopen im Sitzen. Er hat einen ICD, der nicht ausgelöst hat. Sonst im KOK und Diak bekannt – das Diak hat abgelehnt, deshalb jetzt schnellstmöglich zu euch.“",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): schwere Hyperkaliämie mit Bradykardie (EKG-Vorgabe „Electrolytes and Drugs“, Hyperkaliämie 9,2).\nVerlauf: Atropin: Frequenzsteigerung maximal 30 Sekunden. Adrenalin: Frequenzsteigerung für 2 Minuten. Calciumgluconat: Frequenzsteigerung auf 53. Insulin-Glukose: leichte Frequenzsteigerung. Salbutamol inhalativ: leichte Frequenzsteigerung. Nach der Therapie BGA 2 und EKG 2. Ohne Therapie kommt es nach maximal 10 Minuten zur PEA.\nUltraschall: hochgradig eingeschränkte LV-Funktion, kein Perikarderguss, pralle V. cava, gestaute Lebervenen, echoreiches Leberparenchym, Aszites, beide Nieren verkleinert, kein Harnaufstau.\nSimulator-Schritte: je ein Schritt pro Maßnahme (Atropin, Adrenalin, Calciumgluconat, Insulin-Glukose, Salbutamol) mit dem Abklingen der kurzen Effekte, sowie „Ohne Therapie: PEA“.",
+   "note": "Szenario „Synkope“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, EKG 2, BGA 1, BGA 2, Pflegeüberleitbogen; CRM-Leitsätze (InPASS). iSimulate-Vorgabe: HF 48, RR 80/50, SpO₂ 91 %, AF 20, Temperatur 36,9 °C, Glukose 120 mg/dl, GCS 14; EKG „Electrolytes and Drugs“ mit Hyperkaliämie 9,2.\nUmsetzung im Simulator: Startwerte aus der Vorlage; EKG-Rhythmus „Hyperkaliämie 3 (präterminales Sinuswellen-Muster)“ mit HF 48, nach Calcium „Hyperkaliämie 2“. Das Kalium der BGA (7,3 venös, 6,9 arteriell) weicht von der EKG-Vorgabe 9,2 ab; ich habe beides so übernommen. Die Frequenzwerte der Schritte außer 53 nach Calciumgluconat (Atropin 62, Adrenalin 70, Insulin-Glukose 56, Salbutamol 58, PEA 40) sowie die Atemfrequenz sind Annahmen von mir. Die Vorlage zeigt etCO₂ 0 (Kapnographie nicht angeschlossen). Die BGA-Werte für COHb (1,0) und MetHb (0,5) fehlen auf dem Ausdruck und sind Annahmen.",
+   "sampler": "S: blass, somnolent, rezidivierende Synkopen\nA: keine\nM: Novalgin 4×40°/d\nP: myelodysplastisches Syndrom, Urothel-Karzinom der Blase, pulmonaler Rundherd, ICD\nL: war beim Essen, ca. ¼ gegessen\nE: am Tisch sitzend mit dem Kopf auf dem Tisch aufgefunden\nR: Tumorerkrankung, Alter"
+  },
+  "steps": [
+   {
+    "l": "Atropin: kurze Frequenzsteigerung (max. 30 s)",
+    "mon": {
+     "hr": 62,
+     "pr": 62
+    }
+   },
+   {
+    "l": "Atropin-Wirkung klingt ab",
+    "mon": {
+     "hr": 48,
+     "pr": 48
+    }
+   },
+   {
+    "l": "Adrenalin: Frequenzsteigerung (ca. 2 min)",
+    "mon": {
+     "hr": 70,
+     "pr": 70
+    }
+   },
+   {
+    "l": "Adrenalin-Wirkung klingt ab",
+    "mon": {
+     "hr": 48,
+     "pr": 48
+    }
+   },
+   {
+    "l": "Calciumgluconat: Frequenz steigt auf 53",
+    "mon": {
+     "rh": "hyk2",
+     "hr": 53,
+     "pr": 53
+    }
+   },
+   {
+    "l": "Insulin-Glukose: leichte Frequenzsteigerung",
+    "mon": {
+     "hr": 56,
+     "pr": 56
+    }
+   },
+   {
+    "l": "Salbutamol inhalativ: leichte Frequenzsteigerung",
+    "mon": {
+     "hr": 58,
+     "pr": 58
+    }
+   },
+   {
+    "l": "Ohne Therapie nach max. 10 min: PEA",
+    "mon": {
+     "pl": 1,
+     "rh": "hyk3",
+     "hr": 40
     }
    }
   ]
