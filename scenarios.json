@@ -2928,8 +2928,36 @@
    "Martina"
   ],
   "cat": "Meine Fälle",
-  "desc": "Thoraxschmerz, V.a. akutes Koronarsyndrom, hypertensive Entgleisung · 58 J., weiblich",
-  "bga": [],
+  "desc": "Thoraxschmerz, V.a. akutes Koronarsyndrom, STEMI (ST-Hebung II), serielle 12-Kanal-EKGs · 58 J., weiblich · 1 BGA",
+  "bga": [
+   {
+    "l": "BGA 1 · venös · unauffällig",
+    "typ": "Venös",
+    "v": {
+     "ph": 7.36,
+     "pco2": 46,
+     "po2": 40,
+     "hb": 13.2,
+     "co": 1.0,
+     "met": 0.8,
+     "na": 140,
+     "k": 4.0,
+     "cl": 103,
+     "ca": 1.2,
+     "glu": 98,
+     "lac": 1.1
+    },
+    "o": {
+     "be": 0,
+     "hco3st": 24,
+     "hct": 40,
+     "so2": 71,
+     "fo2": 69,
+     "fhh": 28,
+     "nofi": 1
+    }
+   }
+  ],
   "mon": {
    "hr": 70,
    "pr": 70,
@@ -2942,16 +2970,17 @@
   "script": {
    "abcde": "x/A/B: keine Probleme\nC: hypertensiv entgleist bis 230/130 mmHg, durch Beruhigung auf 180 mmHg gesenkt; Beschwerden mittlerweile rückläufig\nD: unauffällig; BE-FAST unauffällig\nE: unauffällig\nI/P/P/A/F: jeweils unauffällig (Kürzel laut Vorlage)\nMonitor: HF 70, SpO₂ 98 %, AF 15/min, NIBP 162/113 (MAP 129) mmHg, Blutdruckalarm > 160 mmHg",
    "brief": "Anmeldung RTW: „Thoraxschmerzen. Verdacht auf akutes Koronarsyndrom. Kreislauf stabil. Eintreffen in 5 Minuten.“\n\nÜbergabe: Frau Martina Keller, 58 Jahre. Drückender Brustschmerz seit heute Morgen. Keine xAB-Probleme, C hypertensiv entgleist bis 230/130 mmHg; durch Beruhigung konnte der Blutdruck auf 180 mmHg gesenkt werden. Beschwerden mittlerweile rückläufig. D und E unauffällig. Keine Allergien, keine Dauermedikation, bekannte Hypertonie diätetisch eingestellt.",
-   "course": "Verlauf: Nach 30 Minuten Zunahme des Brustschmerzes. Monitor dann: HF 66, SpO₂ 94 %, AF 16/min, NIBP 226/117 (MAP 153) mmHg, Blutdruckalarm > 160 mmHg.\nBefunde: BE-FAST unauffällig; körperliche Untersuchung (I, P, P, A, F) unauffällig.\nDie Vorlage nennt keine Diagnose, keine Lernziele und keine weiteren Befunde (EKG, Labor, Sono).\nSimulator-Schritt: „Nach 30 Min: Zunahme des Brustschmerzes“.",
-   "note": "Szenario „Thoraxschmerz, V.a. ACS“ aus der Vorlage mit Bild und zwei Monitorscreenshots. Die Vorlage enthält kein Materialfeld und keine BGA, der Datensatz hat deshalb keine BGA. Der frühere Datensatz „Keller, Martina“ mit einer unauffälligen Platzhalter-BGA wurde gelöscht und durch diesen Fall ersetzt.\nUmsetzung im Simulator: Startwerte aus dem ersten Monitorscreenshot, der Schritt nach 30 Minuten aus dem zweiten. Den Rhythmus habe ich als „Sinusrhythmus“ gesetzt (Annahme aus den kleinen EKG-Streifen der Screenshots, bitte prüfen). Temperatur und etCO₂ nennt die Vorlage nicht. Die Übergabe nennt eine Senkung auf 180 mmHg, der Startwert im Screenshot ist 162/113.\nDie Zeile „S: Schließt Pat. aus“ am Ende des SAMPLER in der Vorlage habe ich als Schwangerschaft gelesen.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): STEMI. Im Monitor-EKG zeigt sich im zweiten Monitorbild eine ST-Hebung in Ableitung II, im 12-Kanal-EKG dann der STEMI.\nLernziel: EKG-Veränderungen erkennen und serielle 12-Kanal-EKGs schreiben.\nVerlauf: Anfangs unauffälliges Monitor-EKG. Nach 30 Minuten Zunahme des Brustschmerzes; Monitor dann: HF 66, SpO₂ 94 %, AF 16/min, NIBP 226/117 (MAP 153) mmHg, Blutdruckalarm > 160 mmHg, ST-Hebung in Ableitung II.\nBefunde: BE-FAST unauffällig; körperliche Untersuchung (I, P, P, A, F) unauffällig; BGA unauffällig.\nSimulator-Schritt: „Nach 30 Min: Zunahme des Brustschmerzes, ST-Hebung in II“ (Rhythmus „OMI: Inferiorer Verschluss“).",
+   "note": "Szenario „Thoraxschmerz, V.a. ACS“ aus der Vorlage mit Bild und zwei Monitorscreenshots. Materialien: 12-Kanal-EKGs (seriell) und eine unauffällige BGA; Lernziel und Diagnose stammen von dir.\nUmsetzung im Simulator: Startwerte aus dem ersten Monitorscreenshot (Sinusrhythmus), der Schritt nach 30 Minuten aus dem zweiten. Dort setzt der Simulator den Rhythmus „OMI: Inferiorer Verschluss (ST-Hebung II)“, der die ST-Hebung in Ableitung II zeigt. Die unauffällige venöse BGA ist von mir mit normalen Werten angelegt (die Vorlage nennt keine). Temperatur und etCO₂ nennt die Vorlage nicht. Die Übergabe nennt eine Senkung auf 180 mmHg, der Startwert im Screenshot ist 162/113.\nDie Zeile „S: Schließt Pat. aus“ am Ende des SAMPLER in der Vorlage habe ich als Schwangerschaft gelesen.",
    "sampler": "S: drückender Brustschmerz\nA: keine\nM: keine\nP: arterielle Hypertonie, diätetisch eingestellt\nL: Mahlzeit gestern Abend, heute Morgen getrunken\nE: heute Morgen\nR: Mutter Herzinfarkt mit 48 Jahren, Nikotinabusus, arterielle Hypertonie\nS: Schwangerschaft wird von der Patientin ausgeschlossen\n\nOPQRST:\nO: heute Morgen\nP: keine Linderung oder Verschlechterung\nQ: drückend\nR: Brustschmerz, anfangs auch zwischen den Schulterblättern\nS: aktuell NRS 5\nT: im Verlauf Besserung der Beschwerden"
   },
   "steps": [
    {
-    "l": "Nach 30 Min: Zunahme des Brustschmerzes",
+    "l": "Nach 30 Min: Zunahme des Brustschmerzes, ST-Hebung in II",
     "mon": {
      "hr": 66,
      "pr": 66,
+     "rh": "omi",
      "sys": 226,
      "dia": 117,
      "rr": 16,
