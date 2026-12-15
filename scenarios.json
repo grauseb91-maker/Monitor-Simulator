@@ -1427,12 +1427,58 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "2 BGA · Patient Müller, Joachim",
-  "mon": {},
+  "desc": "Aortendissektion Typ A nach Reanimation (ROSC, initial PEA) · 54 J., männlich · schwer · 20–30 min · 2 BGA",
+  "mon": {
+   "hr": 110,
+   "pr": 110,
+   "rh": "sinus",
+   "sys": 100,
+   "dia": 64,
+   "rr": 10,
+   "pq": 3,
+   "et": 18
+  },
   "name": "Müller, Joachim",
   "pat": [
    "Müller",
    "Joachim"
+  ],
+  "script": {
+   "abcde": "A: Larynxtubus einliegend\nB: niedriges etCO₂, SpO₂ nicht ableitbar\nC: Hinterwandinfarkt im EKG, keine peripheren Pulse\nD: GCS 3\nMonitor: Sinustachykardie, HF 110, RR 100/64, etCO₂ 18, SpO₂ nicht ableitbar",
+   "brief": "Anmeldung: „Pat. m, 54 Jahre, Eintreffen in 5 Minuten, Kreislaufstillstand, jetzt ROSC, initialer Rhythmus PEA.“\n\nÜbergabe: Joachim Müller, 54 Jahre, männlich. Bewusstlosigkeit; auf dem Sofa sitzend, Schnappatmung, 10 Minuten unbeobachtet. Larynxtubus einliegend, niedriges etCO₂, SpO₂ nicht ableitbar, im EKG Hinterwandinfarkt, keine peripheren Pulse, GCS 3. Keine Allergien; Delix, Chlortalidon, Amlodipin; schlecht eingestellter Hypertonus bei polyzystischer Nierenerkrankung; letzte Mahlzeit unklar. Der Notarzt gibt beim Einfahren in den Schockraum nochmals einen Bolus Adrenalin und hält die Spritze bei der Übergabe in der Hand.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Aortendissektion Typ A (im CT).\nBefunde: eFAST und körperliche Untersuchung unauffällig; EKG mit Zeichen eines Hinterwandinfarkts.\nVerlauf: Ohne weitere Bolusgabe von Adrenalin oder Noradrenalin kommt es zur erneuten PEA. Im CT zeigt sich eine Typ-A-Dissektion.\nSimulator-Schritte: „Blutdruck fällt“, „Erneute PEA (CPR-Beginn)“, „CPR-Verlauf“.",
+   "note": "Szenario „Aortendissektion“ (atraumatisch), Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1. iSimulate-Vorgabe: SpO₂ nicht ableitbar, HF 110, Sinustachykardie, RR 100/64, etCO₂ 18; idealerweise 3 iSimulate-Geräte (1× Corpuls C3, 1× Philips Monitor, 1× Zoll Defibrillator).\nUmsetzung im Simulator: Startwerte aus der Vorlage; „SpO₂ nicht ableitbar“ über die Pulskurve „Kaum Perfusion“ (SpO₂ „?“). Die Beatmungsfrequenz 10/min und die Werte der Schritte (Blutdruckabfall, PEA, CPR) sind Annahmen von mir. Im Datensatz liegen zwei BGAs (BGA 1 venös und BGA 2 arteriell), die Vorlage nennt nur BGA 1.",
+   "sampler": "S: Bewusstlosigkeit\nA: keine\nM: Delix, Chlortalidon, Amlodipin\nP: schlecht eingestellter Hypertonus bei polyzystischer Nierenerkrankung\nL: unklar\nE: auf dem Sofa sitzend, Schnappatmung, 10 Minuten unbeobachtet\nR: –"
+  },
+  "steps": [
+   {
+    "l": "Blutdruck fällt (ohne weiteren Bolus Adrenalin/Noradrenalin)",
+    "mon": {
+     "hr": 125,
+     "pr": 125,
+     "sys": 62,
+     "dia": 35,
+     "et": 12
+    },
+    "ramp": 60
+   },
+   {
+    "l": "Erneute PEA (CPR-Beginn)",
+    "mon": {
+     "pl": 1,
+     "rh": "sinus",
+     "hr": 100,
+     "rr": 0,
+     "et": 10
+    }
+   },
+   {
+    "l": "CPR-Verlauf",
+    "mon": {
+     "rr": 10,
+     "et": 12
+    }
+   }
   ]
  },
  {
