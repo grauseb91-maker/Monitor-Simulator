@@ -1523,9 +1523,37 @@
  },
  {
   "id": "preu-johannes",
-  "bga": [],
+  "bga": [
+   {
+    "l": "BGA 1 · arteriell · nach ROSC",
+    "typ": "Arteriell",
+    "v": {
+     "ph": 7.26,
+     "pco2": 50.0,
+     "po2": 95.0,
+     "hb": 14.5,
+     "co": 1.0,
+     "met": 0.6,
+     "na": 140,
+     "k": 4.3,
+     "cl": 104,
+     "ca": 1.15,
+     "glu": 165,
+     "lac": 7.0
+    },
+    "o": {
+     "be": -5.6,
+     "hco3st": 20.6,
+     "hct": 44,
+     "so2": 96.5,
+     "fo2": 19.0,
+     "fhh": 94.9,
+     "nofi": 1
+    }
+   }
+  ],
   "cat": "Meine Fälle",
-  "desc": "Bradykardie bei diaphragmalem STEMI (AV-Block III°, externes Pacing), Aspiration · 63 J., männlich · schwer · 20–30 min",
+  "desc": "Bradykardie bei diaphragmalem STEMI (AV-Block III°, externes Pacing), Aspiration · 63 J., männlich · schwer · 20–30 min · 1 BGA",
   "mon": {
    "hr": 70,
    "pr": 70,
@@ -1546,8 +1574,8 @@
   "script": {
    "abcde": "c: –\nA: frei\nB: Tachy- und Hyperpnoe\nC: Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig\nD: Augen öffnen nicht, unverständliche Laute, ungezielte Abwehr (GCS 7: E1 V2 M4)\nE: –\nMonitor: externes Pacing mit Frequenz 70, RR 80/50, SpO₂ 91 %, AF 25/min, Temperatur 36,9 °C",
    "brief": "Anmeldung (laut Vorlage): „Pat. m, 63 Jahre, Eintreffen in 5 Minuten, Kreislaufstillstand, jetzt ROSC, initialer Rhythmus PEA.“\n\nÜbergabe: Gerd Lindner, 63 Jahre, männlich. Kollaps beim Gehen. Atemweg frei, Tachy- und Hyperpnoe, Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig; Augen öffnen nicht, unverständliche Laute, ungezielte Abwehr. Externes Pacing läuft (Frequenz 70). Allergien, Medikamente, Vorerkrankungen und letzte Mahlzeit unklar. Leicht adipöser Ernährungszustand.",
-   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Bradykardie bei akutem diaphragmalem (inferiorem) STEMI mit AV-Block III°; zusätzlich Aspiration mit Verlegung des rechten Hauptbronchus.\nVerlauf: Initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30. Unmittelbar vor dem 12-Kanal-EKG bzw. nach 2–3 Minuten Konversion in Ischämie: akuter diaphragmaler STEMI mit Frequenz 78.\nKritische Punkte: 1. Übernahme des externen Pacings, 2. Fortführung der Katecholamine.\neFAST: kein Pleuragleiten und Barcode-Zeichen links, keine Blutung.\nCT: Verlegung des rechten Hauptbronchus bei Aspiration (Beispielbilder: https://radiopaedia.org/cases/airway-foreign-body-in-adult?lang=us und https://radiopaedia.org/cases/left-main-bronchus-foreign-body-with-obstructive-pneumonia?lang=us).\nMögliche Ergänzungen: Geldbeutel oder Handy mit zusätzlichen Informationen über Vorerkrankungen; Medikamente bzw. Medikamentenblister in der Hose; Patient im Haus bekannt mit Vordiagnosen.\nSimulator-Schritte: „Ohne Pacing: AV-Block III°“, „Konversion in diaphragmalen STEMI“.",
-   "note": "Szenario „Bradykardie bei STEMI“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1. iSimulate-Vorgabe: initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30; später diaphragmaler STEMI mit Frequenz 78.\nUmsetzung im Simulator: Startwerte aus den Monitorbildern der Vorlage (RR 80/50, SpO₂ 91 %, AF 25, Temperatur 36,9 °C; die Bilder zeigen etCO₂ 0, Kapnographie nicht angeschlossen, ich habe etCO₂ 24 für den Anschluss angenommen). Rhythmen: „Schrittmacher-EKG“ (HF 70), „AV-Block III°“ (HF 30), „OMI: Inferiorer Verschluss (ST-Hebung II)“ (HF 78). Der GCS-Wert 7 ist aus E1 V2 M4 berechnet. Hinweis zur Vorlage: Der Anmeldetext („Kreislaufstillstand, jetzt ROSC, PEA“) passt nicht zum Szenario und wirkt wie ein Platzhalter aus der Vorlage; ich habe ihn unverändert übernommen. Die Vorlage nennt BGA 1 ohne Werte; der Datensatz hat aktuell keine BGA, weil die früheren drei BGAs zum Fall Vogel, Ewald gehören.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Bradykardie bei akutem diaphragmalem (inferiorem) STEMI mit AV-Block III°; zusätzlich Aspiration mit Verlegung des rechten Hauptbronchus.\nVerlauf: Initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30. Unmittelbar vor dem 12-Kanal-EKG bzw. nach 2–3 Minuten Konversion in Ischämie: akuter diaphragmaler STEMI mit Frequenz 78.\nBGA 1 (arteriell, Z. n. Reanimation): pH 7,26, pCO₂ 50 mmHg, Laktat 7,0 mmol/l, sonst unauffällig.\nKritische Punkte: 1. Übernahme des externen Pacings, 2. Fortführung der Katecholamine.\neFAST: kein Pleuragleiten und Barcode-Zeichen links, keine Blutung.\nCT: Verlegung des rechten Hauptbronchus bei Aspiration (Beispielbilder: https://radiopaedia.org/cases/airway-foreign-body-in-adult?lang=us und https://radiopaedia.org/cases/left-main-bronchus-foreign-body-with-obstructive-pneumonia?lang=us).\nMögliche Ergänzungen: Geldbeutel oder Handy mit zusätzlichen Informationen über Vorerkrankungen; Medikamente bzw. Medikamentenblister in der Hose; Patient im Haus bekannt mit Vordiagnosen.\nSimulator-Schritte: „Ohne Pacing: AV-Block III°“, „Konversion in diaphragmalen STEMI“.",
+   "note": "Szenario „Bradykardie bei STEMI“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1. iSimulate-Vorgabe: initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30; später diaphragmaler STEMI mit Frequenz 78.\nUmsetzung im Simulator: Startwerte aus den Monitorbildern der Vorlage (RR 80/50, SpO₂ 91 %, AF 25, Temperatur 36,9 °C; die Bilder zeigen etCO₂ 0, Kapnographie nicht angeschlossen, ich habe etCO₂ 24 für den Anschluss angenommen). Rhythmen: „Schrittmacher-EKG“ (HF 70), „AV-Block III°“ (HF 30), „OMI: Inferiorer Verschluss (ST-Hebung II)“ (HF 78). Der GCS-Wert 7 ist aus E1 V2 M4 berechnet. Hinweis zur Vorlage: Der Anmeldetext („Kreislaufstillstand, jetzt ROSC, PEA“) passt zum Szenario (Z. n. Reanimation).\nBGA 1: Die Vorlage nennt keine Werte. Auf deine Angabe (Z. n. Reanimation: erhöhtes CO₂, Laktat 7, pH 7,26, Rest eher unauffällig) habe ich sie von mir erstellt: arteriell, pH 7,26, pCO₂ 50 mmHg, pO₂ 95 mmHg, Laktat 7,0 mmol/l, BE −5,6; Hb, Elektrolyte und Glukose unauffällig (Glukose 165 mg/dl als Stressreaktion). Alle weiteren Werte sind von mir gewählt.",
    "sampler": "S: blass, kaltschweißig, externes Pacing\nA: unklar\nM: unklar\nP: unklar\nL: unklar\nE: Kollaps beim Gehen\nR: leicht adipöser Ernährungszustand"
   },
   "steps": [
