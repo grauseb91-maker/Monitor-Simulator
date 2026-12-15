@@ -1289,12 +1289,59 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "1 BGA · Patient Köhler, Lasse",
-  "mon": {},
+  "desc": "Kindlicher Sturz aus 3 m: SHT, Spannungspneumothorax, offene Femurfraktur mit arterieller Blutung · 12 J., männlich · schwer · 20–30 min · 1 BGA",
+  "mon": {
+   "hr": 140,
+   "pr": 140,
+   "rh": "sinus",
+   "sys": 90,
+   "dia": 60,
+   "rr": 28,
+   "spo2": 88,
+   "pq": 1,
+   "t": 35,
+   "tOn": 1
+  },
   "name": "Köhler, Lasse",
   "pat": [
    "Köhler",
    "Lasse"
+  ],
+  "script": {
+   "abcde": "c: offene Femurschaftfraktur rechts mit aktiver, spritzender arterieller Blutung\nA: beginnende Atemwegsverlegung\nB: SpO₂ 88 %, Spannungspneumothorax rechts\nC: HF 140, RR 90/60\nD: GCS 5, Anisokorie rechts > links\nE: Kopfplatzwunde temporal rechts, Temperatur 35 °C\nMonitor: Sinustachykardie, HF 140, RR 90/60, SpO₂ 88 %, Temperatur 35 °C",
+   "brief": "Anmeldung: „Schockraum traumatisch, männlich, 14 Jahre, Sturz aus 3 Metern, initial bewusstlos, jetzt GCS 11, Kopfplatzwunde, kreislaufstabil.“\n\nÜbergabe: Lasse Köhler, 12 Jahre, männlich. Vor 30 Minuten Sturz aus 3 m auf den Kopf. SHT mit Bewusstlosigkeit, beginnende Atemwegsverlegung, Spannungspneumothorax rechts, SpO₂ 88 %, HF 140, RR 90/60, GCS 5 mit Anisokorie rechts > links, offene Femurschaftfraktur rechts mit aktiver spritzender arterieller Blutung, Kopfplatzwunde temporal rechts, Temperatur 35 °C. Keine Allergien, keine Medikamente, keine Vorerkrankungen; letzte Mahlzeit unklar.",
+   "course": "Verlauf: zunehmende Atemwegsverlegung, zunehmendes Belüftungsproblem, zunehmende Kreislaufdepression.\nProbleme (den Teilnehmenden zunächst verborgen): Atemwegsverlegung; Spannungspneumothorax rechts; Lungenkontusion; Volumenmangelschock bei 3°ig offener distaler Femurfraktur rechts mit spritzender arterieller Blutung; epidurale Blutung. eFAST unauffällig.\nSimulator-Schritte: „Zunehmende Atemwegsverlegung“, „Zunehmendes Belüftungsproblem“, „Zunehmende Kreislaufdepression“.",
+   "note": "Szenario „Kindlicher Sturz“ (traumatisch), Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: BGA 1, Blutungstrainer offene Fraktur Femur rechts. iSimulate-Vorgabe: SpO₂ 88 %, EKG Sinustachykardie 140, RR 90/60.\nHinweis zur Vorlage: In der Anmeldung steht „14 Jahre, GCS 11, kreislaufstabil“, in der Übergabe „12 Jahre, GCS 5, HF 140, RR 90/60“; ich habe beides übernommen und die Beschreibung mit 12 Jahren geführt.\nUmsetzung im Simulator: Startwerte aus der Vorlage. Die Atemfrequenz 28/min, die Pleth-Qualität und die Werte der drei Verlaufsschritte sind Annahmen von mir; für die Zeit nach Interventionen ist kein Schritt hinterlegt.",
+   "sampler": "S: SHT mit Bewusstlosigkeit, Atemwegsverlegung, Spannungspneumothorax\nA: keine\nM: keine\nP: keine\nL: unklar\nE: vor 30 Minuten Sturz aus 3 m auf den Kopf\nR: –"
+  },
+  "steps": [
+   {
+    "l": "Zunehmende Atemwegsverlegung",
+    "mon": {
+     "spo2": 82,
+     "rr": 34
+    },
+    "ramp": 45
+   },
+   {
+    "l": "Zunehmendes Belüftungsproblem",
+    "mon": {
+     "spo2": 76,
+     "rr": 38,
+     "pq": 2
+    },
+    "ramp": 45
+   },
+   {
+    "l": "Zunehmende Kreislaufdepression",
+    "mon": {
+     "hr": 160,
+     "pr": 160,
+     "sys": 65,
+     "dia": 38
+    },
+    "ramp": 60
+   }
   ]
  },
  {
