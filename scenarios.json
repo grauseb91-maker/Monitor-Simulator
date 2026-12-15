@@ -1645,12 +1645,49 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "3 BGA · Patient Lindner, Gerd",
-  "mon": {},
+  "desc": "Bradykardie bei diaphragmalem STEMI (AV-Block III°, externes Pacing), Aspiration · 63 J., männlich · schwer · 20–30 min · 3 BGA",
+  "mon": {
+   "hr": 70,
+   "pr": 70,
+   "rh": "sch",
+   "sys": 80,
+   "dia": 50,
+   "rr": 25,
+   "spo2": 91,
+   "t": 36.9,
+   "tOn": 1,
+   "et": 24
+  },
   "name": "Lindner, Gerd",
   "pat": [
    "Lindner",
    "Gerd"
+  ],
+  "script": {
+   "abcde": "c: –\nA: frei\nB: Tachy- und Hyperpnoe\nC: Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig\nD: Augen öffnen nicht, unverständliche Laute, ungezielte Abwehr (GCS 7: E1 V2 M4)\nE: –\nMonitor: externes Pacing mit Frequenz 70, RR 80/50, SpO₂ 91 %, AF 25/min, Temperatur 36,9 °C",
+   "brief": "Anmeldung (laut Vorlage): „Pat. m, 63 Jahre, Eintreffen in 5 Minuten, Kreislaufstillstand, jetzt ROSC, initialer Rhythmus PEA.“\n\nÜbergabe: Gerd Lindner, 63 Jahre, männlich. Kollaps beim Gehen. Atemweg frei, Tachy- und Hyperpnoe, Rekapillarisierung 3 s, blasses Hautkolorit, kaltschweißig; Augen öffnen nicht, unverständliche Laute, ungezielte Abwehr. Externes Pacing läuft (Frequenz 70). Allergien, Medikamente, Vorerkrankungen und letzte Mahlzeit unklar. Leicht adipöser Ernährungszustand.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Bradykardie bei akutem diaphragmalem (inferiorem) STEMI mit AV-Block III°; zusätzlich Aspiration mit Verlegung des rechten Hauptbronchus.\nVerlauf: Initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30. Unmittelbar vor dem 12-Kanal-EKG bzw. nach 2–3 Minuten Konversion in Ischämie: akuter diaphragmaler STEMI mit Frequenz 78.\nKritische Punkte: 1. Übernahme des externen Pacings, 2. Fortführung der Katecholamine.\neFAST: kein Pleuragleiten und Barcode-Zeichen links, keine Blutung.\nCT: Verlegung des rechten Hauptbronchus bei Aspiration (Beispielbilder: https://radiopaedia.org/cases/airway-foreign-body-in-adult?lang=us und https://radiopaedia.org/cases/left-main-bronchus-foreign-body-with-obstructive-pneumonia?lang=us).\nMögliche Ergänzungen: Geldbeutel oder Handy mit zusätzlichen Informationen über Vorerkrankungen; Medikamente bzw. Medikamentenblister in der Hose; Patient im Haus bekannt mit Vordiagnosen.\nSimulator-Schritte: „Ohne Pacing: AV-Block III°“, „Konversion in diaphragmalen STEMI“.",
+   "note": "Szenario „Bradykardie bei STEMI“, Dauer 20–30 min, Schwierigkeit schwer. Materialien laut Vorlage: EKG 1, BGA 1. iSimulate-Vorgabe: initial externes Pacing mit Frequenz 70; ohne Pacing AV-Block III° mit Frequenz 30; später diaphragmaler STEMI mit Frequenz 78.\nUmsetzung im Simulator: Startwerte aus den Monitorbildern der Vorlage (RR 80/50, SpO₂ 91 %, AF 25, Temperatur 36,9 °C; die Bilder zeigen etCO₂ 0, Kapnographie nicht angeschlossen, ich habe etCO₂ 24 für den Anschluss angenommen). Rhythmen: „Schrittmacher-EKG“ (HF 70), „AV-Block III°“ (HF 30), „OMI: Inferiorer Verschluss (ST-Hebung II)“ (HF 78). Der GCS-Wert 7 ist aus E1 V2 M4 berechnet. Hinweis zur Vorlage: Der Anmeldetext („Kreislaufstillstand, jetzt ROSC, PEA“) passt nicht zum Szenario und wirkt wie ein Platzhalter aus der Vorlage; ich habe ihn unverändert übernommen. Im Datensatz liegen drei BGAs, die Vorlage nennt nur BGA 1.",
+   "sampler": "S: blass, kaltschweißig, externes Pacing\nA: unklar\nM: unklar\nP: unklar\nL: unklar\nE: Kollaps beim Gehen\nR: leicht adipöser Ernährungszustand"
+  },
+  "steps": [
+   {
+    "l": "Ohne Pacing: AV-Block III° (HF 30)",
+    "mon": {
+     "rh": "avb3",
+     "hr": 30,
+     "pr": 30
+    }
+   },
+   {
+    "l": "Konversion in diaphragmalen STEMI (nach 2–3 min / vor 12-Kanal-EKG)",
+    "mon": {
+     "rh": "omi",
+     "hr": 78,
+     "pr": 78,
+     "pq": 1
+    }
+   }
   ]
  },
  {
