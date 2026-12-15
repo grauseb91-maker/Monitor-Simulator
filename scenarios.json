@@ -324,9 +324,132 @@
    }
   ],
   "cat": "Meine Fälle",
-  "desc": "2 BGA",
-  "mon": {},
-  "name": "Fall A: Septischer und hypovolämer Schock"
+  "desc": "Septischer und hypovolämer Schock bei Exsikkose (Diarrhöen) · 61 J., weiblich · 2 BGA",
+  "mon": {
+   "hr": 159,
+   "pr": 159,
+   "rh": "sinus",
+   "sys": 110,
+   "dia": 72,
+   "rr": 24,
+   "spo2": 92,
+   "t": 35.3,
+   "tOn": 1,
+   "et": 26
+  },
+  "name": "Braun",
+  "pat": [
+   "Braun",
+   ""
+  ],
+  "script": {
+   "abcde": "A: nicht angegeben (Patientin soporös)\nB: Lunge seitengleich belüftet, vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche; AF 24/min\nC: Herztöne rein, tachykard, rhythmisch; Rekapillarisierungszeit deutlich verlängert (3 s), Hautturgor reduziert, livide Verfärbung der Akren, keine Ödeme; periphere Pulse allseits schwach palpabel\nD: soporös, Pupillen rund, mittelweit, isokor, lichtreagibel; Motorik aller Extremitäten auf Aufforderung seitengleich; GCS 11 (E2 V3 M6)\nE: exsikkiert; Temperatur 35,3 °C; Abdomen mit regelgerechten Darmgeräuschen, Bauchdecke weich, kein Druckschmerz, keine Abwehrspannung\nMonitor: Sinusrhythmus 140/min (Anfangswerte siehe Verlauf), SpO₂ 92 % ohne O₂, initial zu kleine Blutdruckmanschette (verfälschte RR-Werte)",
+   "brief": "Ihr bekommt eine Patientin mit dem KTW: Frau Braun, 61 Jahre. Der KTW hat die Patientin am Boden liegend, soporös und eingestuhlt vorgefunden. Die Patientin war zuletzt vor 2 Tagen in der INA mit Diarrhöen und Exsikkose und wurde in ordentlichem Allgemeinzustand entlassen. Vorerkrankungen: chronische Gangstörung, arterielle Hypertonie, Hemikolektomie rechts 2015. Keine Allergie.\nLaut KTW waren die Vitalparameter während der Fahrt stabil.",
+   "course": "Diagnose (den Teilnehmenden zunächst verborgen): Septischer und hypovolämer Schock bei Exsikkose im Rahmen von Diarrhöen; qSOFA 2 Punkte.\nVerlauf der Vitalparameter (* = verfälscht durch zu kleine Blutdruckmanschette):\n1) RR 110/72*, HF 159, AF 24, SpO₂ 92 %, T 35,3 °C, GCS 11 (2+3+6)\n2) RR 105/68*, HF 148, AF 25, SpO₂ 91 % (Raumluft) / 98 % (mit O₂)\n3) RR 90/57*, HF 149, AF 26, SpO₂ 90 % (Raumluft) / 97 % (mit O₂)\nMit richtiger Manschette:\n4) RR 72/48, HF 138, AF 28, SpO₂ 97 % (mit O₂)\n5) RR 70/45, HF 137, AF 25, SpO₂ 96 % (mit O₂)\nNach Volumensubstitution:\n6) RR 79/45, HF 127, AF 24, SpO₂ 98 % (mit O₂), GCS 13 (3+4+6)\n7) RR 75/43, HF 110, AF 23, SpO₂ 98 % (mit O₂)\nUnter Noradrenalinperfusor:\n8) RR 84/62, HF 97, AF 15, SpO₂ 98 %, GCS 13 (3+4+6)\nEKG: Sinusrhythmus, 140/min.\nSonografie (eFAST): keine freie Flüssigkeit in Abdomen und kleinem Becken, keine Zeichen einer Organläsion von Leber, Milz und Nieren; kein Perikarderguss; Ventrikel hypovolämisch, linker Ventrikel eher hypodynam, Vena cava kollabiert; keine Pleuraergüsse, kein Pneumothorax, keine vermehrten B-Linien.\nZiele: 1. Identifikation des septischen und hypovolämen Schocks durch korrekte Anamnese und Untersuchungen. 2. Erkennen der verfälschten RR-Werte wegen der zu kleinen Blutdruckmanschette. 3. Adäquate Therapie: Volumen (2,5 l Jono) + Katecholamine (Noradrenalinperfusor) + Antibiotika (Meropenem), MAP > 65 mmHg. 4. Adäquate Kommunikation.\nDiskussion: metabolische Azidose und Gabe von Natriumbicarbonat.",
+   "note": "Szenario „Septischer und hypovolämer Schock“ (in der Vorlage „FALL 1“). Material laut Vorlage: BGA (EKG, Labor, Sonobilder, Manschette und Klamotten sind in der Vorlage nicht angekreuzt).\nUmsetzung im Simulator: Der Monitor zeigt zunächst die verfälschten RR-Werte der zu kleinen Manschette (Schritte 2 und 3 setzen weiter verfälschte Werte). Ab „Richtige Manschette“ stehen die echten Werte. Beim SpO₂ gibt es je Zeitpunkt zwei Werte (Raumluft / mit O₂): Die Schritte der Raumluft-Werte werden vor der O₂-Gabe gesendet, die mit O₂ danach. Der Rhythmus ist „Sinusrhythmus“ (Vorlage: Sinusrhythmus 140/min). Die Vorlage nennt keinen Vornamen, der Fall heißt daher nur „Braun“. etCO₂ 26 habe ich für den Anschluss der Kapnographie angenommen (Vorlage nennt keinen Wert). Im Datensatz liegen zwei BGAs: BGA 1 venös, BGA 2 arteriell mit O₂-Gabe.",
+   "sampler": "S: soporös, exsikkiert, eingestuhlt am Boden vorgefunden, Diarrhöen\nA: keine Allergie\nM: unklar\nP: chronische Gangstörung, arterielle Hypertonie, Hemikolektomie rechts (2015)\nL: unklar\nE: vor 2 Tagen in der INA mit Diarrhöen und Exsikkose, in ordentlichem Allgemeinzustand entlassen; heute am Boden liegend und soporös vom KTW vorgefunden\nR: –"
+  },
+  "steps": [
+   {
+    "l": "2) Kleine Manschette*, Raumluft: RR 105/68*, HF 148, SpO₂ 91 %",
+    "mon": {
+     "hr": 148,
+     "pr": 148,
+     "sys": 105,
+     "dia": 68,
+     "rr": 25,
+     "spo2": 91
+    }
+   },
+   {
+    "l": "2) Kleine Manschette*, mit O₂: SpO₂ 98 %",
+    "mon": {
+     "hr": 148,
+     "pr": 148,
+     "sys": 105,
+     "dia": 68,
+     "rr": 25,
+     "spo2": 98
+    }
+   },
+   {
+    "l": "3) Kleine Manschette*, Raumluft: RR 90/57*, HF 149, SpO₂ 90 %",
+    "mon": {
+     "hr": 149,
+     "pr": 149,
+     "sys": 90,
+     "dia": 57,
+     "rr": 26,
+     "spo2": 90
+    }
+   },
+   {
+    "l": "3) Kleine Manschette*, mit O₂: SpO₂ 97 %",
+    "mon": {
+     "hr": 149,
+     "pr": 149,
+     "sys": 90,
+     "dia": 57,
+     "rr": 26,
+     "spo2": 97
+    }
+   },
+   {
+    "l": "4) Richtige Manschette: RR 72/48, HF 138, SpO₂ 97 % (O₂)",
+    "mon": {
+     "hr": 138,
+     "pr": 138,
+     "sys": 72,
+     "dia": 48,
+     "rr": 28,
+     "spo2": 97
+    }
+   },
+   {
+    "l": "5) RR 70/45, HF 137, SpO₂ 96 % (O₂)",
+    "mon": {
+     "hr": 137,
+     "pr": 137,
+     "sys": 70,
+     "dia": 45,
+     "rr": 25,
+     "spo2": 96
+    }
+   },
+   {
+    "l": "6) Nach Volumen: RR 79/45, HF 127, SpO₂ 98 % (O₂), GCS 13",
+    "mon": {
+     "hr": 127,
+     "pr": 127,
+     "sys": 79,
+     "dia": 45,
+     "rr": 24,
+     "spo2": 98
+    }
+   },
+   {
+    "l": "7) RR 75/43, HF 110, SpO₂ 98 % (O₂)",
+    "mon": {
+     "hr": 110,
+     "pr": 110,
+     "sys": 75,
+     "dia": 43,
+     "rr": 23,
+     "spo2": 98
+    }
+   },
+   {
+    "l": "8) Noradrenalinperfusor: RR 84/62, HF 97, AF 15, SpO₂ 98 %",
+    "mon": {
+     "hr": 97,
+     "pr": 97,
+     "sys": 84,
+     "dia": 62,
+     "rr": 15,
+     "spo2": 98
+    }
+   }
+  ]
  },
  {
   "id": "fall-c-leitersturz-mit-sht-beckentrauma-",
@@ -446,69 +569,6 @@
     }
    }
   ]
- },
- {
-  "id": "fall-ohne-namen",
-  "bga": [
-   {
-    "l": "BGA 1 · venös · 00:00",
-    "o": {
-     "be": -3.4,
-     "fhh": 22.5,
-     "fo2": 74.5,
-     "hco3st": 21.4,
-     "hct": 40,
-     "nofi": 1,
-     "so2": 76.8
-    },
-    "typ": "Venös",
-    "v": {
-     "ca": 1.3,
-     "cl": 104,
-     "co": 2.6,
-     "glu": 101,
-     "hb": 13.6,
-     "k": 3.4,
-     "lac": 2.4,
-     "met": 0.4,
-     "na": 139.7,
-     "pco2": 40.7,
-     "ph": 7.35,
-     "po2": 42.7
-    }
-   },
-   {
-    "l": "BGA 2 · venös · 00:20",
-    "o": {
-     "be": -12.6,
-     "fhh": 11.5,
-     "fo2": 85.5,
-     "hco3st": 15.1,
-     "hct": 23,
-     "nofi": 1,
-     "so2": 88.1
-    },
-    "typ": "Venös",
-    "v": {
-     "ca": 1.1,
-     "cl": 105,
-     "co": 2.6,
-     "glu": 107,
-     "hb": 7.7,
-     "k": 3.6,
-     "lac": 1.1,
-     "met": 0.4,
-     "na": 134.3,
-     "pco2": 27.5,
-     "ph": 7.31,
-     "po2": 60.7
-    }
-   }
-  ],
-  "cat": "Meine Fälle",
-  "desc": "2 BGA",
-  "mon": {},
-  "name": "Fall ohne Namen"
  },
  {
   "id": "gschwind-rosi",
