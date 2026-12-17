@@ -151,6 +151,21 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 .dvk{flex:none;padding:10px 0 14px}
 .dvp .knob{width:clamp(70px,min(13vw,24vh),130px);height:clamp(70px,min(13vw,24vh),130px)}
 @media (max-height:460px){.dvk{padding:4px 0 6px}.dvp .knob{width:clamp(44px,17vh,72px);height:clamp(44px,17vh,72px)}}
+
+/* --- R-EKG-Ansicht --- */
+#rk{display:none;flex:1;min-height:0;flex-direction:column;background:#fff;position:relative;color:#000}
+.cp.rkon .mm{display:none}.cp.rkon #rk{display:flex}
+#rkc{flex:1;min-height:0;width:100%;display:block}
+#rkm{display:none;font-size:12px;padding:3px 8px;background:#eceff1;border-bottom:1px solid #bbb;order:-1}
+#rkb{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#00009c;color:#fff;padding:5px 12px;font-weight:700;font-size:clamp(12px,1.9vw,17px)}
+#rkb #rkf{text-align:right;font-weight:400;font-size:.85em}
+#rkt{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#222;color:#fff;padding:5px 12px;border-radius:6px;font-size:13px}
+#rkd{display:none;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:#f4f4f4;color:#000;border:2px solid #00009c;border-radius:8px;padding:12px 16px;z-index:12;min-width:270px;max-width:92%;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rkd b{display:block;margin-bottom:8px}#rkd small{display:block;margin:8px 0;color:#444}
+.rkr{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}.rkr b{display:inline;margin:0 6px;min-width:34px;text-align:center}
+#rkd button{background:#dde1e6;border:1px solid #9aa;border-radius:6px;padding:6px 12px;font-size:14px;color:#000}
+#rkd button.on{background:#00009c;color:#fff;border-color:#00009c}#rkd #rk_ok{display:block;margin:10px 0 0 auto;background:#00009c;color:#fff;padding:7px 24px}
+@media (max-height:460px){#rkb{padding:2px 10px}#rkd{top:48%;padding:8px 12px}.rkr{margin:3px 0}}
 </style></head><body>
 <div id="app"></div>
 <script src="peerjs.min.js"></script>
@@ -371,7 +386,7 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
   $('#scl').addEventListener('click',()=>{const n=$('#nn1').value.trim();if(!scList().find(x=>x.id===scSel))return;if(n){S.name=n.slice(0,20);ch()}show(1);doSend()});
   $('#nsn').onclick=()=>{(window.seqT||[]).forEach(clearTimeout);window.seqT=[];const n=$('#nn0').value.trim(),b=$('#nb0').value.trim();S={...D,bed:b?b.slice(0,14):S.bed,name:n?n.slice(0,20):S.name,...Object.fromEntries(Object.keys(S).filter(k=>['wm','rn','pthr'].includes(k)).map(k=>[k,S[k]])),nm:S.nm};ch();show(1);doSend()};
   $('#nsw').onclick=()=>show(0)}
- rm.on('ev',m=>{if(m.sameTab)return;const e=m.data||{};const tx=e.k==='shock'?'⚡ Schock '+e.n+': '+e.j+' J'+(e.sy?' (Sync)':' (Async)')+(e.m==='a'?' [AED]':''):e.k==='an'?'Analyse: '+(e.s?'Schock empfohlen':'kein Schock empfohlen'):e.k==='pace'?(e.ma>0?'Pacer: '+e.ma+' mA, '+e.r+'/min, '+(e.m==='F'?'FIXED':'DEMAND')+(e.cap?' – Capture':' – keine Capture'):'Pacer aus'):'';if(!tx)return;
+ rm.on('ev',m=>{if(m.sameTab)return;const e=m.data||{};const tx=e.k==='shock'?'⚡ Schock '+e.n+': '+e.j+' J'+(e.sy?' (Sync)':' (Async)')+(e.m==='a'?' [AED]':''):e.k==='an'?'Analyse: '+(e.s?'Schock empfohlen':'kein Schock empfohlen'):e.k==='pace'?(e.ma>0?'Pacer: '+e.ma+' mA, '+e.r+'/min, '+(e.m==='F'?'FIXED':'DEMAND')+(e.cap?' – Capture':' – keine Capture'):'Pacer aus'):e.k==='rekg'?('R-EKG '+(e.a==='s'?'geschrieben':e.a==='v'?'gesendet':'gedruckt')):'';if(!tx)return;
   evl.unshift((e.at||'')+'  '+tx);evl=evl.slice(0,4);const b=$('#evb');b.hidden=false;b.textContent='';for(const l of evl){const dv=document.createElement('div');dv.textContent=l;b.appendChild(dv)}if(e.k==='shock')applyShock(e)});
  ui();send();
 }
@@ -572,7 +587,7 @@ function beep(t){if(!snd||!ac||!cn('ecg'))return;let b=0;for(const x of beats)if
 const LI={hr:['HF',10],sp:['SpO₂',1],rr:['AF',1],ab:['ABP sys',10],nb:['NBP sys',10],et:['etCO₂',1],t:['Temperatur',.1]},LD=()=>({hr:[50,120],sp:[90,100],rr:[8,30],ab:[90,160],nb:[90,160],et:[25,60],t:[36,38.5]}),lrow=k=>`<div class=lr><b>${LI[k][0]} – Alarmgrenzen</b><span>Untere</span><button data-l=${k} data-i=0 data-d=-1>−</button><em id=lv_${k}_0></em><button data-l=${k} data-i=0 data-d=1>+</button><span>Obere</span><button data-l=${k} data-i=1 data-d=-1>−</button><em id=lv_${k}_1></em><button data-l=${k} data-i=1 data-d=1>+</button></div>`;
 let LIM=LD();
 function mon(code,rm,mx,isCp){
- room=rm;window.ALP=isCp?1:0;S={...D};resetB();wInit();lastNm=null;nib=null;nbInt=20;nbNext=0;pnb=0;lastM=0;zer=0;zr=0;zOk=0;nbH=[];cur.clear();ack.clear();mps=0;sil=0;nbPrev=null;LIM=LD();wsel={r1:1,r2:1,r3:1,r4:0,r5:0,nbt:1,pt:1,tt:1};cp=0;cb=[];nc=0;rl=0;ec=-1;almT=0;almHi=false;ecT=0;rPrev=0;shockT=0;pcap=0;pact=0;pk=[];npk=0;document.body.className='m';
+ room=rm;window.ALP=isCp?1:0;S={...D};resetB();wInit();lastNm=null;nib=null;nbInt=20;nbNext=0;pnb=0;lastM=0;zer=0;zr=0;zOk=0;nbH=[];cur.clear();ack.clear();mps=0;sil=0;nbPrev=null;LIM=LD();wsel={r1:1,r2:1,r3:1,r4:0,r5:0,nbt:1,pt:1,tt:1};cp=0;cb=[];nc=0;rl=0;ec=-1;almT=0;almHi=false;ecT=0;rPrev=0;shockT=0;pcap=0;pact=0;pk=[];npk=0;document.body.className='m';window.RKS=null;
  const N=(lab,lim,big,sub='')=>`<i>${lab}</i><div class=nv><span class=lm id=lm_${lim}></span>${big}</div>${sub}`,GL=(a,col)=>a.map(([v,t])=>`<s style="color:${col};top:${t}%">${v}</s>`).join('');
  const T=(id,col,lab,tile,ex='')=>`<div class=row id=${id}><div class=tr><i style="color:${col}">${lab}</i>${ex}<canvas></canvas></div><div class=tile style="color:${col}">${tile}</div></div>`;
  $('#app').innerHTML=`<div class="mon${mx?' mx':''}${isCp?' cp':''}"><div class=hd><span><b id=hb></b> <small>Code ${code}</small></span><b id=hn></b><span><small id=lk>${rm?'○ wartet auf Steuerung':'Lokal (ohne Steuerung)'}</small> <b id=ck></b></span></div><div class=bd><div class=kc><button id=sl><b>🔕</b>Silence</button><button id=kp><b>⏸</b>Alarm Pause</button><button id=kw><b>▦</b>Anzeige</button><button class=mxo id=ks><b>▶</b>Start/Stop</button><button class=mxo id=ka><b>■</b>Alles Stop</button><button class=mxo id=kz><b>⌀</b>Nullen</button><button class=mxo id=km><b>⏻</b>Monitor Pause</button><button id=sn><b>🔇</b>Ton</button><button id=bk><b>✕</b>Ende</button></div><div class=mn><div class=mm><div id=rows>
@@ -590,7 +605,7 @@ function mon(code,rm,mx,isCp){
   ab.style.color='#c8383a';tt.style.color='#000';pt.style.color='#1f5fcf';const sw=mk('sw','Stoppuhr','n_sw');sw.style.cursor='pointer';
   gi('xc').append(tt,ab,pt,mk('tm','Zeit','n_tm'),sw);gi('r3').style.display='none';
   sw.onclick=()=>{if(swR){swE+=Date.now()-swT;swR=0}else if(swE>0){swE=0}else{swT=Date.now();swR=1}};
-  const sb=document.createElement('div');sb.className='softbar';sb.innerHTML='<button id=sb_qrs>QRS</button><button id=sb_views>Views</button><button disabled>Trend</button><button disabled>LT-EKG</button><button disabled>D-EKG</button><button id=sb_nibp>NIBP</button>';mm.parentNode.insertBefore(sb,mm.nextSibling);
+  const sb=document.createElement('div');sb.className='softbar';sb.innerHTML='<button id=sb_qrs>QRS</button><button id=sb_views>Views</button><button disabled>Trend</button><button disabled>LZ-EKG</button><button id=sb_rekg>R-EKG</button><button id=sb_nibp>NIBP</button>';mm.parentNode.insertBefore(sb,mm.nextSibling);
   const lb={r1:'#000',r2:'#1f5fcf',r4:'#c8383a',r5:'#2e1f9a'};for(const k in lb){const i=gi(k).querySelector('.tr i');if(i)i.style.color=lb[k]}}
  const TR=[Tr($('#r1'),ecg,isCp?'#000':'#2ecc40',90,(v,H)=>H*(.7-v*.42)),Tr($('#r2'),pleth,isCp?'#1f5fcf':'#35d7ff',90,(v,H)=>H*(.9-v*.78)),Tr($('#r3'),resp,'#ffd400',40,(v,H)=>H*(.8-v*.6)),Tr($('#r4'),abp,isCp?'#c8383a':'#ff3b3b',90,(v,H)=>H*(.95-v/(window.ASC||200)*.88),()=>agV()),Tr($('#r5'),co2,isCp?'#2e1f9a':'#fff',40,(v,H)=>H*(.92-v/70*.8),[0,20,40],mx,isCp?'#2e1f9a':'#8a8a8a')];
  let got=0,pr0=null,lt=null;
@@ -625,7 +640,7 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
   const X='-?-';if(!cn('ecg')){set('n_hr',X);set('n_rs',X);set('rl','Elektroden ab');al('n_hr',0);al('n_rs',0)}if(!cn('sp')){set('n_sp',X);set('n_pr',X);al('n_sp',0)}if(!cn('ib')){set('n_ab',X);set('n_am','');al('n_ab',0)}if(!cn('co')){set('n_et',X);set('n_aw',X);al('n_et',0)}if(!cn('te')){set('n_t',X);al('tt',0)}if(!cn('nb')){set('n_nb',X);set('n_nt','')}
   if(!S.ibp){zer=0;zr=0;clearTimeout(zT);zOk=0}
   const zm=!S.ibp?'':zer?(Date.now()-zOk<4000?'Nullabgleich erfolgreich':''):zr?'Nullabgleich läuft …':'Nullabgleich erforderlich';set('az',zm);set('zs',zm||'Arterie genullt');if(mx){const h=nbH.map(x=>x.at+' '+x.s+'/'+x.d+' ('+Math.round((x.s+2*x.d)/3)+')').join('<br>'),e=$('#nbh');if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML='NBP mmHg<br>'+h}}lrefresh()}
- function loop(ms){drift();const t=ms/1000;if(lt!==null){wStep(Math.min(.25,t-lt),t);rp=brAdv(t-lt)%1000;cp=Math.max(0,Math.min(60,cp+(S.cc?3:-12)*Math.min(.25,t-lt)));const d=Math.min(.25,t-lt);rl=S.rosc?(rl<S.sys?Math.min(S.sys,rl+6*d):Math.max(S.sys,rl-6*d)):Math.max(0,rl-12*d);if(ec>=0){if(S.rosc&&!rPrev)ecT=Math.min(80,ec+10);rPrev=S.rosc?1:0;const arr=arrest()&&!S.rosc,tg=S.rosc?ecT:arr?(S.cc?(S.et<25?S.et:27):Math.min(S.et,8)):S.et;ec+=Math.max(-(arr?.6:6)*d,Math.min((S.rosc?8:arr?1.5:6)*d,tg-ec))}}lt=t;if(ec<0)ec=(arrest()&&!S.rosc)?(S.cc?(S.et<25?S.et:27):Math.min(S.et,8)):S.et;if(S.cc||cp>.5){if(!nc||nc<t-2)nc=t;if(S.cc)while(nc<t+.3){cb.push(nc);nc+=60/110}cb=cb.filter(b=>b>t-1.5)}else{cb=[];nc=0}gen(t);{const act=[...cur].filter(id=>!ack.has(id));if(act.length&&!(sil>Date.now())&&!mps){const hi=act.some(id=>id==='n_hr'||id==='n_sp'||id==='n_ab'),now=Date.now();if(now-almT>=(hi?2500:5000)||(hi&&!almHi)){almT=now;almHi=hi;almTone(hi)}}else{almT=0;almHi=false}}for(const c of TR)if(c.row.style.display!=='none')c.draw(t);if(!mps)beep(t);raf=requestAnimationFrame(loop)}
+ function loop(ms){drift();const t=ms/1000;if(lt!==null){wStep(Math.min(.25,t-lt),t);rp=brAdv(t-lt)%1000;cp=Math.max(0,Math.min(60,cp+(S.cc?3:-12)*Math.min(.25,t-lt)));const d=Math.min(.25,t-lt);rl=S.rosc?(rl<S.sys?Math.min(S.sys,rl+6*d):Math.max(S.sys,rl-6*d)):Math.max(0,rl-12*d);if(ec>=0){if(S.rosc&&!rPrev)ecT=Math.min(80,ec+10);rPrev=S.rosc?1:0;const arr=arrest()&&!S.rosc,tg=S.rosc?ecT:arr?(S.cc?(S.et<25?S.et:27):Math.min(S.et,8)):S.et;ec+=Math.max(-(arr?.6:6)*d,Math.min((S.rosc?8:arr?1.5:6)*d,tg-ec))}}lt=t;if(ec<0)ec=(arrest()&&!S.rosc)?(S.cc?(S.et<25?S.et:27):Math.min(S.et,8)):S.et;if(S.cc||cp>.5){if(!nc||nc<t-2)nc=t;if(S.cc)while(nc<t+.3){cb.push(nc);nc+=60/110}cb=cb.filter(b=>b>t-1.5)}else{cb=[];nc=0}gen(t);{const act=[...cur].filter(id=>!ack.has(id));if(act.length&&!(sil>Date.now())&&!mps){const hi=act.some(id=>id==='n_hr'||id==='n_sp'||id==='n_ab'),now=Date.now();if(now-almT>=(hi?2500:5000)||(hi&&!almHi)){almT=now;almHi=hi;almTone(hi)}}else{almT=0;almHi=false}}for(const c of TR)if(c.row.style.display!=='none')c.draw(t);if(!mps)beep(t);if(window.RKS)window.RKS(t);raf=requestAnimationFrame(loop)}
  let raf=requestAnimationFrame(loop);const iv=setInterval(rend,250);rend();
  let wl=null,wlv=null,wlt=0;const wake=async()=>{try{if(navigator.wakeLock&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}
   if(!wl&&!wlv){try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),v=document.createElement('video');v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.02;pointer-events:none';v.srcObject=c.captureStream(4);document.body.appendChild(v);let k=0;wlt=setInterval(()=>{k++;x.fillStyle=k%2?'#000':'#010101';x.fillRect(0,0,16,16)},250);await v.play();wlv=v}catch(e){clearInterval(wlt);if(wlv){wlv.remove();wlv=null}}}};
@@ -703,6 +718,63 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
   const fire=()=>{if(d.st!=='rdy')return;const sy=d.sync,go=()=>{d.sh++;d.st='idle';shockT=now();startCyc();tone(160,.25,.12,'square');evt({k:'shock',n:d.sh,j:ENG[d.ei],sy:sy?1:0,m:d.mode});
     if(d.mode==='a')say('Schock abgegeben – CPR durchführen',0);else say('Schock abgegeben ('+ENG[d.ei]+' J)',3500);dUi()};
    if(sy){if(isVF(S.rh)||S.rh==='asys'){say('Kein QRS für Sync erkannt',3000);dUi();return}setTimeout(()=>{if(d.st==='rdy')go()},150+Math.random()*500)}else go()};
+  /* ===== R-EKG (12-Kanal-Ruhe-EKG nach Gebrauchsanweisung, Kap. 6.4.3) ===== */
+  {const LD=['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'],FS=125,N=FS*5,GN=[.25,.5,1,2],GT_=['x0,25','x0,5','x1','x2'];
+   const GP=[.7,1,.35,-.85,.15,.7,.25,.55,.7,.8,.8,.75],GQ=[.75,1,.3,-.85,.3,.65,-.55,-.35,.2,.75,1,.9],GS=[.7,1,.3,-.85,.25,.7,.1,.4,.7,.9,.9,.8];
+   const GINF=[-.45,1,1.35,-.4,-1,1.25,.05,0,0,.2,.5,.6],GWE=[.3,1,.4,-.3,.2,.5,.6,1.3,1.5,1.3,.8,.5];
+   const QOV={rsb:[.6,1,.3,-.8,.2,.6,.9,.6,.3,.5,.7,.6],lsb:[1,1,.2,-.9,.9,.5,-.9,-.8,-.3,.4,1,1]};
+   const CH=new Set(['vf','vff','vt','vt2','pvt','tdp','hyk3','asys']),DIS=new Set(['avb2a','avb2b','avb3']);
+   const mon=$('.mon'),mn=$('.mn'),sbar=$('.softbar'),SB=[...sbar.children],SV=SB.map(b=>({t:b.textContent,d:b.disabled,f:b.onclick}));
+   const rk={m:0,g:2,f:0,t0:null,lt:0,idx:0,n:0,rdy:0,sx:'m',age:35,dlg:'',ring:null,frz:null,fr:0,toastT:0};
+   const el=document.createElement('div');el.id='rk';
+   el.innerHTML='<div id=rkm></div><canvas id=rkc></canvas><div id=rkt hidden></div><div id=rkd></div><div id=rkb><span></span><span id=rkh></span><span id=rkf></span></div>';
+   mn.insertBefore(el,sbar);
+   const cv=$('#rkc'),cx=cv.getContext('2d');
+   const setSB=a=>{SB.forEach((b,i)=>{const x=a[i]||['',null];b.textContent=x[0];b.disabled=!x[1];b.onclick=x[1]||null})};
+   const rest=()=>SB.forEach((b,i)=>{b.textContent=SV[i].t;b.disabled=SV[i].d;b.onclick=SV[i].f});
+   const toast=m=>{const e=$('#rkt');e.textContent=m;e.hidden=false;clearTimeout(rk.toastT);rk.toastT=setTimeout(()=>{e.hidden=true},2200)};
+   const out=a=>evt({k:'rekg',a});
+   const stt=(r,i)=>r==='omi'||r==='stemi'?GINF[i]:(r==='wellA'||r==='wellB')?GWE[i]:GS[i];
+   const sample=ts=>{const r=S.rh,v=ecg(ts),o=new Float32Array(12);
+    if(CH.has(r)||S.cc||shockT){for(let i=0;i<12;i++)o[i]=v*GQ[i];return o}
+    let q=0,pm=0;if(beats.length){let b=beats[0];for(const x of beats)if(Math.abs(ts-x)<Math.abs(ts-b))b=x;const d=ts-b;q=sg((d+.07)/.012)*(1-sg((d-.095)/.012));
+     if(DIS.has(r)){for(const p of pw){const m=sg((ts-p+.05)/.01)*(1-sg((ts-p-.07)/.01));if(m>pm)pm=m}}else{let bn=null;for(const x of beats)if(x>ts&&(bn===null||x<bn))bn=x;if(bn!==null){const dn=ts-bn;pm=sg((dn+.27)/.012)*(1-sg((dn+.075)/.012))}}}
+    const st=Math.max(0,1-q-pm),qa=QOV[r]||GQ;for(let i=0;i<12;i++)o[i]=v*(q*qa[i]+pm*GP[i]+st*stt(r,i));return o};
+   const clr=()=>{rk.ring=LD.map(()=>new Float32Array(N));rk.idx=0;rk.n=0;rk.t0=null;rk.rdy=0};
+   const hz=()=>rk.f?'0,05 Hz - 40 Hz':'0,05 Hz - 150 Hz';
+   const ui=()=>{const m=rk.m;mon.classList.toggle('rkon',!!m);if(!m){rest();return}
+    $('#rkh').textContent=m===1?(!cn('ecg')?'Kein EKG-Signal':rk.rdy?'Bereit für R-EKG':'Vorschau…'):'R-EKG vermessen';$('#rkf').textContent=hz();$('#rkm').style.display=m===2?'block':'none';
+    if(rk.dlg){setSB([,,,,,['OK',dOk]]);return}
+    if(m===1)setSB([['Ampl+',()=>amp(1)],['Ampl-',()=>amp(-1)],rk.rdy?['Start',start]:null,,['Filter',()=>{rk.f=1-rk.f;ui()}],['Abbr.',leave]]);
+    else setSB([['Einst.',()=>dlg('set')],,['Forts.',preview],['Senden',()=>{out('v');toast('R-EKG gesendet')}],['Drucken',()=>{out('d');toast('R-EKG wird gedruckt …')}],['Abbr.',leave]])};
+   const amp=s=>{rk.g=Math.max(0,Math.min(3,rk.g+s));clr();toast('Verstärkung '+GT_[rk.g]);ui()};
+   const preview=()=>{rk.m=1;rk.frz=null;rk.dlg='';$('#rkd').style.display='none';clr();ui()};
+   const leave=()=>{rk.m=0;rk.dlg='';$('#rkd').style.display='none';rk.frz=null;ui()};
+   const start=()=>{if(rk.m!==1||!rk.rdy)return;rk.frz=rk.ring.map(a=>{const o=new Float32Array(N);for(let j=0;j<N;j++)o[j]=a[(rk.idx+j)%N];return o});rk.m=2;out('s');dlg('pat')};
+   const meas=()=>{const r=S.rh,hr=Math.round(S.hr);if(CH.has(r)||isVF(r)){return 'Keine Vermessung möglich (kein auswertbarer Grundrhythmus).'}
+    const q=RQ[r]||RQ.sinus,pq=q[1]>0?Math.round(q[2]*1000):0,W=r==='lsb'||r==='rsb'?150:r==='tca'||r==='sch'?160:r==='wpw'?120:Math.round(88*Math.min(q[0],1.7)),
+     qtc=r==='lqt'?520:r==='hypok'?480:r==='digi'?390:430,qt=Math.round(qtc*Math.sqrt(60/Math.max(hr,20)));
+    return 'HF '+hr+'/min · PQ '+(pq?pq+' ms':'–')+' · QRS '+W+' ms · QT '+qt+' ms · QTc '+qtc+' ms · '+(rk.sx==='m'?'männlich':'weiblich')+', '+rk.age+' J. (Simulationswerte)'};
+   const dOk=()=>{const k=rk.dlg;rk.dlg='';$('#rkd').style.display='none';if(k==='pat')$('#rkm').textContent=meas();ui();if(k==='set')$('#rkm').textContent=meas()};
+   const dlg=k=>{rk.dlg=k;const d=$('#rkd');
+    const pd='<div class=rkr>Geschlecht <button data-s=m>männlich</button><button data-s=w>weiblich</button></div><div class=rkr>Alter <button data-a=-1>−</button><b id=rk_a></b><button data-a=1>+</button></div>';
+    d.innerHTML=k==='pat'?'<b>R-EKG: Patientendaten</b>'+pd+'<small>Ohne Eingabe wird ein 35-jähriger männlicher Patient angenommen.</small><button id=rk_ok>OK</button>'
+     :'<b>R-EKG: Einstellungen</b><div class=rkr>Filter <button data-f=0>150 Hz</button><button data-f=1>40 Hz</button></div><div class=rkr>Verstärkung '+GT_.map((x,i)=>'<button data-g='+i+'>'+x+'</button>').join('')+'</div>'+pd+'<button id=rk_ok>OK</button>';
+    d.style.display='block';const up=()=>{const a=$('#rk_a');if(a)a.textContent=rk.age;for(const b of d.querySelectorAll('button')){const s=b.dataset;b.classList.toggle('on',(s.s&&s.s===rk.sx)||(s.f!==undefined&&+s.f===rk.f)||(s.g!==undefined&&+s.g===rk.g))}ui()};
+    d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(b.id==='rk_ok'){dOk();return}if(s.s)rk.sx=s.s;if(s.a)rk.age=Math.max(1,Math.min(110,rk.age+ +s.a));if(s.f!==undefined)rk.f=+s.f;if(s.g!==undefined)rk.g=+s.g;up()};up()};
+   const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=window.devicePixelRatio||1;if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
+    cx.setTransform(k,0,0,k,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,w,h);const cw=w/2,rh=h/6,data=rk.m===2?rk.frz:rk.ring;if(!data)return;
+    for(let i=0;i<12;i++){const x=(i<6?0:cw),y=(i%6)*rh;cx.strokeStyle='#bdbdbd';cx.lineWidth=1;cx.strokeRect(x+.5,y+.5,cw-1,rh-1);cx.fillStyle='#000';cx.font='bold 11px sans-serif';cx.fillText(LD[i],x+6,y+14);
+     const x0=x+42,wd=cw-52,bs=y+rh*.58,sc=rh*.33*GN[rk.g];cx.strokeStyle='#000';cx.lineWidth=1.3;cx.lineJoin='round';
+     if(i===0){cx.beginPath();cx.moveTo(x+8,bs);cx.lineTo(x+12,bs);cx.lineTo(x+12,bs-sc);cx.lineTo(x+24,bs-sc);cx.lineTo(x+24,bs);cx.lineTo(x+30,bs);cx.stroke();cx.font='9px sans-serif';cx.fillText('1mV',x+6,bs+12)}
+     cx.beginPath();let pen=0;const a=data[i];for(let j=0;j<N;j++){if(rk.m===1){const age=(rk.idx-1-j+N)%N;if(rk.n<N&&j>=rk.idx){pen=0;continue}if(age>=0&&(j-rk.idx+N)%N<14){pen=0;continue}}
+      let v=a[j];if(rk.f&&j>0&&j<N-1)v=(a[j-1]+a[j]+a[j+1])/3;const px=x0+j/(N-1)*wd,py=Math.max(y+2,Math.min(y+rh-2,bs-v*sc));if(!pen){cx.moveTo(px,py);pen=1}else cx.lineTo(px,py)}cx.stroke()}};
+   window.RKS=t=>{if(!rk.m)return;if(rk.m===1&&!rk.dlg){if(!cn('ecg')){if(rk.t0!==null||rk.rdy){clr();ui()}}else{if(rk.t0===null){rk.t0=t;rk.lt=t}
+      if(t-rk.lt>.5)rk.lt=t-.05;while(rk.lt<=t){const o=sample(rk.lt);for(let i=0;i<12;i++)rk.ring[i][rk.idx]=o[i];rk.idx=(rk.idx+1)%N;if(rk.n<N)rk.n++;rk.lt+=1/FS}
+      if(!rk.rdy&&t-rk.t0>=5.2){rk.rdy=1;ui()}}}
+    if(++rk.fr%(rk.m===1?2:12)===0)draw()};
+   const bt=SB[4];bt.disabled=false;bt.onclick=()=>{if(d.open||pc.open)return;preview()};
+   SV[4].f=bt.onclick;SV[4].d=false}
   $('#dv_aed').onclick=()=>openD('a');$('#dv_man').onclick=()=>openD('m');$('#dv_an').onclick=analyse;$('#dv_pc').onclick=openP;$('#dv_mon').onclick=()=>{if(pc.open)closeP();closeD()};
   $('#dv_ld').onclick=()=>{if(!d.open)openD('m');if(d.mode==='a'){say('Im AED-Modus lädt das Gerät automatisch',2500);dUi();return}charge()};
   $('#df_as').onclick=()=>{d.sync=0;dUi()};$('#df_sy').onclick=()=>{d.sync=1;dUi()};
