@@ -170,6 +170,10 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 :where(body.m *){touch-action:manipulation}
 #rkd,#rkd *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #rkd #rk_a{width:64px;font-size:16px;text-align:center;padding:5px;border:1px solid #9aa;border-radius:6px;background:#fff;color:#000;-webkit-user-select:text;user-select:text}
+
+/* Menüs im Defi-Monitor: heller Text auf dunklem Grund */
+.cp .mnu{color:#fff}.cp .mnu b{color:#fff}
+.cp .mn{position:relative}.cp .mnu{left:0;right:0;bottom:28px;max-height:calc(100% - 28px);overflow:auto;border-radius:0}
 </style></head><body>
 <div id="app"></div>
 <script src="peerjs.min.js"></script>
@@ -728,7 +732,7 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
    const GINF=[-.45,1,1.35,-.4,-1,1.25,.05,0,0,.2,.5,.6],GWE=[.3,1,.4,-.3,.2,.5,.6,1.3,1.5,1.3,.8,.5];
    const QOV={rsb:[.6,1,.3,-.8,.2,.6,.9,.6,.3,.5,.7,.6],lsb:[1,1,.2,-.9,.9,.5,-.9,-.8,-.3,.4,1,1]};
    const CH=new Set(['vf','vff','vt','vt2','pvt','tdp','hyk3','asys']),DIS=new Set(['avb2a','avb2b','avb3']);
-   const mon=$('.mon'),mn=$('.mn'),sbar=$('.softbar'),SB=[...sbar.children],SV=SB.map(b=>({t:b.textContent,d:b.disabled,f:b.onclick}));
+   const mon=$('.mon'),mn=$('.mn'),sbar=$('.softbar'),mnuIds=['mnu','mnu2','mnl','mnw'].forEach(i=>{const e=$('#'+i);if(e)mn.appendChild(e)}),SB=[...sbar.children],SV=SB.map(b=>({t:b.textContent,d:b.disabled,f:b.onclick}));
    const rk={m:0,g:2,f:0,t0:null,lt:0,idx:0,n:0,rdy:0,sx:'m',age:35,dlg:'',ring:null,frz:null,fr:0,toastT:0};
    const el=document.createElement('div');el.id='rk';
    el.innerHTML='<div id=rkm></div><canvas id=rkc></canvas><div id=rkt hidden></div><div id=rkd></div><div id=rkb><span></span><span id=rkh></span><span id=rkf></span></div>';
