@@ -94,6 +94,29 @@ html,body{overflow-x:hidden}.wrap{width:100%}
 .knob.pcact{background:radial-gradient(circle at 35% 30%,#ffd5cf,#e57368 60%,#c0392b)}
 @media (max-height:520px){.cp.pco #pc{height:auto;flex:1 1 0;min-height:140px}.pcv{font-size:clamp(24px,min(7vw,11vh),56px)}.pcl{font-size:12px}.pcb{font-size:11px}}
 #bgo{position:fixed;inset:0;z-index:9999;background:#10181b;display:none;flex-direction:column}#bgo.on{display:flex}#bgo .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));color:#fff;font-weight:600}#bgo iframe{flex:1;border:0;width:100%;background:#fff}
+/* ===== SKIN (eigene Optik, neutrale Bezeichnungen) ===== */
+body.m{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+/* --- Defi-Monitor: orange Gehäuse --- */
+body.m:has(.mon.cp){background:linear-gradient(180deg,#ff7a1f,#e0560b 60%,#c94a08);padding:14px 14px 30px}
+body.m:has(.mon.cp)::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:34%;height:9px;background:#1a1d20;border-radius:0 0 10px 10px;z-index:50}
+body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
+.mon.cp{border-radius:18px;border:9px solid #181b1e;box-shadow:0 0 0 3px #a63a05,inset 0 0 0 2px #000;overflow:hidden}
+.cp .softbar{background:#2a3036}.softbar button{border-right-color:#4a525a}.cp .softbar button{color:#f2f4f6}
+.dvp{background:#2a3036;border-left:1px solid #000}
+.dvp button{background:#4a535c;border-radius:8px}.dvp button.rd{background:#d81a1f}
+.dvp .shk{border-color:#ffb300}
+.knob{background:radial-gradient(circle at 35% 30%,#8b949c,#383f46 62%,#1b1f23);box-shadow:0 0 0 3px #ff7a1f}
+.cp .kc{background:#1d2227}
+/* --- Bett-/Transportmonitor: Petrol-Gehäuse --- */
+body.m:has(.mon:not(.cp)){background:linear-gradient(180deg,#27444d,#17303a);padding:10px 10px 26px}
+body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
+body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät"}
+.mon:not(.cp){border-radius:14px;border:5px solid #0c1a20;box-shadow:0 0 0 2px #3f6370;overflow:hidden}
+.mon:not(.cp) .hd{background:linear-gradient(180deg,#14404c,#0d2d37);border-bottom:2px solid #1f6a7c}
+.mon:not(.cp) .hd small{color:#9fc8d3}
+.mon:not(.cp) .kc{background:#102a33}
+.mon:not(.cp) .kc button{border-right-color:#1f6a7c;border-top:2px solid #1f6a7c;color:#d5eaf0}
+.mon:not(.cp) .row,.mon:not(.cp) .tile,.mon:not(.cp) #xc{border-color:#18424e}
 </style></head><body>
 <div id="app"></div>
 <script src="peerjs.min.js"></script>
