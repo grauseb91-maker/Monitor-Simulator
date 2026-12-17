@@ -80,7 +80,7 @@ html,body{overflow-x:hidden}.wrap{width:100%}
 .dfmsg{font-weight:700;text-align:center;font-size:clamp(13px,2.3vw,26px);padding:4px 0;border-top:1px solid #e57373}
 .dfk{display:flex}.dfk button{flex:1;background:none;border:0;color:#fff;font-weight:700;font-size:clamp(10px,1.7vw,16px);padding:2px}
 #evb div{font-size:13px}
-#dv_mon,#dv_pc,#dv_ton,#dv_pw{flex:none!important}.dvp .shk{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dvp .shk *{pointer-events:none}.dfk span{flex:1}
+#dv_mon,#dv_pc,#dv_ton{flex:none!important}.dvp .shk{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dvp .shk *{pointer-events:none}.dfk span{flex:1}
 .dfm{overflow:hidden}
 @media (max-height:520px){.cp.dfo #r5{display:none!important}.cp.dfo #df{height:auto;flex:1 1 0;min-height:140px}.dfe{font-size:clamp(26px,min(7vw,11vh),60px)}.dfi span{font-size:9px}.dfs{font-size:9px}.dfmsg{font-size:clamp(12px,2vw,16px);padding:2px 0}.dfl{font-size:10px}.dfl b{font-size:13px}.dfk button{font-size:10px}.dfr{font-size:13px}.dfa button{padding:1px;font-size:10px}.dfcir{height:55%}}
 
@@ -130,6 +130,19 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 
 .cp .apw{top:9px;right:104px;padding:4px 10px;font-size:13px;border-radius:8px}
 @media (max-height:460px){.dvp{gap:3px;padding:4px}.dvp button{padding:3px 2px;font-size:11px}.dvp .shk,.knob{width:clamp(34px,11vh,58px);height:clamp(34px,11vh,58px)}.dvp .shk{padding:4px}.cp .hd{padding:4px 6px 6px;min-height:38px}.cp #bell,.cp #endb{padding:4px 12px}}
+
+/* --- Defi-Monitor: Seitenpanel in Gruppen, Softkeys und Ein/Aus im orangen Bereich --- */
+.dvp{justify-content:space-between}
+.dvg{display:flex;flex-direction:column;gap:6px}
+.dvk{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#hk{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,16vw,190px);padding:8px 9px 0;flex:none}
+.hkl{display:flex}
+.hkl .sk{flex:1;height:30px;margin:0 7px;background:linear-gradient(180deg,#2c3238,#14171a);border:2px solid #0b0d0f;border-radius:9px;box-shadow:0 2px 0 #a63a05;touch-action:manipulation}
+.hkl .sk:active{transform:translateY(2px);box-shadow:none}
+.hkr{display:flex;align-items:center;justify-content:center}
+#pwr{width:58px;height:32px;border-radius:10px;border:2px solid #0b3d1b;background:linear-gradient(180deg,#2fc45f,#16883a);color:#fff;font-size:20px;line-height:1;box-shadow:0 2px 0 #a63a05;touch-action:manipulation}
+#pwr:active{transform:translateY(2px);box-shadow:none}
+@media (max-height:460px){#hk{padding-top:5px}.hkl .sk{height:22px}#pwr{height:24px;width:46px;font-size:16px}.dvg{gap:3px}}
 </style></head><body>
 <div id="app"></div>
 <script src="peerjs.min.js"></script>
@@ -634,15 +647,17 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
   const d={open:0,mode:'m',ei:12,st:'idle',c0:0,cd:0,t0:0,sh:0,sync:0,met:0,lm:0,lc:0,lr:0,msg:'',msgT:0,aT:0,cS:0,cn:0,rot:0};
   const pc={open:0,mode:'D',ma:0,rate:70,sel:'i',te:0};
   const bell=document.createElement('button');bell.id='bell';bell.textContent='🔔';let bt=0,bl=0;bell.onpointerdown=()=>{bl=0;clearTimeout(bt);bt=setTimeout(()=>{bl=1;sil=sil>Date.now()?0:Date.now()+180000;if(navigator.vibrate)navigator.vibrate(30);bell.textContent=sil?'🔕':'🔔';setTimeout(()=>{bell.textContent='🔔'},900)},600)};const bq=()=>clearTimeout(bt);bell.onpointerup=()=>{bq();if(!bl)$('#sl').click()};bell.onpointerleave=bq;bell.onpointercancel=bq;bell.oncontextmenu=e=>e.preventDefault();bell.onclick=e=>{if(e.detail===0)$('#sl').click()};$('.hd').firstElementChild.prepend(bell);
-  const eb=document.createElement('button');eb.id='endb';eb.textContent='✕ Ende';eb.onclick=()=>$('#bk').click();$('.hd').lastElementChild.append(eb);
   const df=document.createElement('div');df.id='df';
   df.innerHTML='<div class=dfm><div class=dfl><b>Defibrillator</b><b id=df_mode></b><div id=df_met></div><div class=dfa><button id=df_as>ASYNC</button><button id=df_sy>SYNC</button></div></div><div class=dfc><div class=dfe><span id=df_en></span><small>J</small></div><div class=dfi><span>NIEDRIG</span><span id=df_ok>OK</span><span>HOCH</span></div><div class=dfs>Impedanz</div></div><div class=dfbar><div id=df_bar></div></div><div class=dfcir id=df_cir></div><div class=dfr><div id=df_t1></div><div id=df_sh></div><div id=df_t2></div></div></div><div class=dfmsg id=df_msg></div><div class=dfk>'+[1,2,3,4,5,6,7].map(i=>'<button id=dk'+i+'></button>').join('')+'</div>';
   const pn=document.createElement('div');pn.id='pc';
-  pn.innerHTML='<div class=pcm><div class=pcl><b>Schrittmacher</b><b id=pc_mode></b></div><div class=pcb><div>Intensität</div><div class=pcv><span id=pc_i></span><small>mA</small></div></div><div class=pcb><div>Frequenz</div><div class=pcv><span id=pc_f></span><small>/min</small></div></div></div><div class=dfmsg id=pc_msg></div><div class=dfk><span></span><span></span><button id=pk3>Intens.</button><button id=pk4>Modus</button><button id=pk5>Freq</button><span></span><span></span></div>';
+  pn.innerHTML='<div class=pcm><div class=pcl><b>Pacer</b><b id=pc_mode></b></div><div class=pcb><div>Intensität</div><div class=pcv><span id=pc_i></span><small>mA</small></div></div><div class=pcb><div>Frequenz</div><div class=pcv><span id=pc_f></span><small>/min</small></div></div></div><div class=dfmsg id=pc_msg></div><div class=dfk><span></span><span></span><button id=pk3>Intens.</button><button id=pk4>Modus</button><button id=pk5>Freq</button><span></span><span></span></div>';
   mnn.insertBefore(df,$('.softbar'));mnn.insertBefore(pn,$('.softbar'));
   const dvp=document.createElement('div');dvp.className='dvp';
-  dvp.innerHTML='<div class=dvr><button id=dv_aed class=rd>AED</button><button id=dv_man>Manuell</button></div><div class=dvr><button id=dv_an class=rd>Analyse</button><button id=dv_ld>Laden</button></div><button id=dv_sh class=shk><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z" fill="#fff"/><path d="M13 6l-4 6h3l-1 5 4-6h-3z" fill="#b71c1c"/></svg></button><div id=dv_kn class=knob><i></i></div><button id=dv_mon>Monitor</button><button id=dv_pc>Schritt…</button><button id=dv_ton>🔇 Ton</button><button id=dv_pw>⏻ An/Aus</button>';
-  bd.appendChild(dvp);$('#dv_ton').onclick=()=>{$('#sn').click();$('#dv_ton').textContent=(snd?'🔊':'🔇')+' Ton'};$('#dv_pw').onclick=()=>$('#km').click();
+  dvp.innerHTML='<div class=dvg><div class=dvr><button id=dv_aed class=rd>AED</button><button id=dv_man>Manuell</button></div><div class=dvr><button id=dv_an class=rd>Analyse</button><button id=dv_ld>Laden</button></div><button id=dv_sh class=shk><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z" fill="#fff"/><path d="M13 6l-4 6h3l-1 5 4-6h-3z" fill="#b71c1c"/></svg></button></div><div class=dvk><div id=dv_kn class=knob><i></i></div></div><div class=dvg><button id=dv_mon>Monitor</button><button id=dv_pc>Pacer</button><button id=dv_ton>🔇 Ton</button></div>';
+  bd.appendChild(dvp);$('#dv_ton').onclick=()=>{$('#sn').click();$('#dv_ton').textContent=(snd?'🔊':'🔇')+' Ton'};new MutationObserver(()=>{$('#dv_ton').textContent=$('#sn b').textContent+' Ton'}).observe($('#sn'),{childList:true,subtree:true,characterData:true});
+  const hk=document.createElement('div');hk.id='hk';const hl=document.createElement('div');hl.className='hkl';
+  [...$('.softbar').children].forEach(b=>{const k=document.createElement('button');k.className='sk';k.setAttribute('aria-label',b.textContent);k.onclick=()=>b.click();hl.appendChild(k)});
+  const hr=document.createElement('div');hr.className='hkr';const pw=document.createElement('button');pw.id='pwr';pw.title='Ein/Aus';pw.setAttribute('aria-label','Ein/Aus');pw.textContent='⏻';pw.onclick=()=>$('#bk').click();hr.appendChild(pw);hk.append(hl,hr);bd.after(hk);
   const au=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();return ac};
   const tone=(f,dur,vol,type)=>{try{const a=au(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(vol||.05,s+.01);g.gain.setValueAtTime(vol||.05,s+Math.max(.02,dur-.02));g.gain.linearRampToValueAtTime(.0001,s+dur);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+dur+.02)}catch(e){}};
   const now=()=>Date.now(),pad=n=>String(n).padStart(2,'0'),mmss=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60);
