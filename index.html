@@ -141,6 +141,8 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 .hkl .sk:active{transform:translateY(2px);box-shadow:none}
 .hkr{display:flex;align-items:center;justify-content:center}
 #pwr{width:58px;height:32px;border-radius:10px;border:2px solid #0b3d1b;background:linear-gradient(180deg,#2fc45f,#16883a);color:#fff;font-size:20px;line-height:1;box-shadow:0 2px 0 #a63a05;touch-action:manipulation}
+#pwr.hold{animation:pwh 1s linear forwards}@keyframes pwh{from{filter:brightness(1)}to{filter:brightness(1.7) saturate(1.4)}}
+#pwr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #pwr:active{transform:translateY(2px);box-shadow:none}
 @media (max-height:460px){#hk{padding-top:5px}.hkl .sk{height:22px}#pwr{height:24px;width:46px;font-size:16px}.dvg{gap:3px}}
 </style></head><body>
@@ -657,7 +659,7 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
   bd.appendChild(dvp);$('#dv_ton').onclick=()=>{$('#sn').click();$('#dv_ton').textContent=(snd?'🔊':'🔇')+' Ton'};new MutationObserver(()=>{$('#dv_ton').textContent=$('#sn b').textContent+' Ton'}).observe($('#sn'),{childList:true,subtree:true,characterData:true});
   const hk=document.createElement('div');hk.id='hk';const hl=document.createElement('div');hl.className='hkl';
   [...$('.softbar').children].forEach(b=>{const k=document.createElement('button');k.className='sk';k.setAttribute('aria-label',b.textContent);k.onclick=()=>b.click();hl.appendChild(k)});
-  const hr=document.createElement('div');hr.className='hkr';const pw=document.createElement('button');pw.id='pwr';pw.title='Ein/Aus';pw.setAttribute('aria-label','Ein/Aus');pw.textContent='⏻';pw.onclick=()=>$('#bk').click();hr.appendChild(pw);hk.append(hl,hr);bd.after(hk);
+  const hr=document.createElement('div');hr.className='hkr';const pw=document.createElement('button');pw.id='pwr';pw.title='Ein/Aus';pw.setAttribute('aria-label','Ein/Aus');pw.textContent='⏻';let pt=0,pl=0;pw.onpointerdown=()=>{pl=0;pw.classList.add('hold');clearTimeout(pt);pt=setTimeout(()=>{pl=1;pw.classList.remove('hold');if(navigator.vibrate)navigator.vibrate(40);$('#bk').click()},1000)};const pq=()=>{clearTimeout(pt);pw.classList.remove('hold')};pw.onpointerup=()=>{pq();if(!pl)$('#km').click()};pw.onpointerleave=pq;pw.onpointercancel=pq;pw.oncontextmenu=e=>e.preventDefault();pw.onclick=e=>{if(e.detail===0)$('#km').click()};pw.title='Kurz drücken: Monitor-Pause · Lang drücken: Ausschalten';hr.appendChild(pw);hk.append(hl,hr);bd.after(hk);
   const au=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();return ac};
   const tone=(f,dur,vol,type)=>{try{const a=au(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(vol||.05,s+.01);g.gain.setValueAtTime(vol||.05,s+Math.max(.02,dur-.02));g.gain.linearRampToValueAtTime(.0001,s+dur);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+dur+.02)}catch(e){}};
   const now=()=>Date.now(),pad=n=>String(n).padStart(2,'0'),mmss=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60);
