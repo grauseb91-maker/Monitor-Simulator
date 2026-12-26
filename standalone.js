@@ -15,7 +15,7 @@ const PFX='msimv1-';
 function mkRoom(name,role){
  return new Promise((ok,no)=>{
   if(!window.Peer)return no(new Error('peerjs'));
-  const code=String(name).replace(/^mon/,''),hid=PFX+code,host=role==='mon';
+  const code=String(name).replace(/^mon/,''),hid=PFX+code;let host=role==='mon',fb=0;
   const L={},PC=new Set(),conns=new Map();
   let myP={},hc=null,peer=null,closed=false,prev=new Map(),done=false,rt=0,hbT=0;
   const fin=(f,v)=>{if(done)return;done=true;clearTimeout(to);f(v)};
@@ -58,17 +58,19 @@ function mkRoom(name,role){
     else if(m.t==='peers')notify(m.l||[])});
    const lost=()=>{if(hc!==c)return;hc=null;notify([]);if(!closed){clearTimeout(rt);rt=setTimeout(clientConn,3000)}};
    c.on('close',lost);c.on('error',lost)};
-  try{
+  const boot=()=>{try{
    peer=host?new Peer(hid,POPT):new Peer(undefined,POPT);
    peer.on('open',()=>{if(host){fin(ok,room)}else clientConn()});
    peer.on('connection',c=>{if(host){c.on('open',()=>{});hostConn(c)}else c.close()});
    peer.on('disconnected',()=>{if(closed)return;setTimeout(()=>{try{if(!closed&&peer&&!peer.destroyed)peer.reconnect()}catch(e){}},2000)});
    peer.on('error',e=>{
+    /* Code schon vergeben: weiterer Monitor am selben Raum, dann als Client am ersten Monitor anmelden */
+    if(host&&!done&&!fb&&e&&e.type==='unavailable-id'){fb=1;host=false;clearInterval(hbT);try{peer.destroy()}catch(x){}boot();return}
     if(!done){fin(no,e);try{peer.destroy()}catch(x){}return}
     /* nach dem Start: Client findet Monitor nicht -> später erneut versuchen */
     if(!host&&e&&e.type==='peer-unavailable'&&!closed){clearTimeout(rt);rt=setTimeout(clientConn,3000)}});
    if(host)hbT=setInterval(()=>{try{if(peer&&peer.disconnected&&!closed)peer.reconnect()}catch(e){}},10000);
-  }catch(e){fin(no,e)}
+  }catch(e){fin(no,e)}};boot()
  })}
 const roomApi={join:(name,role)=>mkRoom(name,role)};
 
