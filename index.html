@@ -99,7 +99,7 @@ body.m{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
 /* --- Defi-Monitor: orange Gehäuse --- */
 body.m:has(.mon.cp){background:linear-gradient(180deg,#ff7a1f,#e0560b 60%,#c94a08);padding:14px 14px 30px}
 body.m:has(.mon.cp)::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:34%;height:9px;background:#1a1d20;border-radius:0 0 10px 10px;z-index:50}
-body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
+body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
 .mon.cp{border-radius:18px;border:9px solid #181b1e;box-shadow:0 0 0 3px #a63a05,inset 0 0 0 2px #000;overflow:hidden}
 .cp .softbar{background:#2a3036}.softbar button{border-right-color:#4a525a}.cp .softbar button{color:#f2f4f6}
 .dvp{background:#2a3036;border-left:1px solid #000}
@@ -109,8 +109,8 @@ body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Tra
 .cp .kc{background:#1d2227}
 /* --- Bett-/Transportmonitor: Petrol-Gehäuse --- */
 body.m:has(.mon:not(.cp)){background:linear-gradient(180deg,#27444d,#17303a);padding:10px 10px 26px}
-body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
-body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00"}
+body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
+body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30"}
 .mon:not(.cp){border-radius:14px;border:5px solid #0c1a20;box-shadow:0 0 0 2px #3f6370;overflow:hidden}
 .mon:not(.cp) .hd{background:linear-gradient(180deg,#14404c,#0d2d37);border-bottom:2px solid #1f6a7c}
 .mon:not(.cp) .hd small{color:#9fc8d3}
@@ -153,6 +153,7 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 @media (max-height:460px){.dvk{padding:4px 0 6px}.dvp .knob{width:clamp(44px,17vh,72px);height:clamp(44px,17vh,72px)}}
 
 #lgl{max-height:240px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:4px 8px;margin:6px 0;font-size:13px;background:var(--bg)}#lgl:empty::before{content:'Noch keine Einträge';color:var(--mut)}.lgr{display:flex;gap:10px;padding:2px 0}.lgr b{flex:none;font-variant-numeric:tabular-nums;color:var(--mut)}.lgh{font-weight:700;margin-top:6px;border-top:1px solid var(--bd);padding-top:4px}
+#cbn{position:sticky;top:0;z-index:40;background:#c62828;color:#fff;padding:8px 12px;border-radius:10px;margin:0 0 8px;font-size:14px;font-weight:600}#cbn[hidden]{display:none}
 /* --- R-EKG-Ansicht --- */
 #rk{display:none;flex:1;min-height:0;flex-direction:column;background:#fff;position:relative;color:#000}
 .cp.rkon .mm{display:none}.cp.rkon #rk{display:flex}
@@ -230,7 +231,7 @@ function setup(){
 function ctl(code,rm){
  room=rm;document.body.className='';
  /* ===== Verlaufsprotokoll ===== */
- const LGK='msim-protokoll';let LGA=[],LGt0=Date.now(),LGpv=null;const LGP={};
+ let LQ=0;const LGK='msim-protokoll';let LGA=[],LGt0=Date.now(),LGpv=null;const LGP={};
  try{const j=JSON.parse(localStorage.getItem(LGK)||'null');if(j&&Array.isArray(j.a)){LGA=j.a.slice(-500);LGt0=j.t0||Date.now()}}catch(e){}
  const p2=n=>String(n).padStart(2,'0'),lHms=ts=>{const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())},lMs=ms=>{const x=Math.max(0,Math.round(ms/1000));return p2(Math.floor(x/60))+':'+p2(x%60)};
  function lRender(){const el=document.getElementById('lgl');if(!el)return;const n=document.getElementById('lgn');if(n)n.textContent=LGA.filter(e=>!e.h).length;const near=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';for(const e of LGA.slice(-200)){const r=document.createElement('div');if(e.h){r.className='lgh';r.textContent=e.t}else{r.className='lgr';const a=document.createElement('b');a.textContent=lMs(e.ts-e.t0);const b=document.createElement('span');b.textContent=e.t;r.append(a,b)}el.appendChild(r)}if(near)el.scrollTop=el.scrollHeight}
@@ -247,7 +248,7 @@ function ctl(code,rm){
   if(!d.link&&typeof d.pr==='number'&&d.pr!==o.pr)lNum('pr','Puls',o.pr,d.pr,'/min');
   if((d.sys!==o.sys||d.dia!==o.dia)&&typeof d.sys==='number'){const q=LGP.bd;lNum('bd','BD',q?q.from:o.sys+'/'+o.dia,d.sys+'/'+d.dia,' mmHg')}
   if(d.nm&&d.nm!==o.nm)LG('NIBP-Messung vom Instruktor ausgelöst');if(typeof d.pq==='number'&&d.pq!==o.pq)LG('Pulskurve: '+['Normal','Artefakte','Niedrige Perfusion','Kaum Perfusion'][d.pq])}
- {const R0=rm,W={};for(const k of Object.keys(R0)){const v=R0[k];W[k]=typeof v==='function'?v.bind(R0):v}const em=R0.emit.bind(R0);W.emit=(t,d)=>{try{LGs(t,d)}catch(e){}return em(t,d)};rm=W;room=rm}
+ {const R0=rm,W={};for(const k of Object.keys(R0)){const v=R0[k];W[k]=typeof v==='function'?v.bind(R0):v}const em=R0.emit.bind(R0);W.emit=(t,d)=>{if(t==='s'&&d&&typeof d==='object')d.q=LQ=Math.max(Date.now(),LQ+1);try{LGs(t,d)}catch(e){}return em(t,d)};rm=W;room=rm}
  const TL=[['hr','HF',0,250,1,'/min','c_ecg'],['pr','Puls',0,250,1,'/min',''],['spo2','SpO₂',0,100,1,'%','c_sp'],['sys','BD',40,260,1,'mmHg','ibp'],['rr','AF',0,60,1,'/min',''],['et','EtCO₂',0,80,1,'mmHg','co2'],['t','Temperatur',24,43,.1,'°C','tOn']];
  const EX={pr:'<label class=tg><input type=checkbox data-k=link> folgt HF</label>',sys:'<div class=ex><span>Dia</span><button class=st data-k=dia data-s=-1>−</button><b id=tv_dia></b><button class=st data-k=dia data-s=1>+</button></div><button class="btn sm" id=nm>NIBP messen</button>'};
  const tg=(k,l)=>`<label class=tg><input type=checkbox data-k=${k}> ${l}</label>`;
@@ -313,7 +314,7 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
  const st=f=>{for(const k in tg){const o=tg[k],x=o.d<=0?1:Math.min(1,f/o.d);S[k]=Math.round(o.a+(o.b-o.a)*x)}if(S.link)S.pr=S.hr};
  if(mx<=0){st(1);ch();doSend();return}ch();doSend();for(let f=1;f<=mx;f++)window.seqT.push(setTimeout(()=>{st(f);ch();doSend()},f*1000))}
 
- $('#app').innerHTML=`<div class=wrap><div class=top><div><h1>Steuerung · Code ${code}</h1><div class=mut id=ps>Suche Monitor …</div></div><div style="display:flex;gap:6px"><button class=st style="width:auto;padding:0 10px" id=ca>Alle anzeigen</button><button class=st style="width:auto;padding:0 10px" id=bk>Beenden</button></div></div>
+ $('#app').innerHTML=`<div class=wrap><div id=cbn hidden></div><div class=top><div><h1>Steuerung · Code ${code}</h1><div class=mut id=ps>Suche Monitor …</div></div><div style="display:flex;gap:6px"><button class=st style="width:auto;padding:0 10px" id=ca>Alle anzeigen</button><button class=st style="width:auto;padding:0 10px" id=bk>Beenden</button></div></div>
  <div id=cstart><div class=sec><h2>Neues Szenario</h2><input class=tx id=nn0 maxlength=20 placeholder="Patientenname (optional)"><input class=tx id=nb0 maxlength=14 placeholder="Bett (optional)"><button class="btn p" id=nsn>Neues Szenario starten</button></div><div class=sec><h2>Vorhandenes Szenario</h2><div class=mut>Das Szenario bringt Patientenname, Monitorwerte und BGA-Werte mit.</div><select class=tx id=scs></select><div class=mut id=scd></div><input class=tx id=nn1 maxlength=20 placeholder="Patientenname (leer = aus Szenario übernehmen)"><button class="btn p" id=scl>Szenario laden und starten</button></div></div>
  <div id=cmain style="display:none"><button class=st style="width:auto;padding:8px 12px;margin:6px 0" id=nsw>← Szenario wechseln</button><div class=sec id=evb hidden></div><button class=btn id=pl></button><button class=btn id=cc></button><details class=sec><summary>Defibrillator</summary><button class=btn id=pad></button><div class=mut>Wirkung eines abgegebenen Schocks (bei VF/VT)</div><select class=tx id=sfx><option value=none>Keine Wirkung</option><option value=rosc>Sinusrhythmus mit ROSC</option><option value=pea>Sinusrhythmus ohne Kreislauf (PEA)</option><option value=asys>Asystolie</option><option value=vf>Weiter Kammerflimmern</option></select><label class=tg><input type=checkbox id=cvx checked> Kardioversion (Sync) bei AF/Flattern/SVT/VT erfolgreich</label><div class=mut>Capture-Schwelle des Schrittmachers</div><select class=tx id=pthr><option value=40>40 mA</option><option value=50>50 mA</option><option value=60>60 mA</option><option value=70>70 mA</option><option value=80>80 mA</option><option value=90>90 mA</option><option value=100>100 mA</option><option value=120>120 mA</option><option value=140>140 mA</option></select></details><button class=btn id=ro></button><div class=gd>${TL.slice(0,3).map(tile).join('')}</div>
  <details class=sec open><summary>EKG-Rhythmus</summary><select class=tx id=rhs>${RGR.map(g=>`<optgroup label="${g[0]}">`+g[1].map(k=>`<option value=${k}>${RH[k][0]}</option>`).join('')+'</optgroup>').join('')}</select></details>
@@ -398,8 +399,15 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
   else if(b.id==='ca'){const E=['c_ecg','c_sp','ibp','co2','tOn','c_pad'];for(const k of E)S[k]=1;ui();sent={...(sent||clone(D))};for(const k of E)sent[k]=1;rm.emit('s',sent)}
   else if(b.id==='cc'){S.cc=S.cc?0:1;ui();sent={...(sent||clone(D)),cc:S.cc};rm.emit('s',sent)}else if(b.id==='pad'){S.c_pad=S.c_pad?0:1;ui();sent={...(sent||clone(D)),c_pad:S.c_pad};rm.emit('s',sent)}else if(b.id==='rn'){S.rn=S.rn?0:1;ui();sent={...(sent||clone(D)),rn:S.rn};rm.emit('s',sent)}else if(b.id==='pl'){S.pl=S.pl?0:1;ui();sent={...(sent||clone(D)),pl:S.pl};rm.emit('s',sent)}else if(b.id==='ro'){const on=!S.rosc;S.rosc=on?1:0;if(on){if(isVF(S.rh)||S.rh==='asys'){S.rh='sinus';S.hr=90}S.pl=0}else{S.pl=1}if(S.link)S.pr=S.hr;ui();sent={...(sent||clone(D)),rosc:S.rosc,rh:S.rh,hr:S.hr,pr:S.pr,pl:S.pl};rm.emit('s',sent)}else if(b.id==='sd')doSend();else if(b.id==='bk'){rm.leave();setup()}});
  rm.presence({role:'ctl'});
- rm.onPeers(c=>{const n=c.peers.filter(p=>!p.sameTab&&p.presence.role==='mon').length;$('#ps').textContent=n?'● Monitor verbunden':'○ Monitor nicht gefunden';if(c.joined.length&&sent)rm.emit('s',sent)});
- rm.on('hi',m=>{if(!m.sameTab&&sent)rm.emit('s',sent)});
+ /* Verbindungsstatus: Herzschlag alle 2 s in beide Richtungen, Abgleich des zuletzt gesendeten Stands */
+ {let pOn=0,mHb=0,mAq=0,mis=0,st0='init',tk=0;const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+  const cst=()=>{const ps=$('#ps'),bn=$('#cbn');if(!ps||!bn)return 0;const d=mHb?(Date.now()-mHb)/1000:0;let st,tx;
+   if(!mHb){st='init';tx=pOn?'● Monitor verbunden':'○ Monitor nicht gefunden'}else if(d<6){st='ok';tx='● Monitor verbunden'}else if(d<12){st='weak';tx='◐ Verbindung instabil (letzte Antwort vor '+Math.round(d)+' s)'}else{st='lost';tx='○ Verbindung zum Monitor unterbrochen (seit '+sec(d)+')'}
+   ps.textContent=tx;bn.hidden=st!=='lost';if(st==='lost')bn.textContent='Verbindung zum Monitor unterbrochen. Änderungen werden nach dem Wiederverbinden automatisch übertragen.';
+   if(st!==st0){if(st==='lost')LG('Verbindung zum Monitor unterbrochen');else if(st0==='lost'&&st==='ok'){LG('Verbindung zum Monitor wiederhergestellt');if(sent)rm.emit('s',sent)}st0=st}return 1};
+  rm.onPeers(c=>{pOn=c.peers.filter(p=>!p.sameTab&&p.presence.role==='mon').length;cst();if(c.joined.length&&sent)rm.emit('s',sent)});
+  rm.on('hi',m=>{if(m.sameTab)return;const d=m.data;if(d&&d.k==='hb'){if(d.r!=='mon')return;mHb=Date.now();mAq=d.aq||0;if(LQ&&mAq!==LQ){if(++mis>=2){mis=0;if(sent)rm.emit('s',sent)}}else mis=0;cst();return}if(sent)rm.emit('s',sent)});
+  const iv=setInterval(()=>{if(!cst()){clearInterval(iv);return}if(++tk%2===0)try{rm.emit('hi',{k:'hb',r:'ctl'})}catch(e){}},1000)}
  const applyShock=e=>{const sy=e.sy,sh=['vf','vff','vt','vt2','tdp'].includes(S.rh),cv=['af','flutter','svt','vt','vt2'].includes(S.rh);let c=null;
   if(sy&&cv&&cvx)c='sinus';else if(!sy&&sh&&sfx!=='none')c=sfx;if(!c)return;
   if(c==='sinus'){S.rh='sinus';S.hr=80}else if(c==='rosc'){S.rh='sinus';S.hr=90;S.pl=0;S.rosc=1}else if(c==='pea'){S.rh='sinus';S.hr=60;S.pl=1;S.rosc=0}else if(c==='asys'){S.rh='asys';S.hr=0;S.pl=1}else{S.rh='vf';S.hr=0;S.pl=1}
@@ -861,9 +869,14 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
  $('.mon').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,i=+b.dataset.i,L=LIM[k];let v=+(L[i]+LI[k][1]*b.dataset.d).toFixed(2);v=i?Math.max(v,L[0]):Math.min(v,L[1]);L[i]=v;lrefresh()});
  m2.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='zx')m2.hidden=true;else if(b.id==='zo'){let pk=0;for(const q of aB)if(q[1]>pk)pk=q[1];if(pk>0){const ST=[60,80,100,120,150,160,200,250,300,350,400];window.ASL=ST.find(v=>v>=pk*1.1)||400;window.ASLs=S.w_sc}m2.hidden=true}else if(b.id==='zb'){if(!S.ibp||zr)return;m2.hidden=true;zr=1;if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();clearTimeout(zT);zT=setTimeout(()=>{zr=0;zer=1;zOk=Date.now();soft()},2500)}};
  if(rm){rm.presence({role:'mon'});
-  off.push(rm.on('s',m=>{if(m.sameTab)return;apply(m.data);if(!got)ec=-1;got=1;lt=lt;$('#lk').textContent='● Steuerung verbunden'}));
-  off.push(rm.onPeers(c=>{if(!got){const n=c.peers.filter(p=>!p.sameTab&&p.presence.role==='ctl').length;$('#lk').textContent=n?'● Steuerung verbunden':'○ wartet auf Steuerung'}}));
-  const hi=()=>{if(!got)rm.emit('hi');else clearInterval(h)};const h=setInterval(hi,4000);off.push(()=>clearInterval(h));hi()}
+  let cHb=0,aq=0,cs0='init',tk=0,pOn=0;
+  const cst=()=>{const l=$('#lk');if(!l)return;const d=cHb?(Date.now()-cHb)/1000:0;let st,tx,sty='';
+   if(!cHb){st='init';tx=pOn?'● Steuerung verbunden':'○ wartet auf Steuerung'}else if(d<6){st='ok';tx='● Steuerung verbunden'}else if(d<12){st='weak';tx='◐ Verbindung instabil';sty='background:#f9a825;color:#000;border-radius:6px;padding:1px 6px'}else{st='lost';tx='○ Steuerung getrennt';sty='background:#c62828;color:#fff;border-radius:6px;padding:1px 6px'}
+   l.textContent=tx;l.style.cssText=sty;if(st!==cs0){if(cs0==='lost'&&st==='ok')rm.emit('hi');cs0=st}};
+  off.push(rm.on('s',m=>{if(m.sameTab)return;apply(m.data);if(!got)ec=-1;got=1;lt=lt;cHb=Date.now();if(m.data&&m.data.q)aq=m.data.q;cst()}));
+  off.push(rm.onPeers(c=>{pOn=c.peers.filter(p=>!p.sameTab&&p.presence.role==='ctl').length;cst()}));
+  off.push(rm.on('hi',m=>{if(m.sameTab)return;const d=m.data;if(d&&d.k==='hb'&&d.r==='ctl'){cHb=Date.now();cst()}}));
+  const hi=()=>{if(!got)rm.emit('hi')};const h=setInterval(()=>{if(++tk%4===1)hi();cst();if(tk%2===0)try{rm.emit('hi',{k:'hb',r:'mon',aq})}catch(e){}},1000);off.push(()=>clearInterval(h));hi()}
 }
 setup();
 </script></body></html>
