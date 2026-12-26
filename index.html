@@ -99,7 +99,7 @@ body.m{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
 /* --- Defi-Monitor: orange Gehäuse --- */
 body.m:has(.mon.cp){background:linear-gradient(180deg,#ff7a1f,#e0560b 60%,#c94a08);padding:14px 14px 30px}
 body.m:has(.mon.cp)::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:34%;height:9px;background:#1a1d20;border-radius:0 0 10px 10px;z-index:50}
-body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:00";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
+body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:30";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
 .mon.cp{border-radius:18px;border:9px solid #181b1e;box-shadow:0 0 0 3px #a63a05,inset 0 0 0 2px #000;overflow:hidden}
 .cp .softbar{background:#2a3036}.softbar button{border-right-color:#4a525a}.cp .softbar button{color:#f2f4f6}
 .dvp{background:#2a3036;border-left:1px solid #000}
@@ -109,8 +109,8 @@ body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Tra
 .cp .kc{background:#1d2227}
 /* --- Bett-/Transportmonitor: Petrol-Gehäuse --- */
 body.m:has(.mon:not(.cp)){background:linear-gradient(180deg,#27444d,#17303a);padding:10px 10px 26px}
-body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:00";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
-body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:00"}
+body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:30";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
+body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 21:30"}
 .mon:not(.cp){border-radius:14px;border:5px solid #0c1a20;box-shadow:0 0 0 2px #3f6370;overflow:hidden}
 .mon:not(.cp) .hd{background:linear-gradient(180deg,#14404c,#0d2d37);border-bottom:2px solid #1f6a7c}
 .mon:not(.cp) .hd small{color:#9fc8d3}
@@ -648,7 +648,7 @@ const plF=(m,t)=>{const b=last(t,.2);if(m==='loss')return(Math.random()-.5)*.004
  if(q>1)v+=(Math.random()-.5)*(q===3?.08:.03);
  if(S.w_au)v/=Math.max(.2,amp*qf);
  return v};
-const pleth=t=>{if(!cn('sp'))return 0;if((cp>=50&&rl<50)||arrest())return plethO(t);return mixF(WM.p,plF,t)};
+const pleth=t=>{if(!cn('sp'))return 0;if((cp>=50&&rl<50)||arrest())return plethO(t);let v=mixF(WM.p,plF,t);const I=shI(S);if(I>0&&!S.cc)v+=I*(.14*(.7*Math.sin(t*33+.8*Math.sin(t*.8))+.5*Math.sin(t*47+1)+.4*Math.sin(t*21))*(.5+.5*Math.sin(t*1.7+1))+(Math.random()-.5)*.1);return v};
 
 const agV=()=>{const a=window.ASC||200,st=a<=100?25:a<=200?50:100,r=[];for(let v=st;v<a*.95&&r.length<3;v+=st)r.push(v);return r};
 function agUp(){const a=window.ASC||200;if(window.AGK===a)return;const r=agV();for(let i=0;i<3;i++){const e=document.getElementById('ag'+i);if(!e)continue;if(r[i]===undefined){e.textContent='';continue}e.textContent=r[i];e.style.top=(95-r[i]/a*88)+'%'}window.AGK=a}
