@@ -99,7 +99,7 @@ body.m{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
 /* --- Defi-Monitor: orange Gehäuse --- */
 body.m:has(.mon.cp){background:linear-gradient(180deg,#ff7a1f,#e0560b 60%,#c94a08);padding:14px 14px 30px}
 body.m:has(.mon.cp)::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:34%;height:9px;background:#1a1d20;border-radius:0 0 10px 10px;z-index:50}
-body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
+body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 19:00";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
 .mon.cp{border-radius:18px;border:9px solid #181b1e;box-shadow:0 0 0 3px #a63a05,inset 0 0 0 2px #000;overflow:hidden}
 .cp .softbar{background:#2a3036}.softbar button{border-right-color:#4a525a}.cp .softbar button{color:#f2f4f6}
 .dvp{background:#2a3036;border-left:1px solid #000}
@@ -109,8 +109,8 @@ body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Tra
 .cp .kc{background:#1d2227}
 /* --- Bett-/Transportmonitor: Petrol-Gehäuse --- */
 body.m:has(.mon:not(.cp)){background:linear-gradient(180deg,#27444d,#17303a);padding:10px 10px 26px}
-body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
-body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:30"}
+body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 19:00";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
+body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 19:00"}
 .mon:not(.cp){border-radius:14px;border:5px solid #0c1a20;box-shadow:0 0 0 2px #3f6370;overflow:hidden}
 .mon:not(.cp) .hd{background:linear-gradient(180deg,#14404c,#0d2d37);border-bottom:2px solid #1f6a7c}
 .mon:not(.cp) .hd small{color:#9fc8d3}
@@ -222,7 +222,7 @@ function setup(){
  <div class=sec><h2>Als Steuerung verbinden</h2><input class=code id=cd inputmode=numeric maxlength=4 placeholder="0000"><button class=btn id=bc>Verbinden</button></div>
  <p class=mut id=st>Verbindungsdienst wird geladen …</p>
  <div class=sec><h2>Auf weiteren Geräten öffnen</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:140px;height:140px;flex:none;border-radius:8px;overflow:hidden;background:#fff;line-height:0">${QR_SVG.replace('<svg ','<svg width="140" height="140" ')}</div><div class=mut>QR-Code mit der Kamera scannen oder die Adresse öffnen:<br><a href="${APP_URL}" target="_blank" rel="noopener" style="color:var(--ac);word-break:break-all">${APP_URL.replace('https://','')}</a></div></div></div></div>`;
- $('#bm').onclick=pick;function pick(){document.body.className='';$('#app').innerHTML=`<div class=wrap><h1>Monitor auswählen</h1><p class=mut>Welches Gerät soll simuliert werden?</p><button class="btn p" data-m=0>Transportmonitor klein</button><button class="btn p" data-m=1>Bettmonitor groß</button><button class="btn p" data-m=2>Transportmonitor groß</button><button class=btn id=pb>Zurück</button></div>`;for(const b of document.querySelectorAll('[data-m]'))b.onclick=async()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const c=String(Math.floor(1000+Math.random()*9000));mon(c,await joinRoom(c,'mon'),b.dataset.m!=='0',b.dataset.m==='2')};$('#pb').onclick=setup}
+ $('#bm').onclick=pick;function pick(){document.body.className='';$('#app').innerHTML=`<div class=wrap><h1>Monitor auswählen</h1><p class=mut>Welches Gerät soll simuliert werden?</p><div class=sec><h2>Weiterer Monitor am selben Patienten?</h2><div class=mut>Code des ersten Monitors eintragen. Leer lassen für einen neuen Monitor mit eigenem Code.</div><input class=code id=mcd inputmode=numeric maxlength=4 placeholder="Code (optional)"><div class=mut id=mce style="color:#c62828"></div></div><button class="btn p" data-m=0>Transportmonitor klein</button><button class="btn p" data-m=1>Bettmonitor groß</button><button class="btn p" data-m=2>Transportmonitor groß</button><button class=btn id=pb>Zurück</button></div>`;for(const b of document.querySelectorAll('[data-m]'))b.onclick=async()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const ic=$('#mcd').value.trim();if(ic&&!/^\d{4}$/.test(ic)){$('#mce').textContent='Der Code besteht aus 4 Ziffern.';return}const c=ic||String(Math.floor(1000+Math.random()*9000));mon(c,await joinRoom(c,'mon'),b.dataset.m!=='0',b.dataset.m==='2')};$('#pb').onclick=setup}
  $('#bc').onclick=async()=>{const c=$('#cd').value.trim();if(!/^\d{4}$/.test(c)){$('#st').textContent='Bitte den 4-stelligen Code vom Monitor eingeben.';return}
   const rm=await joinRoom(c,'ctl');if(!rm){$('#st').textContent=window.MSIM?'Keine Verbindung zum Monitor. Code prüfen, der Monitor muss geöffnet sein. Dann erneut versuchen.':'Keine Verbindung möglich. Bitte im selben Konto angemeldet sein und neu laden.';return}ctl(c,rm)};
  RP=(async()=>{try{R=window.claude?await claude.use('room'):null}catch(e){R=null}$('#st').textContent=R?'Bereit.':'Hinweis: Fernsteuerung nicht verfügbar. Der Monitor läuft nur lokal mit Standardwerten.'})();
@@ -399,14 +399,20 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
   else if(b.id==='ca'){const E=['c_ecg','c_sp','ibp','co2','tOn','c_pad'];for(const k of E)S[k]=1;ui();sent={...(sent||clone(D))};for(const k of E)sent[k]=1;rm.emit('s',sent)}
   else if(b.id==='cc'){S.cc=S.cc?0:1;ui();sent={...(sent||clone(D)),cc:S.cc};rm.emit('s',sent)}else if(b.id==='pad'){S.c_pad=S.c_pad?0:1;ui();sent={...(sent||clone(D)),c_pad:S.c_pad};rm.emit('s',sent)}else if(b.id==='rn'){S.rn=S.rn?0:1;ui();sent={...(sent||clone(D)),rn:S.rn};rm.emit('s',sent)}else if(b.id==='pl'){S.pl=S.pl?0:1;ui();sent={...(sent||clone(D)),pl:S.pl};rm.emit('s',sent)}else if(b.id==='ro'){const on=!S.rosc;S.rosc=on?1:0;if(on){if(isVF(S.rh)||S.rh==='asys'){S.rh='sinus';S.hr=90}S.pl=0}else{S.pl=1}if(S.link)S.pr=S.hr;ui();sent={...(sent||clone(D)),rosc:S.rosc,rh:S.rh,hr:S.hr,pr:S.pr,pl:S.pl};rm.emit('s',sent)}else if(b.id==='sd')doSend();else if(b.id==='bk'){rm.leave();setup()}});
  rm.presence({role:'ctl'});
- /* Verbindungsstatus: Herzschlag alle 2 s in beide Richtungen, Abgleich des zuletzt gesendeten Stands */
- {let pOn=0,mHb=0,mAq=0,mis=0,st0='init',tk=0;const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
-  const cst=()=>{const ps=$('#ps'),bn=$('#cbn');if(!ps||!bn)return 0;const d=mHb?(Date.now()-mHb)/1000:0;let st,tx;
-   if(!mHb){st='init';tx=pOn?'● Monitor verbunden':'○ Monitor nicht gefunden'}else if(d<6){st='ok';tx='● Monitor verbunden'}else if(d<12){st='weak';tx='◐ Verbindung instabil (letzte Antwort vor '+Math.round(d)+' s)'}else{st='lost';tx='○ Verbindung zum Monitor unterbrochen (seit '+sec(d)+')'}
-   ps.textContent=tx;bn.hidden=st!=='lost';if(st==='lost')bn.textContent='Verbindung zum Monitor unterbrochen. Änderungen werden nach dem Wiederverbinden automatisch übertragen.';
-   if(st!==st0){if(st==='lost')LG('Verbindung zum Monitor unterbrochen');else if(st0==='lost'&&st==='ok'){LG('Verbindung zum Monitor wiederhergestellt');if(sent)rm.emit('s',sent)}st0=st}return 1};
+ /* Verbindungsstatus: Herzschlag alle 2 s von jedem Monitor, Abgleich des zuletzt gesendeten Stands je Monitor */
+ {let pOn=0,tk=0,seq=0;const M={},sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+  const lab=o=>{const same=Object.values(M).filter(x=>x.ty===o.ty);return same.length>1?o.ty+' '+(same.sort((a,b)=>a.n-b.n).indexOf(o)+1):o.ty};
+  const cst=()=>{const ps=$('#ps'),bn=$('#cbn');if(!ps||!bn)return 0;const L=Object.values(M).sort((a,b)=>a.n-b.n),now=Date.now();let ok=0,tx=[],lo=[];
+   for(const o of L){const d=(now-o.last)/1000,st=d<6?'ok':d<12?'weak':'lost';
+    if(st!==o.st){if(st==='lost')LG('Verbindung zu '+lab(o)+' unterbrochen');else if(o.st==='lost'&&st==='ok'){LG('Verbindung zu '+lab(o)+' wiederhergestellt');if(sent)rm.emit('s',sent)}o.st=st}
+    if(st==='ok')ok++;else if(st==='weak')tx.push('◐ '+lab(o)+' instabil (letzte Antwort vor '+Math.round(d)+' s)');else{tx.push('○ '+lab(o)+' getrennt (seit '+sec(d)+')');lo.push(lab(o))}}
+   let t;if(!L.length)t=pOn?'● Monitor verbunden':'○ Monitor nicht gefunden';else{const a=ok?['● '+(L.length===1?'Monitor':ok+' von '+L.length+' Monitoren')+' verbunden']:[];t=a.concat(tx).join(' · ');if(ok&&L.length>1&&!tx.length)t='● '+L.length+' Monitore verbunden'}
+   ps.textContent=t;bn.hidden=!lo.length;if(lo.length)bn.textContent='Verbindung zu '+lo.join(', ')+' unterbrochen. Änderungen werden nach dem Wiederverbinden automatisch übertragen. Tippen blendet getrennte Geräte aus.';return 1};
+  $('#cbn').onclick=()=>{for(const k of Object.keys(M))if(M[k].st==='lost')delete M[k];cst()};
   rm.onPeers(c=>{pOn=c.peers.filter(p=>!p.sameTab&&p.presence.role==='mon').length;cst();if(c.joined.length&&sent)rm.emit('s',sent)});
-  rm.on('hi',m=>{if(m.sameTab)return;const d=m.data;if(d&&d.k==='hb'){if(d.r!=='mon')return;mHb=Date.now();mAq=d.aq||0;if(LQ&&mAq!==LQ){if(++mis>=2){mis=0;if(sent)rm.emit('s',sent)}}else mis=0;cst();return}if(sent)rm.emit('s',sent)});
+  rm.on('hi',m=>{if(m.sameTab)return;const d=m.data;if(d&&d.k==='hb'){if(d.r!=='mon'||!d.mid)return;if(d.bye){delete M[d.mid];cst();return}
+    const o=M[d.mid]||(M[d.mid]={n:++seq,ty:d.ty||'Monitor',st:'new',mis:0,last:0});o.ty=d.ty||o.ty;o.last=Date.now();
+    if(LQ&&(d.aq||0)!==LQ){if(++o.mis>=2){o.mis=0;if(sent)rm.emit('s',sent)}}else o.mis=0;cst();return}if(sent)rm.emit('s',sent)});
   const iv=setInterval(()=>{if(!cst()){clearInterval(iv);return}if(++tk%2===0)try{rm.emit('hi',{k:'hb',r:'ctl'})}catch(e){}},1000)}
  const applyShock=e=>{const sy=e.sy,sh=['vf','vff','vt','vt2','tdp'].includes(S.rh),cv=['af','flutter','svt','vt','vt2'].includes(S.rh);let c=null;
   if(sy&&cv&&cvx)c='sinus';else if(!sy&&sh&&sfx!=='none')c=sfx;if(!c)return;
@@ -671,7 +677,7 @@ function mon(code,rm,mx,isCp){
   const sb=document.createElement('div');sb.className='softbar';sb.innerHTML='<button id=sb_qrs>QRS</button><button id=sb_views>Views</button><button disabled>Trend</button><button disabled>LZ-EKG</button><button id=sb_rekg>R-EKG</button><button id=sb_nibp>NIBP</button>';mm.parentNode.insertBefore(sb,mm.nextSibling);
   const lb={r1:'#000',r2:'#1f5fcf',r4:'#c8383a',r5:'#2e1f9a'};for(const k in lb){const i=gi(k).querySelector('.tr i');if(i)i.style.color=lb[k]}}
  const TR=[Tr($('#r1'),ecg,isCp?'#000':'#2ecc40',90,(v,H)=>H*(.7-v*.42)),Tr($('#r2'),pleth,isCp?'#1f5fcf':'#35d7ff',90,(v,H)=>H*(.9-v*.78)),Tr($('#r3'),resp,'#ffd400',40,(v,H)=>H*(.8-v*.6)),Tr($('#r4'),abp,isCp?'#c8383a':'#ff3b3b',90,(v,H)=>H*(.95-v/(window.ASC||200)*.88),()=>agV()),Tr($('#r5'),co2,isCp?'#2e1f9a':'#fff',40,(v,H)=>H*(.92-v/70*.8),[0,20,40],mx,isCp?'#2e1f9a':'#8a8a8a')];
- let got=0,pr0=null,lt=null;
+ let got=0,pr0=null,lt=null;const MID=Math.random().toString(36).slice(2,8),MTY=isCp?'Transportmonitor groß':mx?'Bettmonitor groß':'Transportmonitor klein';
  const set=(id,v)=>{const e=$('#'+id);if(e&&e.textContent!==String(v))e.textContent=v},al=(id,f)=>{const e=$('#'+id).closest('.tile');f=f&&!!(e&&e.offsetParent);if(f)cur.add(id);else{cur.delete(id);ack.delete(id)}const on=!!f&&!(sil>Date.now())&&!mps;e&&(e.classList.toggle('al',on),e.classList.toggle('ak',on&&ack.has(id)))};
  const hm=()=>new Date().toTimeString().slice(0,5);
  const fm=(k,i)=>k==='t'?LIM.t[i].toFixed(1):LIM[k][i],lrefresh=()=>{for(const k in LIM){const l=$('#lm_'+k),h=fm(k,1)+'<br>'+fm(k,0);if(l&&l.dataset.h!==h){l.dataset.h=h;l.innerHTML=h}for(const i of[0,1]){const e=$('#lv_'+k+'_'+i);if(e)e.textContent=fm(k,i)}}};
@@ -711,7 +717,7 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
  const wakeOff=()=>{document.removeEventListener('visibilitychange',wakeEv);document.removeEventListener('pointerdown',wakeEv);try{if(wl)wl.release()}catch(e){}wl=null;clearInterval(wlt);if(wlv){wlv.pause();wlv.remove();wlv=null}};
 
  $('#sn').onclick=()=>{snd=!snd;$('#sn b').textContent=snd?'🔊':'🔇';if(snd&&!ac)ac=new(window.AudioContext||window.webkitAudioContext)()};
- const off=[];const stop=()=>{wakeOff();cancelAnimationFrame(raf);clearInterval(iv);off.forEach(f=>f());if(rm)rm.leave();setup()};
+ const off=[];const stop=()=>{wakeOff();cancelAnimationFrame(raf);clearInterval(iv);off.forEach(f=>f());if(rm){try{rm.emit('hi',{k:'hb',r:'mon',mid:MID,bye:1})}catch(e){}rm.leave()}setup()};
  $('#bk').onclick=stop;
  const mn=$('#mnu'),hl=()=>{for(const b of mn.querySelectorAll('[data-iv]'))b.classList.toggle('on',+b.dataset.iv===nbInt)};
  $('#nbt').onclick=()=>{mn.hidden=!mn.hidden;$('#mnu2').hidden=true;$('#mnl').hidden=true;$('#mnw').hidden=true;hl()};
@@ -869,6 +875,8 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
  $('.mon').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,i=+b.dataset.i,L=LIM[k];let v=+(L[i]+LI[k][1]*b.dataset.d).toFixed(2);v=i?Math.max(v,L[0]):Math.min(v,L[1]);L[i]=v;lrefresh()});
  m2.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='zx')m2.hidden=true;else if(b.id==='zo'){let pk=0;for(const q of aB)if(q[1]>pk)pk=q[1];if(pk>0){const ST=[60,80,100,120,150,160,200,250,300,350,400];window.ASL=ST.find(v=>v>=pk*1.1)||400;window.ASLs=S.w_sc}m2.hidden=true}else if(b.id==='zb'){if(!S.ibp||zr)return;m2.hidden=true;zr=1;if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();clearTimeout(zT);zT=setTimeout(()=>{zr=0;zer=1;zOk=Date.now();soft()},2500)}};
  if(rm){rm.presence({role:'mon'});
+  let PM=null;const pmv=()=>{if(isCp)return;const on=PM&&PM.ma>0&&cn('ecg')&&cn('pad'),vt=isVF(S.rh)||S.rh==='vt'||S.rh==='vt2'||S.rh==='tdp',intr=(vt||S.rh==='asys')?0:S.hr,pace=on&&(PM.m==='F'||intr<PM.r);pact=pace?1:0;if(PM)prate=PM.r;pcap=(pace&&PM.ma>=(S.pthr||70)&&!vt)?1:0};
+  off.push(rm.on('ev',m=>{if(m.sameTab||isCp)return;const e=m.data||{};if(e.k==='pace'){PM={ma:e.ma,r:e.r,m:e.m};pmv()}else if(e.k==='shock')shockT=Date.now()}));
   let cHb=0,aq=0,cs0='init',tk=0,pOn=0;
   const cst=()=>{const l=$('#lk');if(!l)return;const d=cHb?(Date.now()-cHb)/1000:0;let st,tx,sty='';
    if(!cHb){st='init';tx=pOn?'● Steuerung verbunden':'○ wartet auf Steuerung'}else if(d<6){st='ok';tx='● Steuerung verbunden'}else if(d<12){st='weak';tx='◐ Verbindung instabil';sty='background:#f9a825;color:#000;border-radius:6px;padding:1px 6px'}else{st='lost';tx='○ Steuerung getrennt';sty='background:#c62828;color:#fff;border-radius:6px;padding:1px 6px'}
@@ -876,7 +884,7 @@ const measure=()=>{nibSound();clearTimeout(nbT);if(!nib.busy)nbPrev=nib;nib={bus
   off.push(rm.on('s',m=>{if(m.sameTab)return;apply(m.data);if(!got)ec=-1;got=1;lt=lt;cHb=Date.now();if(m.data&&m.data.q)aq=m.data.q;cst()}));
   off.push(rm.onPeers(c=>{pOn=c.peers.filter(p=>!p.sameTab&&p.presence.role==='ctl').length;cst()}));
   off.push(rm.on('hi',m=>{if(m.sameTab)return;const d=m.data;if(d&&d.k==='hb'&&d.r==='ctl'){cHb=Date.now();cst()}}));
-  const hi=()=>{if(!got)rm.emit('hi')};const h=setInterval(()=>{if(++tk%4===1)hi();cst();if(tk%2===0)try{rm.emit('hi',{k:'hb',r:'mon',aq})}catch(e){}},1000);off.push(()=>clearInterval(h));hi()}
+  const hi=()=>{if(!got)rm.emit('hi')};const h=setInterval(()=>{if(++tk%4===1)hi();pmv();cst();if(tk%2===0)try{rm.emit('hi',{k:'hb',r:'mon',mid:MID,ty:MTY,aq})}catch(e){}},1000);off.push(()=>clearInterval(h));hi()}
 }
 setup();
 </script></body></html>
