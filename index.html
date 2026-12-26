@@ -99,7 +99,7 @@ body.m{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
 /* --- Defi-Monitor: orange Gehäuse --- */
 body.m:has(.mon.cp){background:linear-gradient(180deg,#ff7a1f,#e0560b 60%,#c94a08);padding:14px 14px 30px}
 body.m:has(.mon.cp)::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:34%;height:9px;background:#1a1d20;border-radius:0 0 10px 10px;z-index:50}
-body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 20.12. 12:10";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
+body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00";position:fixed;left:0;right:0;bottom:8px;text-align:center;font:700 11px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#3a1a06;z-index:50;pointer-events:none}
 .mon.cp{border-radius:18px;border:9px solid #181b1e;box-shadow:0 0 0 3px #a63a05,inset 0 0 0 2px #000;overflow:hidden}
 .cp .softbar{background:#2a3036}.softbar button{border-right-color:#4a525a}.cp .softbar button{color:#f2f4f6}
 .dvp{background:#2a3036;border-left:1px solid #000}
@@ -109,8 +109,8 @@ body.m:has(.mon.cp)::after{content:"Transportmonitor groß  ·  Simulation / Tra
 .cp .kc{background:#1d2227}
 /* --- Bett-/Transportmonitor: Petrol-Gehäuse --- */
 body.m:has(.mon:not(.cp)){background:linear-gradient(180deg,#27444d,#17303a);padding:10px 10px 26px}
-body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 20.12. 12:10";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
-body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 20.12. 12:10"}
+body.m:has(.mon:not(.cp))::after{content:"Transportmonitor klein  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00";position:fixed;left:0;right:0;bottom:7px;text-align:center;font:700 10px/1 "Avenir Next","Trebuchet MS",sans-serif;letter-spacing:.14em;color:#8fb3bd;z-index:50;pointer-events:none}
+body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation / Trainingsgerät  ·  Stand 26.12. 18:00"}
 .mon:not(.cp){border-radius:14px;border:5px solid #0c1a20;box-shadow:0 0 0 2px #3f6370;overflow:hidden}
 .mon:not(.cp) .hd{background:linear-gradient(180deg,#14404c,#0d2d37);border-bottom:2px solid #1f6a7c}
 .mon:not(.cp) .hd small{color:#9fc8d3}
@@ -152,6 +152,7 @@ body.m:has(.mon.mx:not(.cp))::after{content:"Bettmonitor groß  ·  Simulation /
 .dvp .knob{width:clamp(70px,min(13vw,24vh),130px);height:clamp(70px,min(13vw,24vh),130px)}
 @media (max-height:460px){.dvk{padding:4px 0 6px}.dvp .knob{width:clamp(44px,17vh,72px);height:clamp(44px,17vh,72px)}}
 
+#lgl{max-height:240px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:4px 8px;margin:6px 0;font-size:13px;background:var(--bg)}#lgl:empty::before{content:'Noch keine Einträge';color:var(--mut)}.lgr{display:flex;gap:10px;padding:2px 0}.lgr b{flex:none;font-variant-numeric:tabular-nums;color:var(--mut)}.lgh{font-weight:700;margin-top:6px;border-top:1px solid var(--bd);padding-top:4px}
 /* --- R-EKG-Ansicht --- */
 #rk{display:none;flex:1;min-height:0;flex-direction:column;background:#fff;position:relative;color:#000}
 .cp.rkon .mm{display:none}.cp.rkon #rk{display:flex}
@@ -228,6 +229,25 @@ function setup(){
 /* ---------- Steuerung ---------- */
 function ctl(code,rm){
  room=rm;document.body.className='';
+ /* ===== Verlaufsprotokoll ===== */
+ const LGK='msim-protokoll';let LGA=[],LGt0=Date.now(),LGpv=null;const LGP={};
+ try{const j=JSON.parse(localStorage.getItem(LGK)||'null');if(j&&Array.isArray(j.a)){LGA=j.a.slice(-500);LGt0=j.t0||Date.now()}}catch(e){}
+ const p2=n=>String(n).padStart(2,'0'),lHms=ts=>{const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())},lMs=ms=>{const x=Math.max(0,Math.round(ms/1000));return p2(Math.floor(x/60))+':'+p2(x%60)};
+ function lRender(){const el=document.getElementById('lgl');if(!el)return;const n=document.getElementById('lgn');if(n)n.textContent=LGA.filter(e=>!e.h).length;const near=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';for(const e of LGA.slice(-200)){const r=document.createElement('div');if(e.h){r.className='lgh';r.textContent=e.t}else{r.className='lgr';const a=document.createElement('b');a.textContent=lMs(e.ts-e.t0);const b=document.createElement('span');b.textContent=e.t;r.append(a,b)}el.appendChild(r)}if(near)el.scrollTop=el.scrollHeight}
+ function LG(t,h,ts){LGA.push({ts:ts||Date.now(),t0:LGt0,t:String(t),h:h?1:0});if(ts)LGA.sort((a,b)=>a.ts-b.ts);if(LGA.length>500)LGA=LGA.slice(-500);try{localStorage.setItem(LGK,JSON.stringify({a:LGA,t0:LGt0}))}catch(e){}lRender()}
+ function LGstart(name){lFlushAll();LGt0=Date.now();LGpv=null;LG(name+' · '+lHms(LGt0)+' Uhr',1);LG('Start: '+RH[S.rh][0]+', HF '+S.hr+', SpO₂ '+S.spo2+', BD '+S.sys+'/'+S.dia+', AF '+S.rr+(S.name?' · Patient '+S.name:''))}
+ function lFlush(k){const p=LGP[k];if(!p)return;clearTimeout(p.tm);delete LGP[k];if(p.from!==p.to)LG(p.l+' '+p.from+' → '+p.to+(p.u||''),0,p.ts)}
+ function lFlushAll(){Object.keys(LGP).forEach(lFlush)}
+ function lNum(k,l,from,to,u){let p=LGP[k];if(!p)p=LGP[k]={l,from,to,u,tm:0,ts:Date.now()};p.to=to;clearTimeout(p.tm);p.tm=setTimeout(()=>lFlush(k),2000)}
+ const LF={cc:['Thoraxkompressionen gestartet','Thoraxkompressionen unterbrochen'],pl:['Pulslos (PEA / kein Auswurf) gesetzt','Pulslos beendet'],rosc:['ROSC eingetreten','ROSC beendet (Rearrest)'],c_ecg:['EKG-Kabel angeschlossen','EKG-Kabel getrennt'],c_sp:['SpO₂-Sensor angeschlossen','SpO₂-Sensor getrennt'],ibp:['Arterielle Druckmessung aktiviert','Arterielle Druckmessung deaktiviert'],co2:['Kapnometrie aktiviert','Kapnometrie deaktiviert'],tOn:['Temperaturmessung aktiviert','Temperaturmessung deaktiviert'],c_pad:['Defi-Elektroden angeschlossen','Defi-Elektroden getrennt']},LNm={hr:['HF','/min'],spo2:['SpO₂','%'],rr:['AF','/min'],et:['etCO₂',' mmHg'],t:['Temperatur',' °C']};
+ function LGs(t,d){if(t!=='s'||!d||typeof d!=='object')return;const o=LGpv;LGpv={};for(const k of Object.keys(LF).concat(['rh','hr','pr','spo2','sys','dia','rr','et','t','nm','link','pq']))LGpv[k]=d[k];if(!o)return;
+  const rc=d.rh!==o.rh&&RH[d.rh];if(rc){lFlush('hr');LG('Rhythmus: '+(RH[o.rh]?RH[o.rh][0]:o.rh)+' → '+RH[d.rh][0]+(d.rh==='asys'?'':' (HF '+d.hr+')'))}
+  for(const k of Object.keys(LF))if(k in d&&!!d[k]!==!!o[k])LG(LF[k][d[k]?0:1]);
+  for(const k in LNm){if(typeof d[k]!=='number'||typeof o[k]!=='number'||d[k]===o[k])continue;if(k==='hr'&&rc)continue;lNum(k,LNm[k][0],o[k],d[k],LNm[k][1])}
+  if(!d.link&&typeof d.pr==='number'&&d.pr!==o.pr)lNum('pr','Puls',o.pr,d.pr,'/min');
+  if((d.sys!==o.sys||d.dia!==o.dia)&&typeof d.sys==='number'){const q=LGP.bd;lNum('bd','BD',q?q.from:o.sys+'/'+o.dia,d.sys+'/'+d.dia,' mmHg')}
+  if(d.nm&&d.nm!==o.nm)LG('NIBP-Messung vom Instruktor ausgelöst');if(typeof d.pq==='number'&&d.pq!==o.pq)LG('Pulskurve: '+['Normal','Artefakte','Niedrige Perfusion','Kaum Perfusion'][d.pq])}
+ {const R0=rm,W={};for(const k of Object.keys(R0)){const v=R0[k];W[k]=typeof v==='function'?v.bind(R0):v}const em=R0.emit.bind(R0);W.emit=(t,d)=>{try{LGs(t,d)}catch(e){}return em(t,d)};rm=W;room=rm}
  const TL=[['hr','HF',0,250,1,'/min','c_ecg'],['pr','Puls',0,250,1,'/min',''],['spo2','SpO₂',0,100,1,'%','c_sp'],['sys','BD',40,260,1,'mmHg','ibp'],['rr','AF',0,60,1,'/min',''],['et','EtCO₂',0,80,1,'mmHg','co2'],['t','Temperatur',24,43,.1,'°C','tOn']];
  const EX={pr:'<label class=tg><input type=checkbox data-k=link> folgt HF</label>',sys:'<div class=ex><span>Dia</span><button class=st data-k=dia data-s=-1>−</button><b id=tv_dia></b><button class=st data-k=dia data-s=1>+</button></div><button class="btn sm" id=nm>NIBP messen</button>'};
  const tg=(k,l)=>`<label class=tg><input type=checkbox data-k=${k}> ${l}</label>`;
@@ -299,6 +319,7 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
  <details class=sec open><summary>EKG-Rhythmus</summary><select class=tx id=rhs>${RGR.map(g=>`<optgroup label="${g[0]}">`+g[1].map(k=>`<option value=${k}>${RH[k][0]}</option>`).join('')+'</optgroup>').join('')}</select></details>
  <details class=sec id=thd><summary>Therapie: SVT / Vorhofflattern</summary><div class=mut>Intervention wählen, Ergebnis festlegen und nach der Durchführung die Wirkung starten. Verlauf: Bradykardie, Asystolie, Capture, dann Sinusrhythmus oder Rückkehr zum Ausgangsrhythmus.</div><div class=rg><button class=rb data-th=val>Valsalva</button><button class=rb data-th=mval>Modifiziertes Valsalva</button><button class=rb data-th=a6>Adenosin 6 mg</button><button class=rb data-th=a12>Adenosin 12 mg</button><button class=rb data-th=a18>Adenosin 18 mg</button></div><div class=mut>Ergebnis</div><select class=tx id=thr><option value=c>Konversion in Sinusrhythmus</option><option value=n>Keine Konversion: Rückkehr zum Ausgangsrhythmus</option></select><div class=mut>Latenz bis zur Wirkung (Sekunden)</div><input class=tx id=thl type=number inputmode=decimal min=0 max=60 step=1><div class=mut>Dauer der Asystolie (Sekunden, 0 = nur Bradykardie)</div><input class=tx id=thp type=number inputmode=decimal min=0 max=30 step=.5><button class=btn id=thg>Intervention durchgeführt: Wirkung starten</button><button class=btn id=thx hidden>Abbrechen (Ausgangsrhythmus wiederherstellen)</button><div class=mut id=ths></div></details>
  <div class=gd>${TL.slice(3).map(tile).join('')}</div>
+ <details class=sec id=lgd><summary>Verlaufsprotokoll (<span id=lgn>0</span> Einträge)</summary><div class=mut>Zeitstempel für das Debriefing: Änderungen von Werten, Rhythmen, Kabeln, Reanimation, Therapie, Schocks und Schrittmacher. Seit Szenariostart, links die vergangene Zeit.</div><div id=lgl></div><input class=tx id=lgi maxlength=160 placeholder="Notiz, z. B. Teamleitung benannt"><button class=btn id=lgb>Notiz eintragen</button><button class=btn id=lgc>Protokoll kopieren</button><button class=btn id=lgs>Als Textdatei speichern</button><button class=btn id=lgx>Protokoll leeren</button><div class=mut id=lgm></div></details>
  <details class=sec><summary>Blutgasanalyse</summary><div class=mut>BGA-Ausdruck mit Szenarien, eigenen Fällen und Trainer-Auswertung</div><button class=btn id=bga>BGA-Drucker öffnen</button></details>${wHtml(`<button class=btn id=rn></button><label class=tg><input type=checkbox data-k=dv> Vitalwerte schwanken leicht (natürliche Variabilität)</label><select class=tx id=pqs><option value=0>Pulskurve: Normal</option><option value=1>Pulskurve: Artefakte</option><option value=2>Pulskurve: Niedrige Perfusion</option><option value=3>Pulskurve: Kaum Perfusion (SpO₂ „?“)</option></select>${tg('ra','Atemkurve mit Artefakten')}${tg('wm','Anzeige am Monitor manuell auswählen (Kurven & Werte)')}`)}
  <div class=sec><h2>Szenario-Verlauf und Skript</h2><div id=scx></div></div><details class=sec><summary>Szenario speichern / verwalten</summary><div class=mut>Aktuellen Zustand speichern (Monitorwerte und aktuelle BGA)</div><input class=tx id=scn maxlength=40 placeholder="Szenarioname"><input class=tx id=scc maxlength=120 placeholder="Beschreibung (optional)"><button class=btn id=scsv>Als Szenario speichern</button><button class=btn id=scdel>Szenario löschen</button><button class=btn id=scst>Meine Fälle in Datenbank anlegen</button><button class=btn id=sce>Szenarien exportieren (Datei)</button><button class=btn id=sci>Szenarien importieren (Datei)</button><input type=file id=scf accept=".json,application/json" hidden><div class=mut id=scm role=status></div></details><details class=sec><summary>Patient</summary><div class=rg><input class=tx data-t=bed maxlength=14 value="${S.bed}" placeholder=Bett><input class=tx data-t=name maxlength=20 value="${S.name}" placeholder=Name></div></details>
  <div style="height:80px"></div><div class=sb><button class=btn id=sd></button></div></div></div>`;
@@ -325,7 +346,7 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
  const scx=()=>{const c=scList().find(x=>x.id===scSel),el=$('#scx');if(!el)return;const sc=c&&c.script,st=(c&&c.steps)||[];if(!sc&&!st.length){el.innerHTML='';return}
   const B=[['brief','Briefing'],['abcde','Erster Eindruck (cABCDE)'],['sampler','SAMPLER'],['course','Verlauf']];
   el.innerHTML=(st.length?'<div class=mut>Verlaufsschritte (ändern Monitorwerte, danach „An Monitor senden“)</div><div class=rg>'+st.map((s,i)=>'<button class=rb data-stp='+i+'>'+esc(s.l)+'</button>').join('')+'</div>':'')+(sc?B.filter(b=>sc[b[0]]).map(b=>'<details class=sec><summary>'+b[1]+'</summary><div style="white-space:pre-wrap;font-size:13px">'+esc(sc[b[0]])+'</div></details>').join('')+(sc.note?'<div class=mut>'+esc(sc.note)+'</div>':''):'');
-  el.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.stp];const ap=m=>{for(const k of MK.concat(['pl','cc','rosc']))if(k in(m||{}))S[k]=m[k]};(window.seqT||[]).forEach(clearTimeout);window.seqT=[];
+  el.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.stp];LG('Verlaufsschritt: '+s.l);const ap=m=>{for(const k of MK.concat(['pl','cc','rosc']))if(k in(m||{}))S[k]=m[k]};(window.seqT||[]).forEach(clearTimeout);window.seqT=[];
    if(s.seq&&s.seq.length){s.seq.forEach((q,i)=>window.seqT.push(setTimeout(()=>{ap(q.mon);if(S.link)S.pr=S.hr;ui();doSend();sm('Ablauf „'+s.l+'“: '+(q.l||('Stufe '+(i+1)))+(i===s.seq.length-1?' (abgeschlossen)':'')+', automatisch gesendet.')},(q.d||0)*1000)));sm('Ablauf „'+s.l+'“ gestartet, wird automatisch an den Monitor gesendet.')}
    else if(s.ramp){const d=s.ramp,m=s.mon||{},RK=['hr','pr','spo2','rr','sys','dia','et','t'],st={},fx={};for(const k in m){if(RK.includes(k)&&typeof S[k]==='number')st[k]=S[k];else fx[k]=m[k]}ap(fx);if(S.link)S.pr=S.hr;ui();doSend();
     for(let i=1;i<=d;i++)window.seqT.push(setTimeout(()=>{const f=i/d,o={};for(const k in st){const v=st[k]+(m[k]-st[k])*f;o[k]=k==='t'?Math.round(v*10)/10:Math.round(v)}ap(o);if(S.link)S.pr=S.hr;ui();doSend();if(i===d)sm('Ablauf „'+s.l+'“ abgeschlossen.')},i*1000));sm('Ablauf „'+s.l+'“ läuft ('+d+' s, Werte ändern sich schrittweise, automatisch gesendet).')}
@@ -387,18 +408,23 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
   let sel='a6',tm=[],run=0,org=null;
   const em=()=>{if(S.link)S.pr=S.hr;ui();sent={...(sent||clone(D)),rh:S.rh,hr:S.hr,pr:S.pr,fw:S.fw};rm.emit('s',sent)},tx=t=>{$('#ths').textContent=t},
   stop=()=>{tm.forEach(clearTimeout);tm=[];run=0;$('#thg').disabled=false;$('#thx').hidden=true},
-  abort=r=>{const o=org;stop();if(r&&o){S.rh=o.rh;S.hr=o.hr;S.fw=0;em()}tx(r?'Abgebrochen, Ausgangsrhythmus wiederhergestellt.':'')},
+  abort=r=>{const o=org;if(r&&run)LG('Therapie abgebrochen');stop();if(r&&o){S.rh=o.rh;S.hr=o.hr;S.fw=0;em()}tx(r?'Abgebrochen, Ausgangsrhythmus wiederhergestellt.':'')},
   pick=()=>{const d=TH[sel];$('#thl').value=d[1];$('#thp').value=d[2];$('#thr').value=(S.rh==='flutter'&&sel[0]==='a')?'n':'c';for(const b of document.querySelectorAll('[data-th]'))b.classList.toggle('on',b.dataset.th===sel)},
   go=()=>{if(run)return;const o={rh:S.rh,hr:S.hr},fl=o.rh==='flutter',cv=$('#thr').value==='c',dl=Math.max(0,+$('#thl').value||0),ps=Math.max(0,+$('#thp').value||0),b=fl?'flutter':'sinus',h1=fl?Math.min(60,o.hr):60;
    const fe=cv?['sinus',80,0,'Sinusrhythmus']:[o.rh,o.hr,0,'Ausgangsrhythmus ('+RH[o.rh][0]+')'];
    const sq=[[dl,null,'Latenz bis zur Wirkung …'],[1.5,[b,h1,0],'Bradykardie'],[1.5,[b,40,0],'Ausgeprägte Bradykardie']];
    if(ps>0)sq.push([ps,['asys',0,fl?1:0],'Asystolie'+(fl?' (Flatterwellen sichtbar)':'')]);
    sq.push([2,[b,35,0],'Capture: erste Schläge'],[2.5,[b,55,0],'Capture: Frequenz steigt'],[0,fe.slice(0,3),'Abgeschlossen: '+fe[3]]);
-   org=o;run=1;$('#thg').disabled=true;$('#thx').hidden=false;let at=0;
+   org=o;run=1;LG('Therapie: '+TH[sel][0]+' gegeben · Ergebnis: '+(cv?'Konversion in Sinusrhythmus':'keine Konversion')+' · Latenz '+dl+' s, Asystolie '+ps+' s');$('#thg').disabled=true;$('#thx').hidden=false;let at=0;
    sq.forEach(([d,st,lb],i)=>{tm.push(setTimeout(()=>{if(i===sq.length-1){}tx(lb);if(st){S.rh=st[0];S.hr=st[1];S.fw=st[2];em()}},at*1000));at+=d});
    tm.push(setTimeout(()=>{stop();$('#thx').hidden=true},at*1000+50));tx(sq[0][2])};
   $('#thd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.th){sel=b.dataset.th;pick()}else if(b.id==='thg')go();else if(b.id==='thx')abort(1)});
   $('#thd').addEventListener('toggle',()=>{if($('#thd').open&&!run)pick()});$('#rhs').addEventListener('change',()=>{if(run)abort(0)});pick()}
+ {const lm=t=>{$('#lgm').textContent=t},txt=()=>{lFlushAll();let o='Verlaufsprotokoll Patientenmonitor-Simulator\n';for(const e of LGA){if(e.h)o+='\n=== '+e.t+' ===\n';else o+='['+lMs(e.ts-e.t0)+'] '+lHms(e.ts)+'  '+e.t+'\n'}return o};let cf=0;
+  $('#lgb').onclick=()=>{const v=$('#lgi').value.trim();if(!v)return;LG('Notiz: '+v);$('#lgi').value=''};$('#lgi').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgb').click()});
+  $('#lgc').onclick=async()=>{const t=txt();try{await navigator.clipboard.writeText(t);lm('Protokoll kopiert.')}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();lm('Protokoll kopiert.')}catch(x){lm('Kopieren nicht möglich.')}}};
+  $('#lgs').onclick=async()=>{try{const dl=window.claude?await claude.use('downloads'):null;if(!dl)throw 0;await dl.save({filename:'Verlaufsprotokoll.txt',data:txt()});lm('Protokoll gespeichert.')}catch(e){if(!(e&&e.code==='declined'))lm('Speichern nicht möglich, bitte „Protokoll kopieren“ nutzen.')}};
+  $('#lgx').onclick=()=>{if(!cf){cf=1;$('#lgx').textContent='Wirklich leeren? Nochmal tippen';setTimeout(()=>{cf=0;$('#lgx').textContent='Protokoll leeren'},4000);return}cf=0;$('#lgx').textContent='Protokoll leeren';Object.keys(LGP).forEach(k=>{clearTimeout(LGP[k].tm);delete LGP[k]});LGA=[];LGt0=Date.now();try{localStorage.removeItem(LGK)}catch(e){}lRender();lm('Protokoll geleert.')};lRender()}
  {const w=$('#wsec');
  w.addEventListener('input',e=>{const t=e.target,k=t.dataset.w;if(!k||t.type==='checkbox')return;if(t.value==='')return;const v=wClamp(k,+t.value);S[k]=v;if(['rr','et','spo2'].includes(k))ch();else{cpl();ui()}wSend()});
  w.addEventListener('change',e=>{const t=e.target;if(t.dataset.wm){const k=t.dataset.wm;if(k==='w_sp'||k==='w_sc'){S[k]=+t.value;wSend()}else{wSetMorph(k,t.value);wSend()}}else if(t.dataset.w&&t.type==='checkbox'){S[t.dataset.w]=t.checked?1:0;if(t.dataset.w==='w_cp')ch();else cpl();wSend()}});
@@ -411,11 +437,11 @@ function wPreset(i){const p=PZ[i][1],dur=S.w_tr;(window.seqT||[]).forEach(clearT
 
 
  {const show=m=>{$('#cstart').style.display=m?'none':'';$('#cmain').style.display=m?'':'none';if(m){const f=$('[data-t=name]'),b=$('[data-t=bed]');if(f)f.value=S.name;if(b)b.value=S.bed;ui()}};
-  $('#scl').addEventListener('click',()=>{const n=$('#nn1').value.trim();if(!scList().find(x=>x.id===scSel))return;if(n){S.name=n.slice(0,20);ch()}show(1);doSend()});
-  $('#nsn').onclick=()=>{(window.seqT||[]).forEach(clearTimeout);window.seqT=[];const n=$('#nn0').value.trim(),b=$('#nb0').value.trim();S={...D,bed:b?b.slice(0,14):S.bed,name:n?n.slice(0,20):S.name,...Object.fromEntries(Object.keys(S).filter(k=>['wm','rn','pthr'].includes(k)).map(k=>[k,S[k]])),nm:S.nm};ch();show(1);doSend()};
+  $('#scl').addEventListener('click',()=>{const n=$('#nn1').value.trim();if(!scList().find(x=>x.id===scSel))return;if(n){S.name=n.slice(0,20);ch()}show(1);LGstart(((scList().find(x=>x.id===scSel)||{}).name)||'Szenario');doSend()});
+  $('#nsn').onclick=()=>{(window.seqT||[]).forEach(clearTimeout);window.seqT=[];const n=$('#nn0').value.trim(),b=$('#nb0').value.trim();S={...D,bed:b?b.slice(0,14):S.bed,name:n?n.slice(0,20):S.name,...Object.fromEntries(Object.keys(S).filter(k=>['wm','rn','pthr'].includes(k)).map(k=>[k,S[k]])),nm:S.nm};ch();show(1);LGstart('Neues Szenario');doSend()};
   $('#nsw').onclick=()=>show(0)}
  rm.on('ev',m=>{if(m.sameTab)return;const e=m.data||{};const tx=e.k==='shock'?'⚡ Schock '+e.n+': '+e.j+' J'+(e.sy?' (Sync)':' (Async)')+(e.m==='a'?' [AED]':''):e.k==='an'?'Analyse: '+(e.s?'Schock empfohlen':'kein Schock empfohlen'):e.k==='pace'?(e.ma>0?'Pacer: '+e.ma+' mA, '+e.r+'/min, '+(e.m==='F'?'FIXED':'DEMAND')+(e.cap?' – Capture':' – keine Capture'):'Pacer aus'):e.k==='rekg'?('R-EKG '+(e.a==='s'?'geschrieben':e.a==='v'?'gesendet':'gedruckt')):'';if(!tx)return;
-  evl.unshift((e.at||'')+'  '+tx);evl=evl.slice(0,4);const b=$('#evb');b.hidden=false;b.textContent='';for(const l of evl){const dv=document.createElement('div');dv.textContent=l;b.appendChild(dv)}if(e.k==='shock')applyShock(e)});
+  LG(tx);evl.unshift((e.at||'')+'  '+tx);evl=evl.slice(0,4);const b=$('#evb');b.hidden=false;b.textContent='';for(const l of evl){const dv=document.createElement('div');dv.textContent=l;b.appendChild(dv)}if(e.k==='shock')applyShock(e)});
  ui();send();
 }
 /* ---------- Monitor ---------- */
